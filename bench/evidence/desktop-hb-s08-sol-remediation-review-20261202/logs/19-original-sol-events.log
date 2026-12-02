@@ -1,0 +1,14 @@
+d532569eb19ff530e9d13af68ff0b1bf2ba48787
+65c1da3c8a174faaa04a51d123fb30ebd0c45106
+Tracked frontend extracted from frozen git archive; reused installed node_modules via copy from lock-identical implementation checkout.
+command: ./node_modules/.bin/vitest run test-results/events-review.test.ts
+
+ RUN  v4.1.11 /private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.qlV5uGdrCT/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:03:17
+   Duration  568ms (transform 134ms, setup 52ms, import 169ms, tests 18ms, environment 230ms)
+
+rc=0

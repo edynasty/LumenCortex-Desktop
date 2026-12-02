@@ -1,0 +1,19 @@
+d532569eb19ff530e9d13af68ff0b1bf2ba48787
+65c1da3c8a174faaa04a51d123fb30ebd0c45106
+Original Sol probe, unchanged via go -overlay
+=== RUN   TestIndependent_ReopenCanonicalWorkspaceKeepsTheSameActiveRun
+--- PASS: TestIndependent_ReopenCanonicalWorkspaceKeepsTheSameActiveRun (0.43s)
+=== RUN   TestIndependent_SessionRowsAcrossPagesAndAfterDelete
+--- PASS: TestIndependent_SessionRowsAcrossPagesAndAfterDelete (0.32s)
+=== RUN   TestIndependent_HostSteerAppliedKeepsCommandIdentity
+    hbs08_independent_overlay_test.go:168: Host notice: type=agent.steer.applied durable=true hasCursor=true payload={"requestSeq":1,"steerSeq":1}; the Timeline cannot associate this applied steer with its queued command "review-steer-01"
+--- FAIL: TestIndependent_HostSteerAppliedKeepsCommandIdentity (0.36s)
+=== RUN   TestIndependent_RowFailureDoesNotCommitHiddenSessionOrChangeFailedOpen
+    hbs08_independent_overlay_test.go:187: composer create=the message is larger than Core accepts; candidate state=<nil>; open=<nil>; original row after open=NOT_FOUND: the named object does not exist in this scope
+--- PASS: TestIndependent_RowFailureDoesNotCommitHiddenSessionOrChangeFailedOpen (0.47s)
+=== RUN   TestIndependent_LocalSessionCheckoutStaysAtTheOpenedCanonicalRoot
+--- PASS: TestIndependent_LocalSessionCheckoutStaysAtTheOpenedCanonicalRoot (0.21s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop	2.470s
+FAIL
+rc=1 (expected 1 if only Core missing correlation persists)

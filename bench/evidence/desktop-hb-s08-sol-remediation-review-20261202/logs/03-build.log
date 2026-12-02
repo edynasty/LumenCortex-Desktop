@@ -1,0 +1,3 @@
+Desktop=d532569eb19ff530e9d13af68ff0b1bf2ba48787 65c1da3c8a174faaa04a51d123fb30ebd0c45106 Core=9ccc20075de0f07d472e2d250348a4cb66df616c
+command: go build ./...
+rc=0

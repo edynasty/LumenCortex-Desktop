@@ -1,0 +1,5 @@
+d532569eb19ff530e9d13af68ff0b1bf2ba48787
+65c1da3c8a174faaa04a51d123fb30ebd0c45106
+Tracked frontend extracted from frozen git archive; reused installed node_modules via copy from lock-identical implementation checkout.
+command: ./node_modules/.bin/tsc --noEmit -p .
+rc=0

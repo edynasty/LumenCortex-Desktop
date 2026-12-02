@@ -1,0 +1,162 @@
+Desktop=d532569eb19ff530e9d13af68ff0b1bf2ba48787 65c1da3c8a174faaa04a51d123fb30ebd0c45106 Core=9ccc20075de0f07d472e2d250348a4cb66df616c
+command: go test -race -count=1 -v -timeout 180s -run TestHostBaseline\|TestHBS08\|TestHost\|TestHubStream\|TestDesktopKnows\|TestControlHub\|TestHubControlPlane\|TestV12\|TestReopenApplies\|TestProgramDebugHost\|TestStartLostAnswer\|TestToolPermissions\|TestSchemaIdentity\|TestWireTypes\|TestBridgeDeclares . ./internal/backend
+=== RUN   TestControlHubStartedRunOutlivesTheCall
+--- PASS: TestControlHubStartedRunOutlivesTheCall (0.87s)
+=== RUN   TestHubStreamWithoutAWindowContextIsRefused
+--- PASS: TestHubStreamWithoutAWindowContextIsRefused (0.36s)
+=== RUN   TestHubStreamsAreNumberedAndAReplacedOneGoesQuiet
+--- PASS: TestHubStreamsAreNumberedAndAReplacedOneGoesQuiet (0.32s)
+=== RUN   TestBridgeDeclaresExactlyTheBoundAppMethods
+--- PASS: TestBridgeDeclaresExactlyTheBoundAppMethods (0.03s)
+=== RUN   TestWireTypesMatchGoDTOs
+--- PASS: TestWireTypesMatchGoDTOs (0.01s)
+=== RUN   TestHostDirectAllowlist
+--- PASS: TestHostDirectAllowlist (1.10s)
+=== RUN   TestHostBaseline_WS01_OpenWorkspaceState
+--- PASS: TestHostBaseline_WS01_OpenWorkspaceState (0.22s)
+=== RUN   TestHostBaseline_SES01_SessionCreateListReadPatch
+--- PASS: TestHostBaseline_SES01_SessionCreateListReadPatch (0.29s)
+=== RUN   TestHostBaseline_SES02_RunEventsAndReply
+--- PASS: TestHostBaseline_SES02_RunEventsAndReply (0.34s)
+=== RUN   TestHostBaseline_SES03_CancelInterrupts
+--- PASS: TestHostBaseline_SES03_CancelInterrupts (0.35s)
+=== RUN   TestHostBaseline_SES04_ResumeInANewApp
+--- PASS: TestHostBaseline_SES04_ResumeInANewApp (0.72s)
+=== RUN   TestHostBaseline_LIFE01_ProjectSwitchStopsTheRun
+--- PASS: TestHostBaseline_LIFE01_ProjectSwitchStopsTheRun (0.54s)
+=== RUN   TestHostBaseline_LIFE02_ShutdownStopsTheRun
+--- PASS: TestHostBaseline_LIFE02_ShutdownStopsTheRun (0.51s)
+=== RUN   TestHostBaselineWailsBindings
+--- PASS: TestHostBaselineWailsBindings (0.02s)
+=== RUN   TestHostBaselineEmitSites
+--- PASS: TestHostBaselineEmitSites (0.16s)
+=== RUN   TestHostBaselineManifestsListTheSameBindings
+--- PASS: TestHostBaselineManifestsListTheSameBindings (0.06s)
+=== RUN   TestHBS08R_WS01_ReopenKeepsTheRunStreamAndTerminal
+--- PASS: TestHBS08R_WS01_ReopenKeepsTheRunStreamAndTerminal (0.36s)
+=== RUN   TestHBS08R_SwitchToAnotherProjectStillStopsTheRun
+--- PASS: TestHBS08R_SwitchToAnotherProjectStillStopsTheRun (0.45s)
+=== RUN   TestHBS08R_FailedOpenKeepsTheOpenProject
+--- PASS: TestHBS08R_FailedOpenKeepsTheOpenProject (1.81s)
+=== RUN   TestHBS08R_AliasRetargetKeepsDesktopPathsOnTheOpenProject
+--- PASS: TestHBS08R_AliasRetargetKeepsDesktopPathsOnTheOpenProject (0.37s)
+=== RUN   TestHBS08_WS01_AliasOpensTheCanonicalProjectIdempotently
+--- PASS: TestHBS08_WS01_AliasOpensTheCanonicalProjectIdempotently (0.25s)
+=== RUN   TestHBS08_SES01_PresentationPersistsAcrossApps
+--- PASS: TestHBS08_SES01_PresentationPersistsAcrossApps (0.25s)
+=== RUN   TestHBS08_SES02_StartReceiptHistoryAndRow
+--- PASS: TestHBS08_SES02_StartReceiptHistoryAndRow (0.34s)
+=== RUN   TestHBS08_SES03_ExactStopNeverStopsAReplacementRun
+--- PASS: TestHBS08_SES03_ExactStopNeverStopsAReplacementRun (0.38s)
+=== RUN   TestHBS08_SES04_FirstProcess
+    host_hbs08_scenarios_test.go:298: the first process of TestHBS08_SES04_ResumeAfterAProcessExit
+--- SKIP: TestHBS08_SES04_FirstProcess (0.00s)
+=== RUN   TestHBS08_SES04_ResumeAfterAProcessExit
+--- PASS: TestHBS08_SES04_ResumeAfterAProcessExit (1.64s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	13.634s
+=== RUN   TestSchemaIdentityWithCore
+--- PASS: TestSchemaIdentityWithCore (0.00s)
+=== RUN   TestProgramDebugHostFollowsTheSettingAtOpen
+--- PASS: TestProgramDebugHostFollowsTheSettingAtOpen (0.88s)
+=== RUN   TestReopenAppliesTheDebugSettingOnlyWithoutARun
+--- PASS: TestReopenAppliesTheDebugSettingOnlyWithoutARun (1.37s)
+=== RUN   TestHBS08R_StartProviderFactoryDoesNotDeadlockAQueuedWriter
+--- PASS: TestHBS08R_StartProviderFactoryDoesNotDeadlockAQueuedWriter (0.44s)
+=== RUN   TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason
+=== RUN   TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/credential_missing
+=== RUN   TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/invalid_configuration
+=== RUN   TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/retired_configuration
+--- PASS: TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason (0.24s)
+    --- PASS: TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/credential_missing (0.01s)
+    --- PASS: TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/invalid_configuration (0.00s)
+    --- PASS: TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/retired_configuration (0.01s)
+=== RUN   TestHBS08R_ComposerCreateRefusesWhatCoreCannotCarry
+--- PASS: TestHBS08R_ComposerCreateRefusesWhatCoreCannotCarry (1.06s)
+=== RUN   TestHBS08R_CreatedSessionKeepsItsIdentityWhenTheRowReadFails
+--- PASS: TestHBS08R_CreatedSessionKeepsItsIdentityWhenTheRowReadFails (0.15s)
+=== RUN   TestHostCreateSessionIsTheEnginesSession
+--- PASS: TestHostCreateSessionIsTheEnginesSession (0.13s)
+=== RUN   TestHostRevokedGrantRefusesWithoutFallback
+--- PASS: TestHostRevokedGrantRefusesWithoutFallback (0.17s)
+=== RUN   TestHostUnsupportedCapabilityIsRefused
+--- PASS: TestHostUnsupportedCapabilityIsRefused (0.10s)
+=== RUN   TestHostAdapterFollowsTheWorkspace
+--- PASS: TestHostAdapterFollowsTheWorkspace (0.27s)
+=== RUN   TestHostReadFileRevisionAndSymlinks
+--- PASS: TestHostReadFileRevisionAndSymlinks (0.12s)
+=== RUN   TestHostStopWithoutGrantLeavesTheRunRunning
+--- PASS: TestHostStopWithoutGrantLeavesTheRunRunning (0.30s)
+=== RUN   TestHostRunHeldReachesThePageAsCoresText
+--- PASS: TestHostRunHeldReachesThePageAsCoresText (0.00s)
+=== RUN   TestHostDeleteRefusesWithoutGrantAndNeverFallsBack
+--- PASS: TestHostDeleteRefusesWithoutGrantAndNeverFallsBack (1.17s)
+=== RUN   TestHostBaseline_APR01_HumanGateWaitsForApproval
+--- PASS: TestHostBaseline_APR01_HumanGateWaitsForApproval (0.43s)
+=== RUN   TestHostBaseline_PERM01_DisabledToolIsNotRun
+--- PASS: TestHostBaseline_PERM01_DisabledToolIsNotRun (0.40s)
+=== RUN   TestHostBaseline_PERM02_ReadOnlyPolicyRefusesWrites
+--- PASS: TestHostBaseline_PERM02_ReadOnlyPolicyRefusesWrites (0.36s)
+=== RUN   TestHostEventDetailIsCoresDetail
+--- PASS: TestHostEventDetailIsCoresDetail (0.34s)
+=== RUN   TestHubStreamOpensAtTheEndAndDeliversNewEvents
+--- PASS: TestHubStreamOpensAtTheEndAndDeliversNewEvents (0.32s)
+=== RUN   TestHubStreamResumesEveryEventAfterItsCursor
+--- PASS: TestHubStreamResumesEveryEventAfterItsCursor (1.41s)
+=== RUN   TestHubStreamRepairsAGapFromHistory
+--- PASS: TestHubStreamRepairsAGapFromHistory (0.28s)
+=== RUN   TestHubStreamReportsItsEnd
+--- PASS: TestHubStreamReportsItsEnd (0.23s)
+=== RUN   TestHubStreamEndsWhenItsAuthorizationIsRevoked
+--- PASS: TestHubStreamEndsWhenItsAuthorizationIsRevoked (0.24s)
+=== RUN   TestHubStreamStopsAtARequiredUnknownEvent
+--- PASS: TestHubStreamStopsAtARequiredUnknownEvent (0.27s)
+=== RUN   TestHostEventCursorOfAnotherFilterIsAReset
+--- PASS: TestHostEventCursorOfAnotherFilterIsAReset (0.33s)
+=== RUN   TestHostEventsHistoryIsCoresHistory
+--- PASS: TestHostEventsHistoryIsCoresHistory (0.27s)
+=== RUN   TestDesktopKnowsExactReviewedEventTypes
+--- PASS: TestDesktopKnowsExactReviewedEventTypes (0.00s)
+=== RUN   TestHostEventsHistoryRefusesANewerEventSchema
+--- PASS: TestHostEventsHistoryRefusesANewerEventSchema (0.00s)
+=== RUN   TestHostMessagePageIsCoresTranscript
+--- PASS: TestHostMessagePageIsCoresTranscript (0.62s)
+=== RUN   TestHostMessagePageTrimmedByBytesPagesEveryRowOnce
+--- PASS: TestHostMessagePageTrimmedByBytesPagesEveryRowOnce (8.88s)
+=== RUN   TestHostDeleteStaleDiscardAndRedelete
+--- PASS: TestHostDeleteStaleDiscardAndRedelete (2.04s)
+=== RUN   TestHostEventsHistoryIsScopedToTheSession
+--- PASS: TestHostEventsHistoryIsScopedToTheSession (0.31s)
+=== RUN   TestHubControlPlaneDrivesARealRun
+--- PASS: TestHubControlPlaneDrivesARealRun (0.62s)
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_title
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_pin
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_archive
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_unarchive
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/set_delegation_against_an_in-flight_title_patch
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/the_next_Start_offers_start_task_under_the_stored_propose
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/a_cleared_preference_stays_cleared_at_the_next_Start
+--- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite (2.98s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_title (0.30s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_pin (0.31s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_archive (0.30s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_unarchive (0.31s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/set_delegation_against_an_in-flight_title_patch (0.30s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/the_next_Start_offers_start_task_under_the_stored_propose (0.41s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/a_cleared_preference_stays_cleared_at_the_next_Start (0.49s)
+=== RUN   TestV12ArchiveOfARunningSessionWritesNothing
+--- PASS: TestV12ArchiveOfARunningSessionWritesNothing (0.92s)
+=== RUN   TestStartLostAnswerReconcilesFromTheReceipt
+--- PASS: TestStartLostAnswerReconcilesFromTheReceipt (0.29s)
+=== RUN   TestToolPermissionsSaveThroughTheHostUnderARevision
+--- PASS: TestToolPermissionsSaveThroughTheHostUnderARevision (0.11s)
+=== RUN   TestToolPermissionsRejectInvalidAndOversizedLists
+--- PASS: TestToolPermissionsRejectInvalidAndOversizedLists (0.09s)
+=== RUN   TestToolPermissionsImportTheRetiredDesktopFile
+--- PASS: TestToolPermissionsImportTheRetiredDesktopFile (0.19s)
+=== RUN   TestToolPermissionsApplyToTheNextRun
+--- PASS: TestToolPermissionsApplyToTheNextRun (0.37s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	30.618s
+rc=0

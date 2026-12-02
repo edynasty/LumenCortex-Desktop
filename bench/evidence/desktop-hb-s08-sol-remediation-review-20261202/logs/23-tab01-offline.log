@@ -1,0 +1,23 @@
+{
+  "app": "LumenCortex Desktop",
+  "appVersion": "0.1.0",
+  "commit": "d532569eb19ff530e9d13af68ff0b1bf2ba48787-dirty",
+  "commitSource": "ldflags",
+  "builtAt": "2026-12-02T13:04:30Z",
+  "coreModule": "github.com/edynasty/LumenCortex",
+  "coreVersion": "(devel)",
+  "coreLocal": true,
+  "coreLocalPath": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200",
+  "coreRuntimeVersion": "0.1.4-preview",
+  "goVersion": "go1.26.5",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "probe": true
+}
+command: node scripts/ui-probe/run.mjs --scenario original Sol TAB-01
+[probe 2.5s] launched LumenCortex Desktop Probe.app
+[probe 5.9s] ready pid 64550 rendering ok
+[probe 6.7s] step 01-open-project ok
+[probe 18.1s] step 03-mode-and-running-tab ok
+[probe 18.3s] run passed artifacts: /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.Ak96gidHFw/tab01/artifacts
+rc=0

@@ -1,0 +1,37 @@
+d532569eb19ff530e9d13af68ff0b1bf2ba48787
+65c1da3c8a174faaa04a51d123fb30ebd0c45106
+Full exact Git archive, lock-identical reused dependency cache
+command: ./node_modules/.bin/playwright test -c sol-playwright.config.ts --reporter=line visual-tests/home.spec.ts visual-tests/workspace-modes.spec.ts
+[WebServer] (node:60369) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 21 tests using 1 worker
+
+(node:60432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/21] visual-tests/home.spec.ts:96:1 › @1440: an unshared title takes the room it needs instead of being capped at 60%
+[2/21] visual-tests/home.spec.ts:106:1 › @1440: the situation gives way before the title
+[3/21] visual-tests/home.spec.ts:118:3 › @1180: the row stays one 36px line, with the status word and the time whole
+[4/21] visual-tests/home.spec.ts:118:3 › @820: the row stays one 36px line, with the status word and the time whole
+[5/21] visual-tests/home.spec.ts:118:3 › @560: the row stays one 36px line, with the status word and the time whole
+[6/21] visual-tests/workspace-modes.spec.ts:29:1 › a switch keeps the Agents composer's draft and focus, and the one terminal, in both workspaces
+[7/21] visual-tests/workspace-modes.spec.ts:71:1 › a switch asks nothing of Core: a running thread, its runtime and the terminal are left alone
+[8/21] visual-tests/workspace-modes.spec.ts:131:1 › the caret the window opened with comes back: the composer's first-paint focus survives a round trip
+[9/21] visual-tests/workspace-modes.spec.ts:146:1 › each workspace keeps its own sidebar: folding the IDE's side bar leaves the Agents sidebar open
+[10/21] visual-tests/workspace-modes.spec.ts:166:1 › a switch gives the sidebar the other workspace's width at once instead of animating it
+[11/21] visual-tests/workspace-modes.spec.ts:188:3 › @1440: the other workspace's segment counts what waits there, in words and a shape
+[12/21] visual-tests/workspace-modes.spec.ts:188:3 › @560: the other workspace's segment counts what waits there, in words and a shape
+[13/21] visual-tests/workspace-modes.spec.ts:203:3 › @1440: the badge opens the inbox under it; a gate is approved in place, a row opens its session in Agents
+[14/21] visual-tests/workspace-modes.spec.ts:203:3 › @560: the badge opens the inbox under it; a gate is approved in place, a row opens its session in Agents
+[15/21] visual-tests/workspace-modes.spec.ts:244:1 › Explorer: a click previews a file, another click replaces it, a double-click keeps it; ⌘W and ⇧⌘T act on editors
+[16/21] visual-tests/workspace-modes.spec.ts:293:1 › Search finds text, groups it by file and opens a result at its line
+[17/21] visual-tests/workspace-modes.spec.ts:311:1 › Source Control stages and unstages from the lists and opens a change as a diff
+[18/21] visual-tests/workspace-modes.spec.ts:336:1 › Go to File works from the Agents workspace and brings the IDE forward with the file open
+[19/21] visual-tests/workspace-modes.spec.ts:358:1 › the IDE follows a worktree session, can be pinned to the project checkout, and never moves a running shell
+[20/21] visual-tests/workspace-modes.spec.ts:396:1 › the IDE status bar names the checkout, follows the cursor, and reads the language servers of the IDE's checkout
+[21/21] visual-tests/workspace-modes.spec.ts:451:1 › @820: the side bar drawer keeps a typed search across closing and reopening
+  21 passed (50.0s)
+rc=0

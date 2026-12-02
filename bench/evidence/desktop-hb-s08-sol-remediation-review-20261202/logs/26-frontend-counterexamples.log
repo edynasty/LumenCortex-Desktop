@@ -1,0 +1,98 @@
+d532569eb19ff530e9d13af68ff0b1bf2ba48787
+65c1da3c8a174faaa04a51d123fb30ebd0c45106
+vitest run test-results/frontend-state.review.test.ts (product source unchanged; fixture bridge only)
+
+ RUN  v4.1.11 /private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.Fvnf9v26vf/frontend
+
+ ❯ test-results/frontend-state.review.test.ts (5 tests | 4 failed) 241ms
+   × keeps a confirmed deletion out of a page sequence already in flight 66ms
+   × applies the 5000 limit and cap status to the displayed list after live merge 57ms
+   × retries opening a Hub stream after a transient start rejection 4ms
+   × does not claim a steer is still queued when an identity-less applied notice precedes its accepted response 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/frontend-state.review.test.ts > keeps a confirmed deletion out of a page sequence already in flight
+AssertionError: expected [ 'deleted', 'kept' ] to deeply equal [ 'kept' ]
+
+- Expected
++ Received
+
+  [
++   "deleted",
+    "kept",
+  ]
+
+ ❯ test-results/frontend-state.review.test.ts:38:50
+     36|   act(() => result.current.forget(['deleted']));
+     37|   await act(async () => tail.resolve({ sessions: [row('kept')] }));
+     38|   expect(result.current.sessions.map(r => r.id)).toEqual(['kept']);
+       |                                                  ^
+     39| });
+     40|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test-results/frontend-state.review.test.ts > applies the 5000 limit and cap status to the displayed list after live merge
+AssertionError: expected { length: 5001, capped: false } to deeply equal { length: 5000, capped: true }
+
+- Expected
++ Received
+
+  {
+-   "capped": true,
+-   "length": 5000,
++   "capped": false,
++   "length": 5001,
+  }
+
+ ❯ test-results/frontend-state.review.test.ts:63:85
+     61|   await waitFor(() => expect(result.current.status).toBe('ready'));
+     62|   rerender({ rows: live });
+     63|   expect({ length: result.current.sessions.length, capped: result.curr…
+       |                                                                                     ^
+     64| });
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test-results/frontend-state.review.test.ts > retries opening a Hub stream after a transient start rejection
+AssertionError: expected "vi.fn()" to be called 2 times, but got 1 times
+ ❯ test-results/frontend-state.review.test.ts:73:32
+     71|   expect(mocks.startHubEvents).toHaveBeenCalledTimes(1);
+     72|   await tick(9000);
+     73|   expect(mocks.startHubEvents).toHaveBeenCalledTimes(2);
+       |                                ^
+     74| });
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test-results/frontend-state.review.test.ts > does not claim a steer is still queued when an identity-less applied notice precedes its accepted response
+AssertionError: expected [ 'queued' ] to deeply equal [ 'unknown' ]
+
+- Expected
++ Received
+
+  [
+-   "unknown",
++   "queued",
+  ]
+
+ ❯ test-results/frontend-state.review.test.ts:92:52
+     90|     await sent;
+     91|   });
+     92|   expect(result.current.steers.map(s => s.status)).toEqual(['unknown']…
+       |                                                    ^
+     93| });
+     94|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  21:06:32
+   Duration  941ms (transform 160ms, setup 61ms, import 214ms, tests 241ms, environment 322ms)
+
+rc=1

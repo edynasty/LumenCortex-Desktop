@@ -1,0 +1,7 @@
+d532569eb19ff530e9d13af68ff0b1bf2ba48787
+65c1da3c8a174faaa04a51d123fb30ebd0c45106
+Tracked frontend extracted from frozen git archive; reused installed node_modules via copy from lock-identical implementation checkout.
+command: ./node_modules/.bin/playwright test --reporter=line visual-tests/home.spec.ts visual-tests/workspace-modes.spec.ts
+Error: http://127.0.0.1:34115/visual.html is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.
+
+rc=1

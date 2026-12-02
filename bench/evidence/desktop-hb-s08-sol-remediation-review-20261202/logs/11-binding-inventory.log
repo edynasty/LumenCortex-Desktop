@@ -1,0 +1,6 @@
+193 bindings, 17 without a production caller: AcquireWriteLease, AttachProgramDebug, ControlProgramDebug, CreateSessionWithContext, DeleteMCPConfig, GetEditDiff, GetEditSnapshot, GetExecutionTimeline, GetFileRevision, GetMCPConfigs, GetRunSnapshot, GetWorkerTree, QueryRuntimeEvents, RecentMessages, ReleaseWriteLease, SaveExecutionNotebook, SaveMCPConfig
+not reached by the bridge: -
+193	193
+193	193
+193	193
+rc=0

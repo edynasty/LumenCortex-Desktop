@@ -1,0 +1,8 @@
+255cba5cc290209cf37c757feecffb7b1b5c0643 fa5dde6d2f9b637f8b3b632025b1179bbfd6281f 1d3a1ddbded109c8e2d4b956c5f8a8d5b12a19ab test(host): receipt reconcile regression; Host-row shapes in home spec and probes; HB-S08 consumer record
+7c6e637d17330a7caaff7b032a28dda5d3ea2ed3 8922a7fa239694271f48d2c11d7ac6fab24575a5 255cba5cc290209cf37c757feecffb7b1b5c0643 fix(host): HB-S08 review remediation in the Desktop backend
+72f41e94d64abd83d5198b49400ca211f3ce6957 7edcb99a6abadc57313d0dab969856bc32f725fa 7c6e637d17330a7caaff7b032a28dda5d3ea2ed3 fix(ui): HB-S08 review remediation in the Desktop frontend
+953fb88d8f7c8042eb1c17ce3bc280dcb430f18b f90fc7d66beee55b5db0b594eeb71d980fe918c6 72f41e94d64abd83d5198b49400ca211f3ce6957 docs(host): HB-S08 remediation record and DT04-CR-16
+d532569eb19ff530e9d13af68ff0b1bf2ba48787 65c1da3c8a174faaa04a51d123fb30ebd0c45106 953fb88d8f7c8042eb1c17ce3bc280dcb430f18b fix(host): a same-project reopen still applies a changed debugger setting when no run is active
+ddd2fc1127fd02fd0b6d58604e74b3f6f85c2a20 589f6b54c5b8d8792b6e7595c67c619e7a24e57b 255cba5cc290209cf37c757feecffb7b1b5c0643 docs(review): record Desktop HB-S08 independent decision
+15004cb2659769fad6bd3f1b2cbe97f003f3b1da ff301ca1528eefdc81d4b92c8edd953a5b7cd653 255cba5cc290209cf37c757feecffb7b1b5c0643 docs(review): independent HB-S08 consumer contract and evidence review (Gemini Neon)
+9ccc20075de0f07d472e2d250348a4cb66df616c e593758203bd14fa50c567178dd4fd956f8f8f9b feat(host): add negotiated HB-S08 consumer contract

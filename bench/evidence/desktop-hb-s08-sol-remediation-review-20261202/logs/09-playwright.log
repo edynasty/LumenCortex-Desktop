@@ -1,0 +1,634 @@
+d532569eb19ff530e9d13af68ff0b1bf2ba48787
+65c1da3c8a174faaa04a51d123fb30ebd0c45106
+command: ./node_modules/.bin/playwright test --reporter=line visual-tests/home.spec.ts visual-tests/workspace-modes.spec.ts
+[WebServer] (node:47373) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 21 tests using 1 worker
+
+(node:47465) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/21] visual-tests/home.spec.ts:96:1 › @1440: an unshared title takes the room it needs instead of being capped at 60%
+[WebServer] Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @codingame/monaco-vscode-cpp-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-css-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-diff-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-docker-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-go-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-html-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-ini-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-java-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-javascript-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-json-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-make-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-markdown-basics-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-python-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-rust-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-shellscript-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-sql-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-swift-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-typescript-basics-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-xml-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-yaml-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   monaco-editor (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-api (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-api/vscode/vs/base/common/color (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-extensions-service-override (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-languages-service-override (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-textmate-service-override (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-theme-service-override (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-theme-defaults-default-extension (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   monaco-editor/esm/vs/editor/editor.worker.js?worker (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @codingame/monaco-vscode-textmate-service-override/worker?worker (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/ide/code/engine.ts)
+[WebServer]   @shikijs/langs-precompiled/typescript (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   marked (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx)
+[WebServer]   @shikijs/langs-precompiled/tsx (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/javascript (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/jsx (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/json (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/go (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/python (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/rust (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/shellscript (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/yaml (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/toml (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/markdown (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/css (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/scss (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/html (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/xml (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/sql (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/diff (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/java (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/kotlin (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/swift (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/c (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/php (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/dockerfile (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/langs-precompiled/ini (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/core (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/engine-javascript/raw (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/themes/light-plus (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer]   @shikijs/themes/dark-plus (imported by /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:14849:15
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]     at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:47144:28
+
+[WebServer] 9:01:17 PM [vite] (client) Pre-transform error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+[WebServer] 9:01:17 PM [vite] (client) Pre-transform error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+
+[WebServer] 9:01:17 PM [vite] (client) Pre-transform error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+
+[WebServer] 9:01:17 PM [vite] (client) Pre-transform error: Failed to resolve import "@shikijs/langs-precompiled/typescript" from "src/lib/highlight.ts". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts:23:27
+[WebServer]   1  |  import { CONTRAST_REPLACEMENTS } from "./highlight-colours";
+[WebServer]   2  |  const GRAMMARS = {
+[WebServer]   3  |    typescript: () => import("@shikijs/langs-precompiled/typescript"),
+[WebServer]      |                             ^
+[WebServer]   4  |    tsx: () => import("@shikijs/langs-precompiled/tsx"),
+[WebServer]   5  |    javascript: () => import("@shikijs/langs-precompiled/javascript"),
+
+[WebServer] 9:01:18 PM [vite] Internal server error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 4)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+[WebServer] 9:01:18 PM [vite] Internal server error: Failed to resolve import "@shikijs/langs-precompiled/typescript" from "src/lib/highlight.ts". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts:23:27
+[WebServer]   1  |  import { CONTRAST_REPLACEMENTS } from "./highlight-colours";
+[WebServer]   2  |  const GRAMMARS = {
+[WebServer]   3  |    typescript: () => import("@shikijs/langs-precompiled/typescript"),
+[WebServer]      |                             ^
+[WebServer]   4  |    tsx: () => import("@shikijs/langs-precompiled/tsx"),
+[WebServer]   5  |    javascript: () => import("@shikijs/langs-precompiled/javascript"),
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 1)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+[WebServer] 9:01:19 PM [vite] (client) Pre-transform error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+[WebServer] 9:01:19 PM [vite] (client) Pre-transform error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+[WebServer] 9:01:19 PM [vite] (client) Pre-transform error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+
+[WebServer] 9:01:19 PM [vite] (client) Pre-transform error: Failed to resolve import "@shikijs/langs-precompiled/typescript" from "src/lib/highlight.ts". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts:23:27
+[WebServer]   1  |  import { CONTRAST_REPLACEMENTS } from "./highlight-colours";
+[WebServer]   2  |  const GRAMMARS = {
+[WebServer]   3  |    typescript: () => import("@shikijs/langs-precompiled/typescript"),
+[WebServer]      |                             ^
+[WebServer]   4  |    tsx: () => import("@shikijs/langs-precompiled/tsx"),
+[WebServer]   5  |    javascript: () => import("@shikijs/langs-precompiled/javascript"),
+
+[WebServer] 9:01:19 PM [vite] Internal server error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 4)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+[WebServer] 9:01:19 PM [vite] Internal server error: Failed to resolve import "@shikijs/langs-precompiled/typescript" from "src/lib/highlight.ts". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts:23:27
+[WebServer]   1  |  import { CONTRAST_REPLACEMENTS } from "./highlight-colours";
+[WebServer]   2  |  const GRAMMARS = {
+[WebServer]   3  |    typescript: () => import("@shikijs/langs-precompiled/typescript"),
+[WebServer]      |                             ^
+[WebServer]   4  |    tsx: () => import("@shikijs/langs-precompiled/tsx"),
+[WebServer]   5  |    javascript: () => import("@shikijs/langs-precompiled/javascript"),
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 1)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+  1) visual-tests/home.spec.ts:96:1 › @1440: an unshared title takes the room it needs instead of being capped at 60% 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('.lc-window') to be visible
+
+
+      38 |   await page.emulateMedia({ reducedMotion: "reduce" });
+      39 |   await page.goto("/visual.html?locale=zh-CN&chrome=mac-inset");
+    > 40 |   await page.locator(".lc-window").waitFor();
+         |                                    ^
+      41 |   await page.evaluate((shapes) => {
+      42 |     const app = window.go!.main.App;
+      43 |     const original = app.GetState.bind(app);
+        at openWithShapes (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/visual-tests/home.spec.ts:40:36)
+        at /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/visual-tests/home.spec.ts:97:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/home--1440-an-unshared-tit-5154b-tead-of-being-capped-at-60-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/home--1440-an-unshared-tit-5154b-tead-of-being-capped-at-60-/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home--1440-an-unshared-tit-5154b-tead-of-being-capped-at-60-/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/home--1440-an-unshared-tit-5154b-tead-of-being-capped-at-60-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:50408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[2/21] visual-tests/home.spec.ts:106:1 › @1440: the situation gives way before the title
+[WebServer] 9:01:48 PM [vite] Internal server error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 4)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+[WebServer] 9:01:48 PM [vite] Internal server error: Failed to resolve import "@shikijs/langs-precompiled/typescript" from "src/lib/highlight.ts". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts:23:27
+[WebServer]   1  |  import { CONTRAST_REPLACEMENTS } from "./highlight-colours";
+[WebServer]   2  |  const GRAMMARS = {
+[WebServer]   3  |    typescript: () => import("@shikijs/langs-precompiled/typescript"),
+[WebServer]      |                             ^
+[WebServer]   4  |    tsx: () => import("@shikijs/langs-precompiled/tsx"),
+[WebServer]   5  |    javascript: () => import("@shikijs/langs-precompiled/javascript"),
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 1)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+  2) visual-tests/home.spec.ts:106:1 › @1440: the situation gives way before the title ─────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('.lc-window') to be visible
+
+
+      38 |   await page.emulateMedia({ reducedMotion: "reduce" });
+      39 |   await page.goto("/visual.html?locale=zh-CN&chrome=mac-inset");
+    > 40 |   await page.locator(".lc-window").waitFor();
+         |                                    ^
+      41 |   await page.evaluate((shapes) => {
+      42 |     const app = window.go!.main.App;
+      43 |     const original = app.GetState.bind(app);
+        at openWithShapes (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/visual-tests/home.spec.ts:40:36)
+        at /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/visual-tests/home.spec.ts:107:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/home--1440-the-situation-gives-way-before-the-title/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/home--1440-the-situation-gives-way-before-the-title/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home--1440-the-situation-gives-way-before-the-title/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/home--1440-the-situation-gives-way-before-the-title/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:52484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[3/21] visual-tests/home.spec.ts:118:3 › @1180: the row stays one 36px line, with the status word and the time whole
+[WebServer] 9:02:18 PM [vite] Internal server error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 4)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+[WebServer] 9:02:18 PM [vite] Internal server error: Failed to resolve import "@shikijs/langs-precompiled/typescript" from "src/lib/highlight.ts". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts:23:27
+[WebServer]   1  |  import { CONTRAST_REPLACEMENTS } from "./highlight-colours";
+[WebServer]   2  |  const GRAMMARS = {
+[WebServer]   3  |    typescript: () => import("@shikijs/langs-precompiled/typescript"),
+[WebServer]      |                             ^
+[WebServer]   4  |    tsx: () => import("@shikijs/langs-precompiled/tsx"),
+[WebServer]   5  |    javascript: () => import("@shikijs/langs-precompiled/javascript"),
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 1)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+  3) visual-tests/home.spec.ts:118:3 › @1180: the row stays one 36px line, with the status word and the time whole 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('.lc-window') to be visible
+
+
+      38 |   await page.emulateMedia({ reducedMotion: "reduce" });
+      39 |   await page.goto("/visual.html?locale=zh-CN&chrome=mac-inset");
+    > 40 |   await page.locator(".lc-window").waitFor();
+         |                                    ^
+      41 |   await page.evaluate((shapes) => {
+      42 |     const app = window.go!.main.App;
+      43 |     const original = app.GetState.bind(app);
+        at openWithShapes (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/visual-tests/home.spec.ts:40:36)
+        at /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/visual-tests/home.spec.ts:119:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/home--1180-the-row-stays-o-f3fe3-tus-word-and-the-time-whole/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/home--1180-the-row-stays-o-f3fe3-tus-word-and-the-time-whole/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home--1180-the-row-stays-o-f3fe3-tus-word-and-the-time-whole/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/home--1180-the-row-stays-o-f3fe3-tus-word-and-the-time-whole/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:55109) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[4/21] visual-tests/home.spec.ts:118:3 › @820: the row stays one 36px line, with the status word and the time whole
+[WebServer] 9:02:50 PM [vite] Internal server error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 4)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+[WebServer] 9:02:50 PM [vite] Internal server error: Failed to resolve import "@shikijs/langs-precompiled/typescript" from "src/lib/highlight.ts". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts:23:27
+[WebServer]   1  |  import { CONTRAST_REPLACEMENTS } from "./highlight-colours";
+[WebServer]   2  |  const GRAMMARS = {
+[WebServer]   3  |    typescript: () => import("@shikijs/langs-precompiled/typescript"),
+[WebServer]      |                             ^
+[WebServer]   4  |    tsx: () => import("@shikijs/langs-precompiled/tsx"),
+[WebServer]   5  |    javascript: () => import("@shikijs/langs-precompiled/javascript"),
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 1)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+  4) visual-tests/home.spec.ts:118:3 › @820: the row stays one 36px line, with the status word and the time whole 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('.lc-window') to be visible
+
+
+      38 |   await page.emulateMedia({ reducedMotion: "reduce" });
+      39 |   await page.goto("/visual.html?locale=zh-CN&chrome=mac-inset");
+    > 40 |   await page.locator(".lc-window").waitFor();
+         |                                    ^
+      41 |   await page.evaluate((shapes) => {
+      42 |     const app = window.go!.main.App;
+      43 |     const original = app.GetState.bind(app);
+        at openWithShapes (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/visual-tests/home.spec.ts:40:36)
+        at /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/visual-tests/home.spec.ts:119:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/home--820-the-row-stays-on-66a35-tus-word-and-the-time-whole/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/home--820-the-row-stays-on-66a35-tus-word-and-the-time-whole/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home--820-the-row-stays-on-66a35-tus-word-and-the-time-whole/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/home--820-the-row-stays-on-66a35-tus-word-and-the-time-whole/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:56874) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[5/21] visual-tests/home.spec.ts:118:3 › @560: the row stays one 36px line, with the status word and the time whole
+[WebServer] 9:03:20 PM [vite] Internal server error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 4)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+[WebServer] 9:03:20 PM [vite] Internal server error: Failed to resolve import "@shikijs/langs-precompiled/typescript" from "src/lib/highlight.ts". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts:23:27
+[WebServer]   1  |  import { CONTRAST_REPLACEMENTS } from "./highlight-colours";
+[WebServer]   2  |  const GRAMMARS = {
+[WebServer]   3  |    typescript: () => import("@shikijs/langs-precompiled/typescript"),
+[WebServer]      |                             ^
+[WebServer]   4  |    tsx: () => import("@shikijs/langs-precompiled/tsx"),
+[WebServer]   5  |    javascript: () => import("@shikijs/langs-precompiled/javascript"),
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 1)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+  5) visual-tests/home.spec.ts:118:3 › @560: the row stays one 36px line, with the status word and the time whole 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('.lc-window') to be visible
+
+
+      38 |   await page.emulateMedia({ reducedMotion: "reduce" });
+      39 |   await page.goto("/visual.html?locale=zh-CN&chrome=mac-inset");
+    > 40 |   await page.locator(".lc-window").waitFor();
+         |                                    ^
+      41 |   await page.evaluate((shapes) => {
+      42 |     const app = window.go!.main.App;
+      43 |     const original = app.GetState.bind(app);
+        at openWithShapes (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/visual-tests/home.spec.ts:40:36)
+        at /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/visual-tests/home.spec.ts:119:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/home--560-the-row-stays-on-4c4a3-tus-word-and-the-time-whole/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/home--560-the-row-stays-on-4c4a3-tus-word-and-the-time-whole/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home--560-the-row-stays-on-4c4a3-tus-word-and-the-time-whole/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/home--560-the-row-stays-on-4c4a3-tus-word-and-the-time-whole/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:58604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[6/21] visual-tests/workspace-modes.spec.ts:29:1 › a switch keeps the Agents composer's draft and focus, and the one terminal, in both workspaces
+[WebServer] 9:03:51 PM [vite] Internal server error: Failed to resolve import "marked" from "src/components/thread/Markdown.tsx". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/components/thread/Markdown.tsx:9:48
+[WebServer]   17 |  var _s = $RefreshSig$();
+[WebServer]   18 |  import { Fragment, useMemo } from "react";
+[WebServer]   19 |  import { Marked } from "marked";
+[WebServer]      |                          ^
+[WebServer]   20 |  import { CodeBlock } from "./CodeBlock";
+[WebServer]   21 |  const parser = new Marked({ gfm: true, breaks: false, pedantic: false, async: false });
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 4)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+
+[WebServer] 9:03:51 PM [vite] Internal server error: Failed to resolve import "@shikijs/langs-precompiled/typescript" from "src/lib/highlight.ts". Does the file exist?
+[WebServer]   Plugin: vite:import-analysis
+[WebServer]   File: /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/src/lib/highlight.ts:23:27
+[WebServer]   1  |  import { CONTRAST_REPLACEMENTS } from "./highlight-colours";
+[WebServer]   2  |  const GRAMMARS = {
+[WebServer]   3  |    typescript: () => import("@shikijs/langs-precompiled/typescript"),
+[WebServer]      |                             ^
+[WebServer]   4  |    tsx: () => import("@shikijs/langs-precompiled/tsx"),
+[WebServer]   5  |    javascript: () => import("@shikijs/langs-precompiled/javascript"),
+[WebServer]       at TransformPluginContext._formatLog (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41)
+[WebServer]       at TransformPluginContext.error (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16)
+[WebServer]       at normalizeUrl (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]       at async file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+[WebServer]       at async Promise.all (index 1)
+[WebServer]       at async TransformPluginContext.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7)
+[WebServer]       at async EnvironmentPluginContainer.transform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18)
+[WebServer]       at async loadAndTransform (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27)
+[WebServer]       at async viteTransformMiddleware (file:///Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-remediation/frontend/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:37369:24)
+

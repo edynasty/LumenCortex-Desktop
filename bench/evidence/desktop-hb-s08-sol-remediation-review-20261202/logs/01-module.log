@@ -1,0 +1,16 @@
+Desktop=d532569eb19ff530e9d13af68ff0b1bf2ba48787 65c1da3c8a174faaa04a51d123fb30ebd0c45106 Core=9ccc20075de0f07d472e2d250348a4cb66df616c
+command: go list -m -json github.com/edynasty/LumenCortex
+{
+	"Path": "github.com/edynasty/LumenCortex",
+	"Version": "v0.1.4",
+	"Replace": {
+		"Path": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200",
+		"Dir": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200",
+		"GoMod": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200/go.mod",
+		"GoVersion": "1.23.0"
+	},
+	"Dir": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200",
+	"GoMod": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200/go.mod",
+	"GoVersion": "1.23.0"
+}
+rc=0

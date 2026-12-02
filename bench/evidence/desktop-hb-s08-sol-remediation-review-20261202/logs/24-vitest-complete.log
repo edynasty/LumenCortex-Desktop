@@ -1,0 +1,56 @@
+d532569eb19ff530e9d13af68ff0b1bf2ba48787
+65c1da3c8a174faaa04a51d123fb30ebd0c45106
+Full exact Git archive, lock-identical reused dependency cache
+command: ./node_modules/.bin/vitest run
+
+ RUN  v4.1.11 /private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend
+
+Error: Uncaught [Error: Array.from requires an array-like object]
+    at reportException (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:353:9)
+    at invokeEventListeners (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+    at invokeGuardedCallback (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+    at beginWork$1 (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:27490:7)
+    at performUnitOfWork (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:26599:12) Error: Array.from requires an array-like object
+    at Boom (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/src/components/app-shell/ErrorBoundary.test.tsx:6:9)
+    at renderWithHooks (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:20103:13)
+    at beginWork (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+    at innerInvokeEventListeners (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+    at invokeEventListeners (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+Error: Uncaught [Error: Array.from requires an array-like object]
+    at reportException (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:353:9)
+    at invokeEventListeners (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+    at invokeGuardedCallback (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+    at beginWork$1 (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:27490:7)
+    at performUnitOfWork (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:26599:12) Error: Array.from requires an array-like object
+    at Boom (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/src/components/app-shell/ErrorBoundary.test.tsx:6:9)
+    at renderWithHooks (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:20103:13)
+    at beginWork (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+    at innerInvokeEventListeners (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+    at invokeEventListeners (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.jPqXsbTHJd/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+
+ Test Files  183 passed (183)
+      Tests  1435 passed (1435)
+   Start at  21:04:30
+   Duration  39.42s (transform 12.62s, setup 17.08s, import 62.84s, tests 98.84s, environment 136.53s)
+
+rc=0

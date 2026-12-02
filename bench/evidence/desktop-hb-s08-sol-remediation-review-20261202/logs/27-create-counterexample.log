@@ -1,0 +1,11 @@
+d532569eb19ff530e9d13af68ff0b1bf2ba48787
+65c1da3c8a174faaa04a51d123fb30ebd0c45106
+go test -overlay <isolated> -race -count=1 -v -run ^TestReviewWorktreeCreationFailure .
+=== RUN   TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession
+    hbs08_review_creation_overlay_test.go:22: create returned id=""; list after error has 1 sessions; model requests=0; create error=exit status 128: fatal: not a git repository (or any of the parent directories): .git
+    hbs08_review_creation_overlay_test.go:24: failed create persisted a session without returning its identity
+--- FAIL: TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession (0.31s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop	1.004s
+FAIL
+rc=1

@@ -1,0 +1,55 @@
+d532569eb19ff530e9d13af68ff0b1bf2ba48787
+65c1da3c8a174faaa04a51d123fb30ebd0c45106
+command: ./node_modules/.bin/tsc --noEmit -p .
+src/components/ide/code/engine.ts(31,25): error TS2307: Cannot find module 'monaco-editor' or its corresponding type declarations.
+src/components/ide/code/engine.ts(32,87): error TS2307: Cannot find module '@codingame/monaco-vscode-api' or its corresponding type declarations.
+src/components/ide/code/engine.ts(33,23): error TS2307: Cannot find module '@codingame/monaco-vscode-api/vscode/vs/base/common/color' or its corresponding type declarations.
+src/components/ide/code/engine.ts(34,41): error TS2307: Cannot find module '@codingame/monaco-vscode-extensions-service-override' or its corresponding type declarations.
+src/components/ide/code/engine.ts(35,41): error TS2307: Cannot find module '@codingame/monaco-vscode-languages-service-override' or its corresponding type declarations.
+src/components/ide/code/engine.ts(36,74): error TS2307: Cannot find module '@codingame/monaco-vscode-textmate-service-override' or its corresponding type declarations.
+src/components/ide/code/engine.ts(37,37): error TS2307: Cannot find module '@codingame/monaco-vscode-theme-service-override' or its corresponding type declarations.
+src/components/ide/code/engine.ts(125,10): error TS2339: Property 'MonacoEnvironment' does not exist on type 'Window & typeof globalThis'.
+src/components/ide/code/engine.ts(321,25): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/components/ide/code/engine.ts(329,25): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/components/thread/Markdown.tsx(9,49): error TS2307: Cannot find module 'marked' or its corresponding type declarations.
+src/components/thread/Markdown.tsx(88,33): error TS7006: Parameter 'token' implicitly has an 'any' type.
+src/components/thread/Markdown.tsx(88,40): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/components/thread/Markdown.tsx(125,37): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/thread/Markdown.tsx(125,43): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/components/thread/Markdown.tsx(136,38): error TS7006: Parameter 'cell' implicitly has an 'any' type.
+src/components/thread/Markdown.tsx(136,44): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/components/thread/Markdown.tsx(139,32): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/components/thread/Markdown.tsx(139,37): error TS7006: Parameter 'rowIndex' implicitly has an 'any' type.
+src/components/thread/Markdown.tsx(141,29): error TS7006: Parameter 'cell' implicitly has an 'any' type.
+src/components/thread/Markdown.tsx(141,35): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/lib/highlight.ts(13,99): error TS2307: Cannot find module '@shikijs/core' or its corresponding type declarations.
+src/lib/highlight.ts(23,28): error TS2307: Cannot find module '@shikijs/langs-precompiled/typescript' or its corresponding type declarations.
+src/lib/highlight.ts(24,21): error TS2307: Cannot find module '@shikijs/langs-precompiled/tsx' or its corresponding type declarations.
+src/lib/highlight.ts(25,28): error TS2307: Cannot find module '@shikijs/langs-precompiled/javascript' or its corresponding type declarations.
+src/lib/highlight.ts(26,21): error TS2307: Cannot find module '@shikijs/langs-precompiled/jsx' or its corresponding type declarations.
+src/lib/highlight.ts(27,22): error TS2307: Cannot find module '@shikijs/langs-precompiled/json' or its corresponding type declarations.
+src/lib/highlight.ts(28,20): error TS2307: Cannot find module '@shikijs/langs-precompiled/go' or its corresponding type declarations.
+src/lib/highlight.ts(29,24): error TS2307: Cannot find module '@shikijs/langs-precompiled/python' or its corresponding type declarations.
+src/lib/highlight.ts(30,22): error TS2307: Cannot find module '@shikijs/langs-precompiled/rust' or its corresponding type declarations.
+src/lib/highlight.ts(31,29): error TS2307: Cannot find module '@shikijs/langs-precompiled/shellscript' or its corresponding type declarations.
+src/lib/highlight.ts(32,22): error TS2307: Cannot find module '@shikijs/langs-precompiled/yaml' or its corresponding type declarations.
+src/lib/highlight.ts(33,22): error TS2307: Cannot find module '@shikijs/langs-precompiled/toml' or its corresponding type declarations.
+src/lib/highlight.ts(34,26): error TS2307: Cannot find module '@shikijs/langs-precompiled/markdown' or its corresponding type declarations.
+src/lib/highlight.ts(35,21): error TS2307: Cannot find module '@shikijs/langs-precompiled/css' or its corresponding type declarations.
+src/lib/highlight.ts(36,22): error TS2307: Cannot find module '@shikijs/langs-precompiled/scss' or its corresponding type declarations.
+src/lib/highlight.ts(37,22): error TS2307: Cannot find module '@shikijs/langs-precompiled/html' or its corresponding type declarations.
+src/lib/highlight.ts(38,21): error TS2307: Cannot find module '@shikijs/langs-precompiled/xml' or its corresponding type declarations.
+src/lib/highlight.ts(39,21): error TS2307: Cannot find module '@shikijs/langs-precompiled/sql' or its corresponding type declarations.
+src/lib/highlight.ts(40,22): error TS2307: Cannot find module '@shikijs/langs-precompiled/diff' or its corresponding type declarations.
+src/lib/highlight.ts(41,22): error TS2307: Cannot find module '@shikijs/langs-precompiled/java' or its corresponding type declarations.
+src/lib/highlight.ts(42,24): error TS2307: Cannot find module '@shikijs/langs-precompiled/kotlin' or its corresponding type declarations.
+src/lib/highlight.ts(43,23): error TS2307: Cannot find module '@shikijs/langs-precompiled/swift' or its corresponding type declarations.
+src/lib/highlight.ts(46,19): error TS2307: Cannot find module '@shikijs/langs-precompiled/c' or its corresponding type declarations.
+src/lib/highlight.ts(47,21): error TS2307: Cannot find module '@shikijs/langs-precompiled/php' or its corresponding type declarations.
+src/lib/highlight.ts(48,28): error TS2307: Cannot find module '@shikijs/langs-precompiled/dockerfile' or its corresponding type declarations.
+src/lib/highlight.ts(49,21): error TS2307: Cannot find module '@shikijs/langs-precompiled/ini' or its corresponding type declarations.
+src/lib/highlight.ts(76,14): error TS2307: Cannot find module '@shikijs/core' or its corresponding type declarations.
+src/lib/highlight.ts(77,14): error TS2307: Cannot find module '@shikijs/engine-javascript/raw' or its corresponding type declarations.
+src/lib/highlight.ts(80,23): error TS2307: Cannot find module '@shikijs/themes/light-plus' or its corresponding type declarations.
+src/lib/highlight.ts(80,61): error TS2307: Cannot find module '@shikijs/themes/dark-plus' or its corresponding type declarations.
+rc=2
