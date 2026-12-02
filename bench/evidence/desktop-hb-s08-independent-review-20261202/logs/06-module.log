@@ -1,0 +1,23 @@
+go version go1.26.5 darwin/arm64
+darwin
+arm64
+1
+off
+off
+{
+	"Path": "github.com/edynasty/LumenCortex",
+	"Version": "v0.1.4",
+	"Replace": {
+		"Path": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200",
+		"Dir": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200",
+		"GoMod": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200/go.mod",
+		"GoVersion": "1.23.0"
+	},
+	"Dir": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200",
+	"GoMod": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200/go.mod",
+	"GoVersion": "1.23.0"
+}
+github.com/edynasty/LumenCortex/host /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200/host
+github.com/edynasty/LumenCortex/hostapi /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200/hostapi
+github.com/edynasty/LumenCortex/hostclient /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200/hostclient
+github.com/edynasty/LumenCortex/runtime /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200/runtime

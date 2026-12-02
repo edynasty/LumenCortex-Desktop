@@ -1,0 +1,5 @@
+[probe 2.7s] launched LumenCortex Desktop Probe.app
+[probe 6.4s] ready pid 91345 rendering ok
+[probe 7.2s] step 01-open-project ok
+[probe 18.7s] step 03-mode-and-running-tab ok
+[probe 18.9s] run passed artifacts: /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/desktop-hbs08-native.M5O2uCVjm8/tab01/artifacts

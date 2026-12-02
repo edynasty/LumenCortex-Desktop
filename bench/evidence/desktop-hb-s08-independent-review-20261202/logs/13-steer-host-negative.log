@@ -1,0 +1,6 @@
+=== RUN   TestIndependent_HostSteerAppliedKeepsCommandIdentity
+    hbs08_independent_overlay_test.go:168: Host notice: type=agent.steer.applied durable=true hasCursor=true payload={"requestSeq":1,"steerSeq":1}; the Timeline cannot associate this applied steer with its queued command "review-steer-01"
+--- FAIL: TestIndependent_HostSteerAppliedKeepsCommandIdentity (0.34s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop	0.823s
+FAIL

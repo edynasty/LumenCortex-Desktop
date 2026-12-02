@@ -1,0 +1,230 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync"
+	"testing"
+
+	"github.com/edynasty/LumenCortex-Desktop/internal/backend"
+	lcx "github.com/edynasty/LumenCortex/runtime"
+)
+
+func TestIndependent_ReopenCanonicalWorkspaceKeepsTheSameActiveRun(t *testing.T) {
+	p := newScriptedProvider(t, "bounded fixture reply")
+	baselineHome(t, p.catalog())
+	workspace := canonicalTempDir(t)
+	alias := filepath.Join(canonicalTempDir(t), "alias")
+	if err := os.Symlink(workspace, alias); err != nil {
+		t.Fatal(err)
+	}
+	app, _ := baselineApp(t, workspace)
+	s := startHeldRun(t, app, p, "keep this run active")
+	before := hubAgentOf(t, app, s.ID)
+	after, err := app.OpenWorkspace(alias)
+	if err != nil || after.Workspace != workspace {
+		t.Fatalf("reopen canonical project: %s, %v", after.Workspace, err)
+	}
+	row, err := app.GetSession(s.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !activeRun(t, app, s.ID) {
+		t.Logf("same canonical project; origRun=%t activeAfter=%d persistedStatus=%s providerRequests=%d", before.RunID != "", len(after.ActiveRuns), row.Status, p.requests.Load())
+		t.Fatal("reopening the same canonical project did not preserve its in-flight run")
+	}
+	if run := hubAgentOf(t, app, s.ID); run.RunID != before.RunID {
+		t.Fatal("reopening replaced the in-flight run")
+	}
+}
+
+func TestIndependent_SessionRowsAcrossPagesAndAfterDelete(t *testing.T) {
+	p := newScriptedProvider(t, "local reply")
+	baselineHome(t, p.catalog())
+	app, _ := baselineApp(t, canonicalTempDir(t))
+	var created []string
+	for _, goal := range []string{"first", "second", "third", "fourth", "fifth"} {
+		row, err := app.CreateSession(goal)
+		if err != nil {
+			t.Fatal(err)
+		}
+		created = append(created, row.ID)
+	}
+	seen := map[string]bool{}
+	token := ""
+	for i := range 3 {
+		page, err := app.ListSessions(2, token)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, row := range page.Sessions {
+			if seen[row.ID] || row.Runtime == nil || row.Runtime.Kind != "local" || row.Usage != nil {
+				t.Fatalf("duplicate row, incorrect local runtime or manufactured usage: duplicate=%t runtime=%v usage=%v", seen[row.ID], row.Runtime, row.Usage)
+			}
+			seen[row.ID] = true
+		}
+		if (i < 2) != (page.NextPageToken != "") || (page.NextPageToken != "" && page.NextPageToken == token) {
+			t.Fatalf("unexpected pagination boundary on page %d", i+1)
+		}
+		token = page.NextPageToken
+	}
+	for _, id := range created {
+		if !seen[id] {
+			t.Fatal("successful pagination lost a created session")
+		}
+	}
+	id := created[0]
+	if outcome, err := app.DeleteSession(id, backend.WorktreeCleanup{}); err != nil || outcome.Result == nil {
+		t.Fatalf("delete: %+v %v", outcome, err)
+	}
+	if _, err := app.GetSession(id); err == nil || !strings.Contains(err.Error(), "NOT_FOUND") {
+		t.Fatalf("read of deleted session = %v, want NOT_FOUND", err)
+	}
+}
+
+func TestIndependent_HostSteerAppliedKeepsCommandIdentity(t *testing.T) {
+	p := newScriptedProvider(t, "fixture reply after the steer")
+	baselineHome(t, p.catalog())
+	app, _ := baselineApp(t, canonicalTempDir(t))
+	var mu sync.Mutex
+	var notices []backend.HubEventNotice
+	app.emitHubEvent = func(_ context.Context, n backend.HubEventNotice) {
+		mu.Lock()
+		defer mu.Unlock()
+		notices = append(notices, n)
+	}
+	s, err := app.CreateSession("steer fixture")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := app.StartAgent(s.ID, backend.AgentConfig{Policy: "workspace", MaxSteps: 4, Debug: &lcx.AgentDebugOptions{PauseOnStart: true}}); err != nil {
+		t.Fatal(err)
+	}
+	var paused backend.HubAgent
+	waitFor(t, "the debug fixture to pause before the model", func() bool {
+		paused = hubAgentOf(t, app, s.ID)
+		return paused.State == lcx.HubStatePaused
+	})
+	stream, err := app.StartHubEvents(s.ID, "")
+	if err != nil || stream == 0 {
+		t.Fatalf("open Host stream: %d %v", stream, err)
+	}
+	waitFor(t, "the Host opening notice", func() bool {
+		mu.Lock()
+		defer mu.Unlock()
+		for _, n := range notices {
+			if n.Opened && n.Stream == stream {
+				return true
+			}
+		}
+		return false
+	})
+	args, err := json.Marshal(backend.HubArgs{Text: "review this path"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	const commandID = "review-steer-01"
+	steer, err := app.ControlHub(backend.HubCommand{SessionID: s.ID, RunID: paused.RunID, ExpectedRevision: paused.Revision, CommandID: commandID, Verb: lcx.HubVerbSteer, Args: args})
+	if err != nil || steer.Status != lcx.HubAccepted {
+		t.Fatalf("steer: %s %v", steer.Status, err)
+	}
+	out, err := app.ControlHub(backend.HubCommand{SessionID: s.ID, RunID: paused.RunID, ExpectedRevision: steer.Revision, CommandID: "resume-fixture", Verb: lcx.HubVerbResume})
+	if err != nil || out.Status != lcx.HubAccepted {
+		t.Fatalf("resume: %s %v", out.Status, err)
+	}
+	var applied backend.HostEvent
+	waitFor(t, "the real Host agent.steer.applied notification", func() bool {
+		mu.Lock()
+		defer mu.Unlock()
+		for _, n := range notices {
+			for _, e := range n.Events {
+				if e.Type == "agent.steer.applied" {
+					applied = e
+					return true
+				}
+			}
+		}
+		return false
+	})
+	waitFor(t, "the run's single model request and completion", func() bool { return p.requests.Load() == 1 && !activeRun(t, app, s.ID) })
+	messages, err := app.MessagePage(s.ID, 0, 50)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wire, err := json.Marshal(messages)
+	if err != nil || !strings.Contains(string(wire), "review this path") {
+		t.Fatalf("the steer never entered the actual Host transcript: %v", err)
+	}
+	var data struct {
+		CommandID string `json:"commandId"`
+	}
+	if err := json.Unmarshal(applied.Data, &data); err != nil {
+		t.Fatal(err)
+	}
+	if data.CommandID != commandID {
+		t.Fatalf("Host notice: type=%s durable=%t hasCursor=%t payload=%s; the Timeline cannot associate this applied steer with its queued command %q", applied.Type, applied.Reliability == "durable", applied.Cursor != "", applied.Data, commandID)
+	}
+}
+
+func TestIndependent_RowFailureDoesNotCommitHiddenSessionOrChangeFailedOpen(t *testing.T) {
+	p := newScriptedProvider(t, "unused fixture response")
+	baselineHome(t, p.catalog())
+	bad, good := canonicalTempDir(t), canonicalTempDir(t)
+	seed, _ := baselineApp(t, bad)
+	_, createErr := seed.CreateSessionWithRuntime(strings.Repeat("x", 4<<20), nil, "local", "HEAD")
+	_, readErr := seed.GetState()
+	seed.shutdown(context.Background())
+	app, _ := baselineApp(t, good)
+	control, err := app.CreateSession("session in the original project")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, openErr := app.OpenWorkspace(bad)
+	_, oldErr := app.GetSession(control.ID)
+	t.Logf("composer create=%v; candidate state=%v; open=%v; original row after open=%v", createErr, readErr, openErr, oldErr)
+	if createErr != nil && readErr != nil {
+		t.Error("composer returned failure but persisted a row that now breaks workspace State")
+	}
+	if openErr != nil && oldErr != nil {
+		t.Error("failed workspace open did not preserve the previous workspace")
+	}
+}
+
+func TestIndependent_LocalSessionCheckoutStaysAtTheOpenedCanonicalRoot(t *testing.T) {
+	p := newScriptedProvider(t, "unused fixture response")
+	baselineHome(t, p.catalog())
+	first, second := canonicalTempDir(t), canonicalTempDir(t)
+	alias := filepath.Join(canonicalTempDir(t), "alias")
+	if err := os.Symlink(first, alias); err != nil {
+		t.Fatal(err)
+	}
+	app, _ := baselineApp(t, alias)
+	row, err := app.CreateSession("local thread")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove(alias); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(second, alias); err != nil {
+		t.Fatal(err)
+	}
+	state, err := app.GetState()
+	if err != nil || state.Workspace != first {
+		t.Fatalf("Host workspace was not kept at the first project: %v", err)
+	}
+	root, err := app.backend.SessionCheckoutRoot(context.Background(), row.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	real, err := filepath.EvalSymlinks(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if real != first {
+		t.Fatalf("Host still shows original workspace; Desktop resolved local checkout to the alias's new target: %t", real == second)
+	}
+}

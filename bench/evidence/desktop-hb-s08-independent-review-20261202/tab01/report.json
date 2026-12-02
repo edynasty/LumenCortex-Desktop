@@ -1,0 +1,79 @@
+{
+  "scenario": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol/bench/evidence/desktop-hb-s08-independent-review-20261202/probes/tab01",
+  "bundle": "/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/desktop-hbs08-native.M5O2uCVjm8/checkout/build/probe/LumenCortex Desktop Probe.app",
+  "runDir": "/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/desktop-hbs08-native.M5O2uCVjm8/tab01",
+  "startedAt": "2026-12-02T10:39:19.848Z",
+  "steps": [
+    {
+      "id": "01-open-project",
+      "ok": true,
+      "durationMs": 103,
+      "value": {
+        "reloading": true
+      },
+      "screenshot": null
+    },
+    {
+      "id": "03-mode-and-running-tab",
+      "ok": true,
+      "durationMs": 10384,
+      "value": {
+        "sameInIDE": true,
+        "sameBackInAgents": true,
+        "sameAfterClosing": true,
+        "finished": "completed",
+        "reply": true,
+        "pass": true
+      },
+      "screenshot": {
+        "path": "/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/desktop-hbs08-native.M5O2uCVjm8/tab01/artifacts/03-tab01-reopened.png",
+        "bytes": 1339099
+      },
+      "snapshot": {
+        "path": "/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/desktop-hbs08-native.M5O2uCVjm8/tab01/artifacts/03-tab01-reopened.web.png",
+        "bytes": 1834564
+      }
+    }
+  ],
+  "screenshots": "unknown",
+  "rendering": {
+    "ok": true,
+    "visibility": "visible",
+    "raf": true,
+    "at": "2026-12-02T10:39:27.086Z"
+  },
+  "hasFocus": false,
+  "projectPath": "/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/desktop-hbs08-native.M5O2uCVjm8/tab01/project",
+  "project2Path": "/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/desktop-hbs08-native.M5O2uCVjm8/tab01/project2",
+  "fakeModelPort": 51819,
+  "bundleVersion": {
+    "app": "LumenCortex Desktop",
+    "appVersion": "0.1.0",
+    "commit": "255cba5cc290209cf37c757feecffb7b1b5c0643-dirty",
+    "commitSource": "ldflags",
+    "builtAt": "2026-12-02T10:37:56Z",
+    "coreModule": "github.com/edynasty/LumenCortex",
+    "coreVersion": "(devel)",
+    "coreLocal": true,
+    "coreLocalPath": "/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200",
+    "coreRuntimeVersion": "0.1.4-preview",
+    "goVersion": "go1.26.5",
+    "goos": "darwin",
+    "goarch": "arm64",
+    "probe": true
+  },
+  "macos": "27.0.1",
+  "window": {
+    "displays": 1,
+    "height": 900,
+    "width": 1440,
+    "x": 1784,
+    "y": 63,
+    "mode": "parked",
+    "display": 0
+  },
+  "appPid": 91345,
+  "restarts": [],
+  "result": "pass",
+  "finishedAt": "2026-12-02T10:39:38.535Z"
+}

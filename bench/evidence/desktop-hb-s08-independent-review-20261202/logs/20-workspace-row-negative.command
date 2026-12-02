@@ -1,0 +1,1 @@
+scripts/with-local-core.sh go test -overlay <hbs08_independent_overlay_test.go => probes/app_consumer_test.go.txt> -race -v -count=1 -timeout 45s . -run '^TestIndependent_(RowFailureDoesNotCommitHiddenSessionOrChangeFailedOpen|LocalSessionCheckoutStaysAtTheOpenedCanonicalRoot)$'

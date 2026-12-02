@@ -1,0 +1,6 @@
+=== RUN   TestIndependent_SessionRowsAcrossPagesAndAfterDelete
+    hbs08_independent_overlay_test.go:65: duplicate row or unknown data manufactured: duplicate=false runtime=&{local } usage=<nil>
+--- FAIL: TestIndependent_SessionRowsAcrossPagesAndAfterDelete (0.20s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop	0.644s
+FAIL

@@ -1,0 +1,13 @@
+
+> lumencortex-desktop-ui@0.1.0 test
+> vitest run --maxWorkers=2 src/components/timeline/useHubStream.test.ts src/components/timeline/useTimelineEvents.test.ts src/components/timeline/TimelineView.test.tsx src/app/useWorkspaceCommands.test.tsx src/lib/session-phase.test.ts src/lib/session-ui.test.ts src/lib/session-status.test.ts src/lib/runtime-notice.test.ts src/lib/execution-tasks.test.ts src/components/sessions/useSessionsPage.test.tsx src/components/sessions/sessions-model.test.ts src/components/extensions/ToolPermissionsPanel.test.tsx src/components/worktree/WorktreeCleanupDialog.test.tsx src/app/hooks/useAgentActions.test.ts src/components/thread/ThreadSignals.test.tsx src/components/thread/MessageItem.test.tsx
+
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol/frontend
+
+
+ Test Files  16 passed (16)
+      Tests  256 passed (256)
+   Start at  18:36:09
+   Duration  8.59s (transform 1.28s, setup 602ms, import 2.64s, tests 7.69s, environment 4.05s)
+

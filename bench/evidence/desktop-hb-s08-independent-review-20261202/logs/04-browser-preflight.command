@@ -1,0 +1,1 @@
+node -e const {chromium}=require("playwright");const fs=require("node:fs"); const exe=chromium.executablePath(); console.log({node:process.version,playwright:require("playwright/package.json").version,exe});fs.accessSync(exe,fs.constants.X_OK);

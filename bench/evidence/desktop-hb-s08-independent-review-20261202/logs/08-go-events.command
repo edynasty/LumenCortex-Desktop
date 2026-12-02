@@ -1,0 +1,1 @@
+./scripts/with-local-core.sh go test -race -v -count=1 -timeout 100s . ./internal/backend -run Test(HubStream|ProjectSwitchStopsTheHubStream|DesktopKnowsExact|DesktopWorkspaceAlias|HubControlPlaneDrivesARealRun|BridgeDeclaresExactlyTheBoundAppMethods|DefaultBuildHasNoProbe)

@@ -1,0 +1,32 @@
+=== RUN   TestProjectSwitchStopsTheHubStream
+--- PASS: TestProjectSwitchStopsTheHubStream (0.76s)
+=== RUN   TestHubStreamWithoutAWindowContextIsRefused
+--- PASS: TestHubStreamWithoutAWindowContextIsRefused (0.16s)
+=== RUN   TestHubStreamsAreNumberedAndAReplacedOneGoesQuiet
+--- PASS: TestHubStreamsAreNumberedAndAReplacedOneGoesQuiet (0.23s)
+=== RUN   TestBridgeDeclaresExactlyTheBoundAppMethods
+--- PASS: TestBridgeDeclaresExactlyTheBoundAppMethods (0.02s)
+=== RUN   TestDefaultBuildHasNoProbe
+--- PASS: TestDefaultBuildHasNoProbe (0.00s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	3.044s
+=== RUN   TestHubStreamOpensAtTheEndAndDeliversNewEvents
+--- PASS: TestHubStreamOpensAtTheEndAndDeliversNewEvents (0.50s)
+=== RUN   TestHubStreamResumesEveryEventAfterItsCursor
+--- PASS: TestHubStreamResumesEveryEventAfterItsCursor (1.05s)
+=== RUN   TestHubStreamRepairsAGapFromHistory
+--- PASS: TestHubStreamRepairsAGapFromHistory (0.20s)
+=== RUN   TestHubStreamReportsItsEnd
+--- PASS: TestHubStreamReportsItsEnd (0.18s)
+=== RUN   TestHubStreamEndsWhenItsAuthorizationIsRevoked
+--- PASS: TestHubStreamEndsWhenItsAuthorizationIsRevoked (0.38s)
+=== RUN   TestHubStreamStopsAtARequiredUnknownEvent
+--- PASS: TestHubStreamStopsAtARequiredUnknownEvent (0.27s)
+=== RUN   TestDesktopKnowsExactReviewedEventTypes
+--- PASS: TestDesktopKnowsExactReviewedEventTypes (0.00s)
+=== RUN   TestDesktopWorkspaceAliasRetargetKeepsTheBinding
+--- PASS: TestDesktopWorkspaceAliasRetargetKeepsTheBinding (0.43s)
+=== RUN   TestHubControlPlaneDrivesARealRun
+--- PASS: TestHubControlPlaneDrivesARealRun (0.42s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	5.274s

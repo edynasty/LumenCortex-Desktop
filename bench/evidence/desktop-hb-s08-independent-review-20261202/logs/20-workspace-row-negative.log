@@ -1,0 +1,11 @@
+=== RUN   TestIndependent_RowFailureDoesNotCommitHiddenSessionOrChangeFailedOpen
+    hbs08_independent_overlay_test.go:187: composer create=PAYLOAD_TOO_LARGE: the encoded response exceeds the Host API limit; candidate state=PAYLOAD_TOO_LARGE: a session row exceeds the Host page limit; open=PAYLOAD_TOO_LARGE: a session row exceeds the Host page limit; original row after open=NOT_FOUND: the named object does not exist in this scope
+    hbs08_independent_overlay_test.go:189: composer returned failure but persisted a row that now breaks workspace State
+    hbs08_independent_overlay_test.go:192: failed workspace open did not preserve the previous workspace
+--- FAIL: TestIndependent_RowFailureDoesNotCommitHiddenSessionOrChangeFailedOpen (0.90s)
+=== RUN   TestIndependent_LocalSessionCheckoutStaysAtTheOpenedCanonicalRoot
+    hbs08_independent_overlay_test.go:228: Host still shows original workspace; Desktop resolved local checkout to the alias's new target: true
+--- FAIL: TestIndependent_LocalSessionCheckoutStaysAtTheOpenedCanonicalRoot (0.17s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop	2.040s
+FAIL

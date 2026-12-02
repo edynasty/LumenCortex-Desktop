@@ -1,0 +1,33 @@
+
+> lumencortex-desktop-ui@0.1.0 test
+> vitest run --maxWorkers=1 test-results/events-review.test.ts
+
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol/frontend
+
+ ❯ test-results/events-review.test.ts (1 test | 1 failed) 21ms
+   × does not skip an unapplied steer merely because the Hub projection read succeeded 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/events-review.test.ts > does not skip an unapplied steer merely because the Hub projection read succeeded
+AssertionError: expected { resumed: 'c3', status: 'queued' } to not deeply equal { resumed: 'c3', status: 'queued' }
+
+Compared values have no visual difference.
+
+ ❯ test-results/events-review.test.ts:52:48
+     50|   const resumed = mocks.startHubEvents.mock.lastCall?.[1];
+     51|   const row = result.current.steers.find(value => value.commandId === …
+     52|   expect({ resumed, status: row?.status }).not.toEqual({ resumed: "c3"…
+       |                                                ^
+     53| });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  18:36:18
+   Duration  560ms (transform 122ms, setup 45ms, import 153ms, tests 21ms, environment 226ms)
+

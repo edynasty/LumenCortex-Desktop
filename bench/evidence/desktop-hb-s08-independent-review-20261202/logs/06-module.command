@@ -1,0 +1,1 @@
+./scripts/with-local-core.sh bash -c go version && go env GOOS GOARCH CGO_ENABLED GOWORK GOPROXY && go list -m -json github.com/edynasty/LumenCortex && go list -f "{{.ImportPath}} {{.Dir}}" github.com/edynasty/LumenCortex/{host,hostapi,hostclient,runtime} && cmp docs/lumencortex.schema.json "$LCX_CORE_SOURCE/docs/lumencortex.schema.json"

@@ -1,0 +1,7 @@
+=== RUN   TestIndependent_ReopenCanonicalWorkspaceKeepsTheSameActiveRun
+    hbs08_independent_overlay_test.go:36: same canonical project; origRun=true activeAfter=0 persistedStatus=interrupted providerRequests=1
+    hbs08_independent_overlay_test.go:37: reopening the same canonical project did not preserve its in-flight run
+--- FAIL: TestIndependent_ReopenCanonicalWorkspaceKeepsTheSameActiveRun (0.38s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop	1.061s
+FAIL
