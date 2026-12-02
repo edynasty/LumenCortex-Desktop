@@ -2,17 +2,53 @@ name: ci
 
 on:
   push:
+    branches: [main]
+    paths-ignore:
+      - '*.md'
+      - 'docs/**'
   pull_request:
+    branches: [main]
+    paths-ignore:
+      - '*.md'
+      - 'docs/**'
+  workflow_dispatch:
+    inputs:
+      core_candidate_sha:
+        description: Optional 40-hex edynasty/LumenCortex commit SHA for explicit cross-repo integration
+        required: false
+        default: ''
+        type: string
+      check_core_main:
+        description: Explicitly run optional compatibility check against edynasty/LumenCortex main
+        required: false
+        default: false
+        type: boolean
+      run_visual_qa:
+        description: Run Playwright visual QA suite
+        required: false
+        default: true
+        type: boolean
+      run_macos_build:
+        description: Run universal macOS Wails build
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
 
 concurrency:
-  group: desktop-ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: desktop-ci-${{ github.event_name == 'workflow_dispatch' && format('dispatch-{0}', github.sha) || github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   frontend:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -29,9 +65,13 @@ jobs:
         run: npm run build
 
   visual-qa:
+    if: github.event_name != 'workflow_dispatch' || inputs.run_visual_qa
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -47,47 +87,206 @@ jobs:
         if: always()
         with:
           name: visual-qa-screenshots
-          path: frontend/test-results/**/*.png
+          path: |
+            frontend/test-results/**/*.png
+            frontend/test-results/**/error-context.md
           if-no-files-found: warn
           retention-days: 14
 
   backend:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Resolve Desktop Core dependency mode
+        id: core-pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          core_repo="edynasty/LumenCortex"
+          core_sha=""
+          if [[ -f .github/core-dev-pin.env ]]; then
+            while IFS='=' read -r k v; do
+              [[ -z "$k" || "$k" =~ ^[[:space:]]*# ]] && continue
+              case "$k" in
+                CORE_DEV_REPO) core_repo="$v" ;;
+                CORE_DEV_SHA) core_sha="$v" ;;
+              esac
+            done < .github/core-dev-pin.env
+          fi
+          if [[ -n "$core_sha" ]]; then
+            if [[ ! "$core_sha" =~ ^[a-f0-9]{40}$ ]]; then
+              echo "::error::CORE_DEV_SHA in .github/core-dev-pin.env must be a 40-hex commit SHA (got: $core_sha)"
+              exit 1
+            fi
+            echo "mode=dev-pin" >> "$GITHUB_OUTPUT"
+            echo "repo=$core_repo" >> "$GITHUB_OUTPUT"
+            echo "sha=$core_sha" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=published" >> "$GITHUB_OUTPUT"
+            echo "repo=$core_repo" >> "$GITHUB_OUTPUT"
+            echo "sha=" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Checkout exact pinned Core dev candidate
+        if: steps.core-pin.outputs.mode == 'dev-pin'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.core-pin.outputs.repo }}
+          ref: ${{ steps.core-pin.outputs.sha }}
+          path: _core
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version: '1.27.x'
           cache: true
-      - run: go mod tidy
-      - run: git diff --exit-code -- go.mod go.sum
-      - run: go test -v -timeout 90s ./internal/backend
-      - run: go vet ./internal/backend
+      - name: Verify Core pin, build, vet, and test backend (dev-pin mode)
+        if: steps.core-pin.outputs.mode == 'dev-pin'
+        shell: bash
+        env:
+          EXPECTED_CORE_SHA: ${{ steps.core-pin.outputs.sha }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(git -C _core rev-parse HEAD)"
+          actual_tree="$(git -C _core rev-parse 'HEAD^{tree}')"
+          printf 'core_mode=dev-pin core_head=%s core_tree=%s\n' "$actual_sha" "$actual_tree"
+          if [[ "$actual_sha" != "$EXPECTED_CORE_SHA" ]]; then
+            echo "::error::checked-out Core HEAD ($actual_sha) != expected ($EXPECTED_CORE_SHA)"
+            exit 1
+          fi
+          LCX_CORE_SOURCE="${GITHUB_WORKSPACE}/_core" scripts/with-local-core.sh bash -ceu '
+            go list -m -json github.com/edynasty/LumenCortex
+            go mod download
+            go build ./...
+            go test -v -count=1 -timeout 120s ./internal/backend
+            go vet ./internal/backend
+          '
+          git diff --exit-code -- go.mod go.sum
+      - name: Verify Core pin, build, vet, and test backend (published mode)
+        if: steps.core-pin.outputs.mode == 'published'
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "core_mode=published"
+          go list -m -json github.com/edynasty/LumenCortex
+          go mod tidy
+          git diff --exit-code -- go.mod go.sum
+          go build ./...
+          go test -v -count=1 -timeout 120s ./internal/backend
+          go vet ./internal/backend
 
-  # I13: catch core regressions that surface through Desktop before the pin
-  # moves. The checkout is disposable, so mutating go.mod/go.sum here is safe.
-  core-head:
+  # Explicit cross-repo Core integration: verifies either an exact pushed Core candidate SHA
+  # or an explicitly opted-in Core main compatibility check, without spamming feature pushes.
+  core-integration:
+    if: github.event_name == 'workflow_dispatch' && (inputs.core_candidate_sha != '' || inputs.check_core_main)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate cross-repo Core target
+        id: target
+        shell: bash
+        env:
+          CORE_SHA: ${{ inputs.core_candidate_sha }}
+          CHECK_MAIN: ${{ inputs.check_core_main }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$CORE_SHA" ]]; then
+            if [[ ! "$CORE_SHA" =~ ^[a-f0-9]{40}$ ]]; then
+              echo "::error::core_candidate_sha must be a 40-hex commit SHA (got: $CORE_SHA)"
+              exit 1
+            fi
+            echo "mode=candidate-sha" >> "$GITHUB_OUTPUT"
+            echo "ref=$CORE_SHA" >> "$GITHUB_OUTPUT"
+          elif [[ "$CHECK_MAIN" == "true" ]]; then
+            echo "mode=core-main-compat" >> "$GITHUB_OUTPUT"
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::core-integration requires core_candidate_sha or check_core_main=true"
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           repository: edynasty/LumenCortex
-          path: core
+          ref: ${{ steps.target.outputs.ref }}
+          path: _core
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version: '1.27.x'
           cache: true
-      - run: go mod edit -replace github.com/edynasty/LumenCortex=${{ github.workspace }}/core
-      - run: go mod tidy
-      - run: go build ./...
-      - run: go test -v -timeout 90s ./internal/backend
-      - run: go vet ./internal/backend
+      - name: Run Desktop backend against target Core revision
+        shell: bash
+        env:
+          TARGET_MODE: ${{ steps.target.outputs.mode }}
+          TARGET_REF: ${{ steps.target.outputs.ref }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(git -C _core rev-parse HEAD)"
+          actual_tree="$(git -C _core rev-parse 'HEAD^{tree}')"
+          printf 'core_integration_mode=%s target_ref=%s core_head=%s core_tree=%s\n' \
+            "$TARGET_MODE" "$TARGET_REF" "$actual_sha" "$actual_tree"
+          if [[ "$TARGET_MODE" == "candidate-sha" && "$actual_sha" != "$TARGET_REF" ]]; then
+            echo "::error::checked-out Core HEAD ($actual_sha) != core_candidate_sha ($TARGET_REF)"
+            exit 1
+          fi
+          LCX_CORE_SOURCE="${GITHUB_WORKSPACE}/_core" scripts/with-local-core.sh bash -ceu '
+            go list -m -json github.com/edynasty/LumenCortex
+            go mod download
+            go build ./...
+            go test -v -count=1 -timeout 120s ./internal/backend
+            go vet ./internal/backend
+          '
+          git diff --exit-code -- go.mod go.sum
 
   macos-build:
+    if: github.event_name != 'workflow_dispatch' || inputs.run_macos_build
     runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Resolve Desktop Core dependency mode
+        id: core-pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          core_repo="edynasty/LumenCortex"
+          core_sha=""
+          if [[ -f .github/core-dev-pin.env ]]; then
+            while IFS='=' read -r k v; do
+              [[ -z "$k" || "$k" =~ ^[[:space:]]*# ]] && continue
+              case "$k" in
+                CORE_DEV_REPO) core_repo="$v" ;;
+                CORE_DEV_SHA) core_sha="$v" ;;
+              esac
+            done < .github/core-dev-pin.env
+          fi
+          if [[ -n "$core_sha" ]]; then
+            if [[ ! "$core_sha" =~ ^[a-f0-9]{40}$ ]]; then
+              echo "::error::CORE_DEV_SHA in .github/core-dev-pin.env must be a 40-hex commit SHA (got: $core_sha)"
+              exit 1
+            fi
+            echo "mode=dev-pin" >> "$GITHUB_OUTPUT"
+            echo "repo=$core_repo" >> "$GITHUB_OUTPUT"
+            echo "sha=$core_sha" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=published" >> "$GITHUB_OUTPUT"
+            echo "repo=$core_repo" >> "$GITHUB_OUTPUT"
+            echo "sha=" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Checkout exact pinned Core dev candidate
+        if: steps.core-pin.outputs.mode == 'dev-pin'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.core-pin.outputs.repo }}
+          ref: ${{ steps.core-pin.outputs.sha }}
+          path: _core
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version: '1.27.x'
@@ -97,9 +296,37 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: go mod download
-      - run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0
-      - run: wails build -clean -platform darwin/universal
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0
+      - name: Build macOS universal app (dev-pin mode)
+        if: steps.core-pin.outputs.mode == 'dev-pin'
+        shell: bash
+        env:
+          EXPECTED_CORE_SHA: ${{ steps.core-pin.outputs.sha }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(git -C _core rev-parse HEAD)"
+          actual_tree="$(git -C _core rev-parse 'HEAD^{tree}')"
+          printf 'core_mode=dev-pin core_head=%s core_tree=%s\n' "$actual_sha" "$actual_tree"
+          if [[ "$actual_sha" != "$EXPECTED_CORE_SHA" ]]; then
+            echo "::error::checked-out Core HEAD ($actual_sha) != expected ($EXPECTED_CORE_SHA)"
+            exit 1
+          fi
+          LCX_CORE_SOURCE="${GITHUB_WORKSPACE}/_core" scripts/with-local-core.sh bash -ceu '
+            go list -m -json github.com/edynasty/LumenCortex
+            go mod download
+            wails build -clean -platform darwin/universal
+          '
+          git diff --exit-code -- go.mod go.sum
+      - name: Build macOS universal app (published mode)
+        if: steps.core-pin.outputs.mode == 'published'
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "core_mode=published"
+          go list -m -json github.com/edynasty/LumenCortex
+          go mod download
+          wails build -clean -platform darwin/universal
       - uses: actions/upload-artifact@v4
         with:
           name: LumenCortex-macOS-universal
