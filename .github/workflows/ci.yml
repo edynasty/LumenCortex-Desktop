@@ -45,6 +45,8 @@ jobs:
   frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,8 +95,10 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  # Desktop targets macOS (macOS-first policy; Linux Eval lcx-broker sandbox is deferred under
+  # COGNITIVE-V1-PUB-CI-001), so backend tests run on macos-latest without skipping Eval tests.
   backend:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -180,7 +184,7 @@ jobs:
   # or an explicitly opted-in Core main compatibility check, without spamming feature pushes.
   core-integration:
     if: github.event_name == 'workflow_dispatch' && (inputs.core_candidate_sha != '' || inputs.check_core_main)
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -246,6 +250,8 @@ jobs:
     if: github.event_name != 'workflow_dispatch' || inputs.run_macos_build
     runs-on: macos-latest
     timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v4
         with:
