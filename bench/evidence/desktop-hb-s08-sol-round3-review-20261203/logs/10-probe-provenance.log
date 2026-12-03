@@ -1,0 +1,7 @@
+Go focused top-level PASS SKIP FAIL (pre-GOFLAGS): 51 1 1
+Host focused top-level PASS: 13
+Original fixture hashes:
+8c3bdd41aeeb5c3ea4f73fcbb14398c997aa10a1ac062ee60ca7eb21d6020b96  desktop-2.0-hb-s08-sol-round2/bench/evidence/desktop-hb-s08-sol-round2-review-20261203/probes/app-round2.go.txt
+c3fa3db39bfd434c6850a8fcff1097def6c2e130cbade30097c412984a467286  desktop-2.0-hb-s08-sol-round2/bench/evidence/desktop-hb-s08-sol-round2-review-20261203/probes/state-round2.review.test.ts
+542c7d601e69ad7589082313faeb33a446317b9bba9671ee8c5f0c8804804db3  desktop-2.0-hb-s08-sol-remediation/bench/evidence/desktop-hb-s08-sol-remediation-review-20261202/probes/creation.review.go.txt
+8b71ec6958e952237d565fb5cefe0de15e8a55c952042707073c72b8744feca1  desktop-2.0-hb-s08-sol-remediation/bench/evidence/desktop-hb-s08-sol-remediation-review-20261202/probes/frontend-state.review.test.ts

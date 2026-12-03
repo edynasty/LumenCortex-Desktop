@@ -1,0 +1,9 @@
+=== RUN   TestSolR3_FailedWorkspaceOpenDoesNotConsumeSchedule
+    hbs08_sol_r3_scheduler_overlay_test.go:64: A remains owner; B open failed (CANCELLED: the request was cancelled by the caller); unopened B durable schedule fire_count=1 status="fired" job_admitted=true
+    hbs08_sol_r3_scheduler_overlay_test.go:65: B's durable one-shot was consumed before Desktop committed B (fire_count=1)
+--- FAIL: TestSolR3_FailedWorkspaceOpenDoesNotConsumeSchedule (0.85s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	1.796s
+FAIL
+
+exit_code=1

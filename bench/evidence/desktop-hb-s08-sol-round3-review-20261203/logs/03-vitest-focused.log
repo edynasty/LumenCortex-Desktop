@@ -1,0 +1,11 @@
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round3/frontend
+
+
+ Test Files  18 passed (18)
+      Tests  132 passed (132)
+   Start at  10:39:49
+   Duration  5.23s (transform 1.34s, setup 761ms, import 3.11s, tests 6.48s, environment 5.63s)
+
+
+exit_code=0

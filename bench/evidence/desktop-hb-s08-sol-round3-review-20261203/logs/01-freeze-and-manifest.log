@@ -1,0 +1,13 @@
+candidate=bff7f825d24a2045902eb4f4126c8f732afffbec
+tree=76bd12f1a43d84ba709600d50d479438b1966afd
+parent=955019843f556be485dc7b8017cc5006310fb304
+core=9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree=e593758203bd14fa50c567178dd4fd956f8f8f9b
+ 41 files changed, 3263 insertions(+), 438 deletions(-)
+bff7f825d24a2045902eb4f4126c8f732afffbec	refs/heads/feat/desktop-2.0-dt04-host-integration
+review/desktop-2.0-hb-s08-sol ddd2fc1127fd02fd0b6d58604e74b3f6f85c2a20 docs(review): record Desktop HB-S08 independent decision
+review/desktop-2.0-hb-s08-neon 15004cb2659769fad6bd3f1b2cbe97f003f3b1da docs(review): independent HB-S08 consumer contract and evidence review (Gemini Neon)
+review/desktop-2.0-hb-s08-sol-remediation f82c38cec505669d39b905e9ad23c4cb78e6ee72 docs(review): record Sol HB-S08 remediation revalidation
+review/desktop-2.0-hb-s08-neon-remediation 78b1f896afbecb0845ca4570552163f79247236b docs(review): independent HB-S08 remediation contract and evidence review (Gemini Neon)
+review/desktop-2.0-hb-s08-sol-round2 9d5804912fdbfb1c87d0a4a2e4737a3400cb9bea docs(review): record Desktop HB-S08 round 2 revalidation
+manifest_ok=515 manifest_fail=0

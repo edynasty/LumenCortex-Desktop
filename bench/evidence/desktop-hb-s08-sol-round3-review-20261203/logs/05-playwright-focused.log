@@ -1,0 +1,14 @@
+[WebServer] (node:96652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:96677) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 visual-tests/workspace-modes.spec.ts:71:1 › a switch asks nothing of Core: a running thread, its runtime and the terminal are left alone (8.6s)
+  ✓  2 visual-tests/workspace-modes.spec.ts:203:3 › @1440: the badge opens the inbox under it; a gate is approved in place, a row opens its session in Agents (1.2s)
+  ✓  3 visual-tests/workspace-modes.spec.ts:203:3 › @560: the badge opens the inbox under it; a gate is approved in place, a row opens its session in Agents (991ms)
+
+  3 passed (12.8s)
+
+exit_code=0

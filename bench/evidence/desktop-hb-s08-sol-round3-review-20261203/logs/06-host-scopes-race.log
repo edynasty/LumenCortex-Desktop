@@ -1,0 +1,30 @@
+=== RUN   TestHostRevokedGrantRefusesWithoutFallback
+--- PASS: TestHostRevokedGrantRefusesWithoutFallback (0.21s)
+=== RUN   TestHostDeleteRefusesWithoutGrantAndNeverFallsBack
+--- PASS: TestHostDeleteRefusesWithoutGrantAndNeverFallsBack (1.31s)
+=== RUN   TestHubStreamOpensAtTheEndAndDeliversNewEvents
+--- PASS: TestHubStreamOpensAtTheEndAndDeliversNewEvents (0.27s)
+=== RUN   TestHubStreamResumesEveryEventAfterItsCursor
+--- PASS: TestHubStreamResumesEveryEventAfterItsCursor (1.38s)
+=== RUN   TestHubStreamRepairsAGapFromHistory
+--- PASS: TestHubStreamRepairsAGapFromHistory (0.78s)
+=== RUN   TestHubStreamReportsItsEnd
+--- PASS: TestHubStreamReportsItsEnd (0.29s)
+=== RUN   TestHubStreamEndsWhenItsAuthorizationIsRevoked
+--- PASS: TestHubStreamEndsWhenItsAuthorizationIsRevoked (0.26s)
+=== RUN   TestHubStreamStopsAtARequiredUnknownEvent
+--- PASS: TestHubStreamStopsAtARequiredUnknownEvent (0.29s)
+=== RUN   TestHostEventCursorOfAnotherFilterIsAReset
+--- PASS: TestHostEventCursorOfAnotherFilterIsAReset (0.34s)
+=== RUN   TestHostEventsHistoryIsCoresHistory
+--- PASS: TestHostEventsHistoryIsCoresHistory (0.37s)
+=== RUN   TestHostEventsHistoryRefusesANewerEventSchema
+--- PASS: TestHostEventsHistoryRefusesANewerEventSchema (0.00s)
+=== RUN   TestHostDeleteStaleDiscardAndRedelete
+--- PASS: TestHostDeleteStaleDiscardAndRedelete (1.43s)
+=== RUN   TestHostEventsHistoryIsScopedToTheSession
+--- PASS: TestHostEventsHistoryIsScopedToTheSession (0.17s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	8.571s
+
+exit_code=0

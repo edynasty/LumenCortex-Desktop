@@ -1,0 +1,66 @@
+package backend
+
+import (
+	"context"
+	"database/sql"
+	"path/filepath"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	lcx "github.com/edynasty/LumenCortex/runtime"
+)
+
+// Cancel during the final Desktop precheck (return the value read just before cancellation).
+// lcx.Open takes no caller context. The subsequent real Embedded Host handshake sees cancellation.
+type cancelAfterPrechecks struct {
+	context.Context
+	cancel context.CancelFunc
+	checks atomic.Int32
+}
+
+func (c *cancelAfterPrechecks) Err() error {
+	err := c.Context.Err()
+	if c.checks.Add(1) == 3 {
+		c.cancel()
+	}
+	return err
+}
+
+func TestSolR3_FailedWorkspaceOpenDoesNotConsumeSchedule(t *testing.T) {
+	t.Setenv("XDG_STATE_HOME", t.TempDir())
+	a, b := canonicalDir(t), canonicalDir(t)
+	seed := openRuntime(t, b)
+	background := context.Background()
+	entry, err := seed.engine.CreateSchedule(background, lcx.ScheduleRequest{
+		Name: "review-local-no-op", Kind: "shell", Command: ":", MissedPolicy: "run_once",
+		Trigger: lcx.ScheduleTrigger{Kind: "once", At: time.Now().UTC().Add(time.Hour).Format(time.RFC3339)},
+	})
+	if err != nil { t.Fatal(err) }
+	dbPath := filepath.Join(seed.engine.StateInfo().Path, "lumencortex.db")
+	if err := seed.Close(); err != nil { t.Fatal(err) }
+
+	// Age only this test row after the seeding engine has stopped. This removes timer races:
+	// scheduler.Start's synchronous missed-policy pass must see it as overdue.
+	db, err := sql.Open("sqlite3", dbPath)
+	if err != nil { t.Fatal(err) }
+	defer db.Close()
+	res, err := db.Exec("UPDATE scheduled_tasks SET next_run_at = ? WHERE schedule_id = ?",
+		time.Now().UTC().Add(-10*time.Minute).Format("2006-01-02T15:04:05.000000000Z"), entry.ID)
+	if err != nil { t.Fatal(err) }
+	if n, err := res.RowsAffected(); err != nil || n != 1 { t.Fatalf("seeded rows=%d err=%v", n, err) }
+
+	r := openRuntime(t, a)
+	owner := r.Owner()
+	ctx, cancel := context.WithCancel(background)
+	defer cancel()
+	_, openErr := r.OpenWorkspace(&cancelAfterPrechecks{Context: ctx, cancel: cancel}, b)
+	if openErr == nil || r.Owner() != owner || ctx.Err() != context.Canceled {
+		t.Fatalf("expected failed B open with A still active, owner=%+v ctx=%v err=%v", r.Owner(), ctx.Err(), openErr)
+	}
+	var count int64
+	var ref, status sql.NullString
+	if err := db.QueryRow("SELECT fire_count, last_ref, last_status FROM scheduled_tasks WHERE schedule_id = ?", entry.ID).Scan(&count, &ref, &status); err != nil { t.Fatal(err) }
+	t.Logf("A remains owner; B open failed (%v); unopened B durable schedule fire_count=%d status=%q job_admitted=%t", openErr, count, status.String, ref.String != "")
+	if count != 0 { t.Fatalf("B's durable one-shot was consumed before Desktop committed B (fire_count=%d)", count) }
+}

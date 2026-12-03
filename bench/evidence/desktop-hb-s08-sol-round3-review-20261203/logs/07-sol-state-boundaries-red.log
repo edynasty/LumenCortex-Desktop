@@ -1,0 +1,133 @@
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round3/frontend
+
+ ❯ test-results/round3-boundaries.review.test.ts (5 tests | 5 failed) 194ms
+   × R3 history resumes page six after one transient error with no later Wails notices 18ms
+   × R3 dedup pressure must not let a replayed old durable event mutate a fresh Steer 7ms
+   × R3 tombstone reconciliation must use current live absence, not a previous optimistic prune 56ms
+   × R3 tombstone capacity cannot evict an ID still in a stale projection 55ms
+   × R3 partial approval readback can show B workflow without relabelling A transcript as B 56ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/round3-boundaries.review.test.ts > R3 history resumes page six after one transient error with no later Wails notices
+AssertionError: expected 1 to be greater than or equal to 2
+ ❯ test-results/round3-boundaries.review.test.ts:55:80
+     53|   await tick(90_000);
+     54|   expect(m.eventsHistory.mock.calls.map((args) => args[1])).toEqual(ex…
+     55|   expect(m.eventsHistory.mock.calls.filter((args) => args[1] === 'c6')…
+       |                                                                                ^
+     56|   expect(result.current.error).not.toContain('temporary history read f…
+     57| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  test-results/round3-boundaries.review.test.ts > R3 dedup pressure must not let a replayed old durable event mutate a fresh Steer
+AssertionError: expected [ 'unknown', 'unknown' ] to deeply equal [ 'unknown', 'queued' ]
+
+- Expected
++ Received
+
+  [
+    "unknown",
+-   "queued",
++   "unknown",
+  ]
+
+ ❯ test-results/round3-boundaries.review.test.ts:75:52
+     73|   expect(result.current.steers.map(s => s.status)).toEqual(['unknown',…
+     74|   deliver(24, { events: [old], cursor: old.cursor });
+     75|   expect(result.current.steers.map(s => s.status)).toEqual(['unknown',…
+       |                                                    ^
+     76| });
+     77|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  test-results/round3-boundaries.review.test.ts > R3 tombstone reconciliation must use current live absence, not a previous optimistic prune
+AssertionError: expected [ { id: 'deleted', …(4) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "createdAt": "2026-12-03T00:00:00Z",
++     "goal": "deleted",
++     "id": "deleted",
++     "status": "completed",
++     "updatedAt": "2026-12-03T00:00:00Z",
++   },
++ ]
+
+ ❯ test-results/round3-boundaries.review.test.ts:88:35
+     86|   await act(async () => { result.current.reload(); }); // authoritativ…
+     87|   expect(m.listSessions).toHaveBeenCalledTimes(2);
+     88|   expect(result.current.sessions).toEqual([]);
+       |                                   ^
+     89| });
+     90|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  test-results/round3-boundaries.review.test.ts > R3 tombstone capacity cannot evict an ID still in a stale projection
+AssertionError: expected [ { id: 'deleted', …(4) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "createdAt": "2026-12-03T00:00:00Z",
++     "goal": "deleted",
++     "id": "deleted",
++     "status": "completed",
++     "updatedAt": "2026-12-03T00:00:00Z",
++   },
++ ]
+
+ ❯ test-results/round3-boundaries.review.test.ts:98:35
+     96|   expect(result.current.sessions).toEqual([]);
+     97|   act(() => result.current.forget(Array.from({ length: TOMBSTONE_MAX }…
+     98|   expect(result.current.sessions).toEqual([]);
+       |                                   ^
+     99| });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  test-results/round3-boundaries.review.test.ts > R3 partial approval readback can show B workflow without relabelling A transcript as B
+AssertionError: expected [ { seq: 1, role: 'user', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "content": "A-only transcript",
++     "role": "user",
++     "seq": 1,
++   },
++ ]
+
+ ❯ test-results/round3-boundaries.review.test.ts:120:35
+    118|   await act(async () => { await expect(result.current.refreshCurrent('…
+    119|   expect(result.current.workflowSummary).toEqual(summaryB);
+    120|   expect(result.current.messages).toEqual([]);
+       |                                   ^
+    121| });
+    122|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  10:49:21
+   Duration  993ms (transform 181ms, setup 73ms, import 234ms, tests 194ms, environment 380ms)
+
+
+exit_code=1

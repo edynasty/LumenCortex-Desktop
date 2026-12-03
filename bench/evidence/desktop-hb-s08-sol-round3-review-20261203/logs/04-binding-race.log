@@ -1,0 +1,10 @@
+=== RUN   TestHostDirectAllowlist
+--- PASS: TestHostDirectAllowlist (2.67s)
+=== RUN   TestHostBaselineWailsBindings
+--- PASS: TestHostBaselineWailsBindings (0.02s)
+=== RUN   TestHostBaselineManifestsListTheSameBindings
+--- PASS: TestHostBaselineManifestsListTheSameBindings (0.05s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	4.706s
+
+exit_code=0
