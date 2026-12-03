@@ -1,0 +1,21 @@
+561458e0c0a7bf01c207a3d653520a13a8d45e2c
+0121fc297a26237066bbc60eae3ee11e1d45d867
+github.com/edynasty/LumenCortex v0.1.4 => /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200
+go test -race -v -count=1 -timeout 35s -run ^Test(BorrowerAndDependentsThroughDesktop|HostDeleteStaleDiscardAndRedelete|HostDeleteRefusesWithoutGrantAndNeverFallsBack|HostMessagePage(IsCoresTranscript|TrimmedByBytesPagesEveryRowOnce)|SchemaIdentityWithCore|CancelSubtreeStopsARunningTask)$ ./internal/backend
+=== RUN   TestSchemaIdentityWithCore
+--- PASS: TestSchemaIdentityWithCore (0.00s)
+=== RUN   TestHostDeleteRefusesWithoutGrantAndNeverFallsBack
+--- PASS: TestHostDeleteRefusesWithoutGrantAndNeverFallsBack (1.19s)
+=== RUN   TestHostMessagePageIsCoresTranscript
+--- PASS: TestHostMessagePageIsCoresTranscript (0.53s)
+=== RUN   TestHostMessagePageTrimmedByBytesPagesEveryRowOnce
+--- PASS: TestHostMessagePageTrimmedByBytesPagesEveryRowOnce (4.51s)
+=== RUN   TestHostDeleteStaleDiscardAndRedelete
+--- PASS: TestHostDeleteStaleDiscardAndRedelete (1.12s)
+=== RUN   TestCancelSubtreeStopsARunningTask
+--- PASS: TestCancelSubtreeStopsARunningTask (1.11s)
+=== RUN   TestBorrowerAndDependentsThroughDesktop
+--- PASS: TestBorrowerAndDependentsThroughDesktop (1.33s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	11.822s
+rc=0

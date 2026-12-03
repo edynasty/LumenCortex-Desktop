@@ -1,0 +1,173 @@
+561458e0c0a7bf01c207a3d653520a13a8d45e2c
+0121fc297a26237066bbc60eae3ee11e1d45d867
+9ccc20075de0f07d472e2d250348a4cb66df616c
+e593758203bd14fa50c567178dd4fd956f8f8f9b
+github.com/edynasty/LumenCortex v0.1.4 => /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200
+go test -overlay ... -race -v -count=1 -timeout 95s -run <focused HB/SR and original creation> . ./internal/backend
+=== RUN   TestHubStreamWithoutAWindowContextIsRefused
+--- PASS: TestHubStreamWithoutAWindowContextIsRefused (0.29s)
+=== RUN   TestHubStreamsAreNumberedAndAReplacedOneGoesQuiet
+--- PASS: TestHubStreamsAreNumberedAndAReplacedOneGoesQuiet (0.23s)
+=== RUN   TestSR01_AppOpenWorkspaceSerializesCleanupAcrossConcurrentOpens
+--- PASS: TestSR01_AppOpenWorkspaceSerializesCleanupAcrossConcurrentOpens (0.56s)
+=== RUN   TestSR01_AppShutdownSerializesWithOpenWorkspaceAndRejectsLateOpen
+--- PASS: TestSR01_AppShutdownSerializesWithOpenWorkspaceAndRejectsLateOpen (0.48s)
+=== RUN   TestSR02_StartHubEventsFailurePreservesExistingLiveStream
+--- PASS: TestSR02_StartHubEventsFailurePreservesExistingLiveStream (0.26s)
+=== RUN   TestSR02_StartHubEventsAtomicReplacementAndNoOverlap
+--- PASS: TestSR02_StartHubEventsAtomicReplacementAndNoOverlap (0.27s)
+=== RUN   TestSR06_SolProbe_WorktreeCreateFailureLeavesNoHiddenSession
+--- PASS: TestSR06_SolProbe_WorktreeCreateFailureLeavesNoHiddenSession (0.27s)
+=== RUN   TestBridgeDeclaresExactlyTheBoundAppMethods
+--- PASS: TestBridgeDeclaresExactlyTheBoundAppMethods (0.02s)
+=== RUN   TestWireTypesMatchGoDTOs
+--- PASS: TestWireTypesMatchGoDTOs (0.01s)
+=== RUN   TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession
+    hbs08_round2_overlay_test.go:22: create returned id=""; list after error has 0 sessions; model requests=0; create error=worktree requires a git repository: fatal: not a git repository (or any of the parent directories): .git
+--- PASS: TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession (0.29s)
+=== RUN   TestHostDirectAllowlist
+--- PASS: TestHostDirectAllowlist (5.95s)
+=== RUN   TestHostBaseline_WS01_OpenWorkspaceState
+--- PASS: TestHostBaseline_WS01_OpenWorkspaceState (0.23s)
+=== RUN   TestHostBaseline_SES01_SessionCreateListReadPatch
+--- PASS: TestHostBaseline_SES01_SessionCreateListReadPatch (0.31s)
+=== RUN   TestHostBaseline_SES02_RunEventsAndReply
+--- PASS: TestHostBaseline_SES02_RunEventsAndReply (0.43s)
+=== RUN   TestHostBaseline_SES03_CancelInterrupts
+--- PASS: TestHostBaseline_SES03_CancelInterrupts (0.38s)
+=== RUN   TestHostBaseline_SES04_ResumeInANewApp
+--- PASS: TestHostBaseline_SES04_ResumeInANewApp (0.42s)
+=== RUN   TestHostBaseline_LIFE01_ProjectSwitchStopsTheRun
+--- PASS: TestHostBaseline_LIFE01_ProjectSwitchStopsTheRun (0.39s)
+=== RUN   TestHostBaseline_LIFE02_ShutdownStopsTheRun
+--- PASS: TestHostBaseline_LIFE02_ShutdownStopsTheRun (0.41s)
+=== RUN   TestHostBaselineWailsBindings
+--- PASS: TestHostBaselineWailsBindings (0.02s)
+=== RUN   TestHostBaselineEmitSites
+--- PASS: TestHostBaselineEmitSites (0.12s)
+=== RUN   TestHostBaselineManifestsListTheSameBindings
+--- PASS: TestHostBaselineManifestsListTheSameBindings (0.06s)
+=== RUN   TestHBS08R_WS01_ReopenKeepsTheRunStreamAndTerminal
+--- PASS: TestHBS08R_WS01_ReopenKeepsTheRunStreamAndTerminal (0.37s)
+=== RUN   TestHBS08R_SwitchToAnotherProjectStillStopsTheRun
+--- PASS: TestHBS08R_SwitchToAnotherProjectStillStopsTheRun (0.40s)
+=== RUN   TestHBS08R_FailedOpenKeepsTheOpenProject
+--- PASS: TestHBS08R_FailedOpenKeepsTheOpenProject (1.66s)
+=== RUN   TestHBS08R_AliasRetargetKeepsDesktopPathsOnTheOpenProject
+--- PASS: TestHBS08R_AliasRetargetKeepsDesktopPathsOnTheOpenProject (0.30s)
+=== RUN   TestHBS08_WS01_AliasOpensTheCanonicalProjectIdempotently
+--- PASS: TestHBS08_WS01_AliasOpensTheCanonicalProjectIdempotently (0.20s)
+=== RUN   TestHBS08_SES01_PresentationPersistsAcrossApps
+--- PASS: TestHBS08_SES01_PresentationPersistsAcrossApps (0.22s)
+=== RUN   TestHBS08_SES02_StartReceiptHistoryAndRow
+--- PASS: TestHBS08_SES02_StartReceiptHistoryAndRow (0.27s)
+=== RUN   TestHBS08_SES03_ExactStopNeverStopsAReplacementRun
+--- PASS: TestHBS08_SES03_ExactStopNeverStopsAReplacementRun (0.34s)
+=== RUN   TestHBS08_SES04_FirstProcess
+    host_hbs08_scenarios_test.go:298: the first process of TestHBS08_SES04_ResumeAfterAProcessExit
+--- SKIP: TestHBS08_SES04_FirstProcess (0.00s)
+=== RUN   TestHBS08_SES04_ResumeAfterAProcessExit
+--- PASS: TestHBS08_SES04_ResumeAfterAProcessExit (1.56s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	18.366s
+=== RUN   TestReopenAppliesTheDebugSettingOnlyWithoutARun
+--- PASS: TestReopenAppliesTheDebugSettingOnlyWithoutARun (1.77s)
+=== RUN   TestHBS08R_StartProviderFactoryDoesNotDeadlockAQueuedWriter
+--- PASS: TestHBS08R_StartProviderFactoryDoesNotDeadlockAQueuedWriter (0.47s)
+=== RUN   TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason
+=== RUN   TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/credential_missing
+=== RUN   TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/invalid_configuration
+=== RUN   TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/retired_configuration
+--- PASS: TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason (0.27s)
+    --- PASS: TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/credential_missing (0.02s)
+    --- PASS: TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/invalid_configuration (0.00s)
+    --- PASS: TestHBS08R_ReconciledStartRefusalsKeepTheirTypedReason/retired_configuration (0.00s)
+=== RUN   TestHBS08R_ComposerCreateRefusesWhatCoreCannotCarry
+--- PASS: TestHBS08R_ComposerCreateRefusesWhatCoreCannotCarry (0.82s)
+=== RUN   TestHBS08R_CreatedSessionKeepsItsIdentityWhenTheRowReadFails
+--- PASS: TestHBS08R_CreatedSessionKeepsItsIdentityWhenTheRowReadFails (0.11s)
+=== RUN   TestHostBaseline_APR01_HumanGateWaitsForApproval
+--- PASS: TestHostBaseline_APR01_HumanGateWaitsForApproval (0.40s)
+=== RUN   TestHostBaseline_PERM01_DisabledToolIsNotRun
+--- PASS: TestHostBaseline_PERM01_DisabledToolIsNotRun (0.39s)
+=== RUN   TestHostBaseline_PERM02_ReadOnlyPolicyRefusesWrites
+--- PASS: TestHostBaseline_PERM02_ReadOnlyPolicyRefusesWrites (0.60s)
+=== RUN   TestHubStreamOpensAtTheEndAndDeliversNewEvents
+--- PASS: TestHubStreamOpensAtTheEndAndDeliversNewEvents (0.23s)
+=== RUN   TestHubStreamResumesEveryEventAfterItsCursor
+--- PASS: TestHubStreamResumesEveryEventAfterItsCursor (1.25s)
+=== RUN   TestHubStreamRepairsAGapFromHistory
+--- PASS: TestHubStreamRepairsAGapFromHistory (0.34s)
+=== RUN   TestHubStreamReportsItsEnd
+--- PASS: TestHubStreamReportsItsEnd (0.29s)
+=== RUN   TestHubStreamEndsWhenItsAuthorizationIsRevoked
+--- PASS: TestHubStreamEndsWhenItsAuthorizationIsRevoked (0.33s)
+=== RUN   TestHubStreamStopsAtARequiredUnknownEvent
+--- PASS: TestHubStreamStopsAtARequiredUnknownEvent (0.42s)
+=== RUN   TestHostEventsHistoryIsCoresHistory
+--- PASS: TestHostEventsHistoryIsCoresHistory (0.59s)
+=== RUN   TestDesktopKnowsExactReviewedEventTypes
+--- PASS: TestDesktopKnowsExactReviewedEventTypes (0.00s)
+=== RUN   TestHostEventsHistoryRefusesANewerEventSchema
+--- PASS: TestHostEventsHistoryRefusesANewerEventSchema (0.00s)
+=== RUN   TestHostEventsHistoryIsScopedToTheSession
+--- PASS: TestHostEventsHistoryIsScopedToTheSession (0.47s)
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_title
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_pin
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_archive
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_unarchive
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/set_delegation_against_an_in-flight_title_patch
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/the_next_Start_offers_start_task_under_the_stored_propose
+=== RUN   TestV12PresentationPatchesNeverLandInsideADelegationWrite/a_cleared_preference_stays_cleared_at_the_next_Start
+--- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite (2.74s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_title (0.30s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_pin (0.32s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_archive (0.30s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/clear_delegation_against_unarchive (0.30s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/set_delegation_against_an_in-flight_title_patch (0.30s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/the_next_Start_offers_start_task_under_the_stored_propose (0.28s)
+    --- PASS: TestV12PresentationPatchesNeverLandInsideADelegationWrite/a_cleared_preference_stays_cleared_at_the_next_Start (0.35s)
+=== RUN   TestV12ArchiveOfARunningSessionWritesNothing
+--- PASS: TestV12ArchiveOfARunningSessionWritesNothing (0.75s)
+=== RUN   TestSR01_DebugRebuildAbortsWhenRunAdmittedBeforeSwap
+--- PASS: TestSR01_DebugRebuildAbortsWhenRunAdmittedBeforeSwap (0.67s)
+=== RUN   TestSR01_DebugRebuildSwapFirstAdmitsStartOnNewGeneration
+--- PASS: TestSR01_DebugRebuildSwapFirstAdmitsStartOnNewGeneration (0.48s)
+=== RUN   TestSR01_WorkspaceLifecycleMatrix
+--- PASS: TestSR01_WorkspaceLifecycleMatrix (0.44s)
+=== RUN   TestSR01_ConcurrentOpenStartCloseStress
+--- PASS: TestSR01_ConcurrentOpenStartCloseStress (1.26s)
+=== RUN   TestSR06_WorktreePreflightRejectsInvalidRepoOrRefBeforeWritingSession
+=== RUN   TestSR06_WorktreePreflightRejectsInvalidRepoOrRefBeforeWritingSession/non-git_workspace
+=== RUN   TestSR06_WorktreePreflightRejectsInvalidRepoOrRefBeforeWritingSession/git_repo_with_no_commits_(missing_HEAD)
+=== RUN   TestSR06_WorktreePreflightRejectsInvalidRepoOrRefBeforeWritingSession/valid_git_repo_with_nonexistent_base_ref
+--- PASS: TestSR06_WorktreePreflightRejectsInvalidRepoOrRefBeforeWritingSession (0.58s)
+    --- PASS: TestSR06_WorktreePreflightRejectsInvalidRepoOrRefBeforeWritingSession/non-git_workspace (0.11s)
+    --- PASS: TestSR06_WorktreePreflightRejectsInvalidRepoOrRefBeforeWritingSession/git_repo_with_no_commits_(missing_HEAD) (0.18s)
+    --- PASS: TestSR06_WorktreePreflightRejectsInvalidRepoOrRefBeforeWritingSession/valid_git_repo_with_nonexistent_base_ref (0.29s)
+=== RUN   TestSR06_PostWriteAttachWorktreeFailureReturnsPersistedSessionAndProvisionError
+--- PASS: TestSR06_PostWriteAttachWorktreeFailureReturnsPersistedSessionAndProvisionError (0.34s)
+=== RUN   TestSR08_TopLevelHubRetryRefusalIsHonest
+--- PASS: TestSR08_TopLevelHubRetryRefusalIsHonest (0.09s)
+=== RUN   TestSR09_ControlHubRefusesDirectChildRetryAndStart
+=== RUN   TestSR09_ControlHubRefusesDirectChildRetryAndStart/child_retry
+=== RUN   TestSR09_ControlHubRefusesDirectChildRetryAndStart/child_start
+--- PASS: TestSR09_ControlHubRefusesDirectChildRetryAndStart (2.37s)
+    --- PASS: TestSR09_ControlHubRefusesDirectChildRetryAndStart/child_retry (0.00s)
+    --- PASS: TestSR09_ControlHubRefusesDirectChildRetryAndStart/child_start (0.00s)
+=== RUN   TestStartLostAnswerReconcilesFromTheReceipt
+--- PASS: TestStartLostAnswerReconcilesFromTheReceipt (0.27s)
+=== RUN   TestDelegationGrantProposalStartAndDelivery
+--- PASS: TestDelegationGrantProposalStartAndDelivery (4.19s)
+=== RUN   TestToolPermissionsSaveThroughTheHostUnderARevision
+--- PASS: TestToolPermissionsSaveThroughTheHostUnderARevision (0.15s)
+=== RUN   TestToolPermissionsRejectInvalidAndOversizedLists
+--- PASS: TestToolPermissionsRejectInvalidAndOversizedLists (0.13s)
+=== RUN   TestToolPermissionsImportTheRetiredDesktopFile
+--- PASS: TestToolPermissionsImportTheRetiredDesktopFile (0.28s)
+=== RUN   TestToolPermissionsApplyToTheNextRun
+--- PASS: TestToolPermissionsApplyToTheNextRun (0.51s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	25.638s
+rc=0

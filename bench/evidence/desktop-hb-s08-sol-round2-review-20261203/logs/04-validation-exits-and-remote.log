@@ -1,0 +1,17 @@
+01-final-go-vet.log exit_code: 0
+02-final-go-build.log exit_code: 0
+03-final-go-test-all.log exit_code: 0
+04-final-go-test-race.log exit_code: 0
+05-final-go-host-focused-race.log exit_code: 0
+06-final-tsc.log exit_code: 0
+07-final-vitest-all.log exit_code: 0
+08-final-frontend-build.log exit_code: 0
+09-final-playwright-all.log exit_code: 0
+10-final-sol-probes.log exit_code: 0
+11-final-probe-build.log exit_code: 0
+12-final-probe-dt07-thread.log exit_code: 0
+12-final-probe-m1-s0.log exit_code: 0
+12-final-probe-m2-a3.log exit_code: 0
+12-final-probe-smoke.log exit_code: 0
+specialized parent PASS count: 79
+561458e0c0a7bf01c207a3d653520a13a8d45e2c	refs/heads/feat/desktop-2.0-dt04-host-integration

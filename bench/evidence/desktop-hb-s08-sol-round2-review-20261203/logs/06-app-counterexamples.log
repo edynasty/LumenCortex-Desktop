@@ -1,0 +1,15 @@
+561458e0c0a7bf01c207a3d653520a13a8d45e2c
+0121fc297a26237066bbc60eae3ee11e1d45d867
+github.com/edynasty/LumenCortex v0.1.4 => /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200
+go test -overlay ... -race -v -count=1 -timeout 45s -run ^TestSolR2 .
+=== RUN   TestSolR2_NewOwnerResourcesSurviveOldCleanup
+    hbs08_round2_overlay_test.go:37: new generation B published; registered B Hub and PTY before old cleanup; stream kept=false resize=unknown terminal: term-1 model requests=0
+    hbs08_round2_overlay_test.go:38: workspace cleanup closed resources already opened on its new owner
+--- FAIL: TestSolR2_NewOwnerResourcesSurviveOldCleanup (0.32s)
+=== RUN   TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity
+    hbs08_round2_overlay_test.go:58: returned persisted ID; one authoritative row; worktreeError present; zero model requests
+--- PASS: TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity (0.35s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop	1.356s
+FAIL
+rc=1

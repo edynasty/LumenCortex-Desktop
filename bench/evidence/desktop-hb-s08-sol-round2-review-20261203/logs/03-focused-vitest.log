@@ -1,0 +1,14 @@
+561458e0c0a7bf01c207a3d653520a13a8d45e2c
+0121fc297a26237066bbc60eae3ee11e1d45d867
+8b71ec6958e952237d565fb5cefe0de15e8a55c952042707073c72b8744feca1  test-results/frontend-state.review.test.ts
+vitest run original Sol + SR files + permission/start/stop/session regression
+
+ RUN  v4.1.11 /private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.Dt5bL45X5y/frontend
+
+
+ Test Files  20 passed (20)
+      Tests  127 passed (127)
+   Start at  08:43:34
+   Duration  5.36s (transform 4.24s, setup 2.28s, import 10.12s, tests 6.05s, environment 17.03s)
+
+rc=0

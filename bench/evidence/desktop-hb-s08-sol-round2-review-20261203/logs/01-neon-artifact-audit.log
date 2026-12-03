@@ -1,0 +1,198 @@
+matches=537 errors=0
+== 01-final-go-vet.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+== 02-final-go-build.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+== 03-final-go-test-all.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+== 04-final-go-test-race.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+== 05-final-go-host-focused-race.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+== 06-final-tsc.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+== 07-final-vitest-all.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+ Test Files  191 passed (191)
+      Tests  1462 passed (1462)
+== 08-final-frontend-build.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+== 09-final-playwright-all.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+  260 passed (5.8m)
+== 10-final-sol-probes.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== 11-final-probe-build.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+== 12-final-probe-dt07-thread.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+== 12-final-probe-m1-s0.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+== 12-final-probe-m2-a3.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+== 12-final-probe-smoke.log ==
+desktop_commit: 561458e0c0a7bf01c207a3d653520a13a8d45e2c
+desktop_tree: 0121fc297a26237066bbc60eae3ee11e1d45d867
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+git_status_short: <clean>
+dirty: no
+core_dirty: no
+red-wp-a-sr01.log
+--- FAIL: TestSR01_AppOpenWorkspaceSerializesCleanupAcrossConcurrentOpens (0.43s)
+--- FAIL: TestSR01_AppShutdownSerializesWithOpenWorkspaceAndRejectsLateOpen (0.23s)
+--- FAIL: TestSR01_DebugRebuildAbortsWhenRunAdmittedBeforeSwap (0.73s)
+red-wp-b-sr02-go.log
+--- FAIL: TestSR02_StartHubEventsFailurePreservesExistingLiveStream (0.30s)
+red-wp-b-sr02-ts.log
+ FAIL  src/components/timeline/useAgentHub.sr02.test.ts > SR-02: Hub stream recovery, worker message pagination, and trailing notice loss > retries StartHubEvents with bounded backoff after an initial subscribe failure
+ FAIL  src/components/timeline/useAgentHub.sr02.test.ts > SR-02: Hub stream recovery, worker message pagination, and trailing notice loss > backs off exponentially across consecutive StartHubEvents failures without dupli
+ FAIL  src/components/timeline/useAgentHub.sr02.test.ts > SR-02: Hub stream recovery, worker message pagination, and trailing notice loss > preserves page 1 worker messages when page 2 fails and does not wipe them on sub
+ FAIL  src/components/timeline/useAgentHub.sr02.test.ts > SR-02: Hub stream recovery, worker message pagination, and trailing notice loss > recovers a silently dropped trailing steer.applied notice from durable history
+ FAIL  src/components/timeline/useAgentHub.sr02.test.ts > SR-02: Hub stream recovery, worker message pagination, and trailing notice loss > marks queued steers unknown and eventsLost when trailing history reconciliation 
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+red-wp-c-sr03.log
+ FAIL  src/components/timeline/useAgentHub.sr03.test.ts > SR-03: steer early-arrival reconciliation without guessing identity > marks a steer unknown when an unidentified steer.applied arrives while controlHub is in flig
+ FAIL  src/components/timeline/useAgentHub.sr03.test.ts > SR-03: steer early-arrival reconciliation without guessing identity > marks an in-flight steer unknown if stream events are lost before controlHub resolves
+ FAIL  src/components/timeline/useAgentHub.sr03.test.ts > SR-03: steer early-arrival reconciliation without guessing identity > keeps a subsequent steer queued after an earlier unidentified applied without inheriting unk
+ FAIL  src/components/timeline/useAgentHub.sr03.test.ts > SR-03: steer early-arrival reconciliation without guessing identity > clears steers and early-applied state when rootSessionId changes
+ Test Files  1 failed (1)
+red-wp-d-sr04.log
+ FAIL  src/components/worktree/WorktreeCleanupDialog.sr04.test.tsx > SR-04: WorktreeCleanupDialog operation identity and post-close committed mutation cleanup > isolates state and re-inspects when switching from remove t
+ FAIL  src/components/worktree/WorktreeCleanupDialog.sr04.test.tsx > SR-04: WorktreeCleanupDialog operation identity and post-close committed mutation cleanup > still notifies parent owner when a committed deleteSession 
+ Test Files  1 failed (1)
+red-wp-e-sr05.log
+ FAIL  src/lib/workflow-gate.sr05.test.tsx > SR-05: workflow gate approval, start, and authoritative read state separation > approveGateAndContinue still runs startAgent when onApproved throws after approval commits
+ FAIL  src/lib/workflow-gate.sr05.test.tsx > SR-05: workflow gate approval, start, and authoritative read state separation > useAgentActions.approveGate still starts the run if onApproved refreshCurrent throws
+ FAIL  src/lib/workflow-gate.sr05.test.tsx > SR-05: workflow gate approval, start, and authoritative read state separation > useGateApprovals triggers authoritative workspace/session reconciliation on StartOutcomeUnknown
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+red-wp-f-sr06-go.log
+--- FAIL: TestSR06_SolProbe_WorktreeCreateFailureLeavesNoHiddenSession (0.22s)
+red-wp-f-sr06-ts.log
+ FAIL  src/app/hooks/useAgentActions.sr06.test.ts > SR-06: frontend handling of persisted session when worktree provisioning fails > navigates to the persisted thread, surfaces worktree provision error, and does NOT auto
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+red-wp-g-sr07.log
+ FAIL  src/components/sessions/useAllSessions.sr07.test.ts > SR-07: session pagination tombstones and post-merge 5,000 cap > never resurrects a session forgotten while multi-page listing is in flight
+ FAIL  src/components/sessions/useAllSessions.sr07.test.ts > SR-07: session pagination tombstones and post-merge 5,000 cap > enforces SESSIONS_MAX and sets capped=true after merging live sessions over a full 5,000 fetch
+ FAIL  src/components/sessions/useAllSessions.sr07.test.ts > SR-07: session pagination tombstones and post-merge 5,000 cap > handles 4999/5000/5001 boundaries, reload failure stale cache, and workspace switch isolation
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+red-wp-h-sr08-go.log
+--- FAIL: TestSR08_TopLevelHubRetryRefusalIsHonest (0.26s)
+red-wp-h-sr08-ts.log
+ FAIL  src/components/thread/ThreadOutcome.sr08.test.tsx > SR-08: honest retry semantics and current-settings disclosure > does not falsely claim in ZH or EN copy that conversation retry preserves original run limits
+ FAIL  src/components/thread/ThreadOutcome.sr08.test.tsx > SR-08: honest retry semantics and current-settings disclosure > discloses in ThreadOutcome that continuing uses current settings and requires explicit click
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+red-wp-i-sr09-go.log
+--- FAIL: TestSR09_ControlHubRefusesDirectChildRetryAndStart (1.96s)
+red-wp-i-sr09-ts.log
+ FAIL  src/app/hooks/sr09_child_guards.test.tsx > SR-09: unified child execution entry guards across UI and actions > AgentDetail blocks Hub Retry for child agents and preserves Cancel and Open Session
+ FAIL  src/app/hooks/sr09_child_guards.test.tsx > SR-09: unified child execution entry guards across UI and actions > ThreadComposer blocks follow-up input for child sessions while preserving Stop when running
+ FAIL  src/app/hooks/sr09_child_guards.test.tsx > SR-09: unified child execution entry guards across UI and actions > useAgentActions blocks ordinary Start, Continue, Retry, and Review on child sessions while keeping Sto
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+01-final-go-vet.log
+02-final-go-build.log
+03-final-go-test-all.log
+04-final-go-test-race-attempt1-flake.log
+--- FAIL: TestCheckResultsPageAndArtifactsReadAsText (0.86s)
+04-final-go-test-race.log
+05-final-go-host-focused-race.log
+06-final-tsc.log
+07-final-vitest-all.log
+08-final-frontend-build.log
+09-final-playwright-all.log
+{"result":"pass","commit":"561458e0c0a7bf01c207a3d653520a13a8d45e2c-dirty","core":"0.1.4-preview","focus":false,"steps":4,"restarts":[],"value":[]}
+{"result":"pass","commit":"561458e0c0a7bf01c207a3d653520a13a8d45e2c-dirty","core":"0.1.4-preview","focus":false,"steps":26,"restarts":[{"fromPid":77328,"toPid":77953,"seconds":3.336,"afterStep":"19-before-restart"}],"value":[{"runningMark":true,"rings":[-73,-73,-73,-73],"ringsLater":[-27,-27,-27,-27],"reducedMotion":false,"dialogs":0,"stillRunning":true,"rowWhileRunning":"[slow] probe long run · 运行中","finished":"completed","replyTail":" part 37 part 38 part 39","pass":true}]}
+{"result":"pass","commit":"561458e0c0a7bf01c207a3d653520a13a8d45e2c-dirty","core":"0.1.4-preview","focus":false,"steps":7,"restarts":[],"value":[]}
+{"result":"pass","commit":"561458e0c0a7bf01c207a3d653520a13a8d45e2c-dirty","core":"0.1.4-preview","focus":false,"steps":5,"restarts":[],"value":[]}

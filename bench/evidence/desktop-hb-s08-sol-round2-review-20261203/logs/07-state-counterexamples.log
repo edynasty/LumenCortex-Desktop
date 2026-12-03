@@ -1,0 +1,121 @@
+561458e0c0a7bf01c207a3d653520a13a8d45e2c
+0121fc297a26237066bbc60eae3ee11e1d45d867
+vitest run review/state-round2.review.test.ts
+
+ RUN  v4.1.11 /private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.K3KquKqSA1/frontend
+
+stderr | review/state-round2.review.test.ts > an A dialog is invalidated by switching the open Workspace to B even if its target prop remains
+Warning: An update to WorktreeCleanupDialog inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at WorktreeCleanupDialog (/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.K3KquKqSA1/frontend/src/components/worktree/WorktreeCleanupDialog.tsx:33:34)
+
+ ❯ review/state-round2.review.test.ts (4 tests | 4 failed) 161ms
+   × does not count replay of the same durable applied event as a new occurrence 23ms
+   × stops background subscribe attempts after the retry budget is exhausted 27ms
+   × a successful delete hides a matching stale live row even if state refresh has not arrived 54ms
+   × an A dialog is invalidated by switching the open Workspace to B even if its target prop remains 56ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  review/state-round2.review.test.ts > does not count replay of the same durable applied event as a new occurrence
+AssertionError: expected [ 'unknown', 'unknown' ] to deeply equal [ 'unknown', 'queued' ]
+
+- Expected
++ Received
+
+  [
+    "unknown",
+-   "queued",
++   "unknown",
+  ]
+
+ ❯ review/state-round2.review.test.ts:42:52
+     40|   expect(result.current.steers.map(s => s.status)).toEqual(['unknown',…
+     41|   deliver(2, { cursor: 'c2', events: [applied] });
+     42|   expect(result.current.steers.map(s => s.status)).toEqual(['unknown',…
+       |                                                    ^
+     43| });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  review/state-round2.review.test.ts > stops background subscribe attempts after the retry budget is exhausted
+AssertionError: attempts after 10 and 20 min: 1, 2: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ review/state-round2.review.test.ts:56:96
+     54|   await advance(60000);
+     55|   expect(mocks.startHubEvents).toHaveBeenCalledTimes(atTwentyMinutes);
+     56|   expect(atTwentyMinutes, `attempts after 10 and 20 min: ${atTenMinute…
+       |                                                                                                ^
+     57| });
+     58|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  review/state-round2.review.test.ts > a successful delete hides a matching stale live row even if state refresh has not arrived
+AssertionError: expected [ 'deleted' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "deleted",
++ ]
+
+ ❯ review/state-round2.review.test.ts:65:50
+     63|   await waitFor(() => expect(result.current.status).toBe('ready'));
+     64|   act(() => result.current.forget([removed.id]));
+     65|   expect(result.current.sessions.map(s => s.id)).toEqual([]);
+       |                                                  ^
+     66| });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  review/state-round2.review.test.ts > an A dialog is invalidated by switching the open Workspace to B even if its target prop remains
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      "s1",
+      Object {},
+    ]
+
+
+Number of calls: 1
+
+ ❯ review/state-round2.review.test.ts:78:35
+     76|   const stale = screen.queryByRole('button', { name: copy.en.deleteSes…
+     77|   if (stale) fireEvent.click(stale);
+     78|   expect(mocks.deleteSession).not.toHaveBeenCalled();
+       |                                   ^
+     79| });
+     80|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  08:46:15
+   Duration  1.95s (transform 284ms, setup 89ms, import 419ms, tests 161ms, environment 1.08s)
+
+rc=1

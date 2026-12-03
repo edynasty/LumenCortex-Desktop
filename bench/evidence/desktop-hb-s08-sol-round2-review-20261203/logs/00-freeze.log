@@ -1,0 +1,67 @@
+561458e0c0a7bf01c207a3d653520a13a8d45e2c
+0121fc297a26237066bbc60eae3ee11e1d45d867
+7c192a096adf798126c3749e3a99e07cddcbb353
+## review/desktop-2.0-hb-s08-sol-round2
+## feat/desktop-2.0-dt04-host-integration...origin/feat/desktop-2.0-dt04-host-integration
+12
+ 54 files changed, 2916 insertions(+), 154 deletions(-)
+0	0
+9ccc20075de0f07d472e2d250348a4cb66df616c
+e593758203bd14fa50c567178dd4fd956f8f8f9b
+## HEAD (no branch)
+M	app.go
+M	app_hub.go
+M	app_inspector.go
+A	app_sr01_lifecycle_test.go
+A	app_sr02_hub_test.go
+A	app_sr06_creation_probe_test.go
+M	docs/desktop-2.0/CORE_REQUIREMENTS_REGISTER.md
+M	docs/desktop-2.0/host-integration/DT04_IMPLEMENTATION_RECORD.md
+M	docs/desktop-2.0/host-integration/wails-binding-baseline.json
+M	frontend/src/App.tsx
+M	frontend/src/app/WorkspaceLayers.tsx
+M	frontend/src/app/WorkspaceOverlays.tsx
+M	frontend/src/app/WorkspaceView.tsx
+A	frontend/src/app/hooks/sr09_child_guards.test.tsx
+A	frontend/src/app/hooks/useAgentActions.sr06.test.ts
+M	frontend/src/app/hooks/useAgentActions.ts
+M	frontend/src/app/hooks/useConversation.ts
+M	frontend/src/app/hooks/useNeedsYou.ts
+M	frontend/src/app/hooks/useSessionMaintenanceActions.test.ts
+M	frontend/src/app/hooks/useSessionMaintenanceActions.ts
+M	frontend/src/app/presentation-model.ts
+M	frontend/src/app/useWorkspacePages.tsx
+M	frontend/src/app/workspace-view-props.ts
+A	frontend/src/components/sessions/useAllSessions.sr07.test.ts
+M	frontend/src/components/sessions/useAllSessions.ts
+M	frontend/src/components/sessions/useGateApprovals.ts
+M	frontend/src/components/thread/ThreadComposer.tsx
+A	frontend/src/components/thread/ThreadOutcome.sr08.test.tsx
+M	frontend/src/components/thread/ThreadOutcome.tsx
+M	frontend/src/components/thread/ThreadWorkspace.tsx
+M	frontend/src/components/thread/thread.css
+M	frontend/src/components/timeline/AgentDetail.test.tsx
+M	frontend/src/components/timeline/AgentDetail.tsx
+A	frontend/src/components/timeline/useAgentHub.sr02.test.ts
+A	frontend/src/components/timeline/useAgentHub.sr03.test.ts
+M	frontend/src/components/timeline/useAgentHub.ts
+M	frontend/src/components/timeline/useHubStream.ts
+A	frontend/src/components/worktree/WorktreeCleanupDialog.sr04.test.tsx
+M	frontend/src/components/worktree/WorktreeCleanupDialog.tsx
+M	frontend/src/lib/i18n/app-copy.ts
+A	frontend/src/lib/workflow-gate.sr05.test.tsx
+M	frontend/src/lib/workflow-gate.ts
+M	frontend/src/types.ts
+M	host_allowlist_test.go
+M	internal/backend/hub.go
+M	internal/backend/runtime.go
+M	internal/backend/session_rows.go
+A	internal/backend/sr01_lifecycle_test.go
+A	internal/backend/sr06_worktree_create_test.go
+A	internal/backend/sr08_hub_retry_test.go
+A	internal/backend/sr09_child_guards_test.go
+M	internal/backend/start_intent.go
+M	internal/backend/tasks.go
+M	internal/backend/worktree.go
+internal/backend/sr01_lifecycle_test.go:277: new blank line at EOF.
+diff-check rc=2
