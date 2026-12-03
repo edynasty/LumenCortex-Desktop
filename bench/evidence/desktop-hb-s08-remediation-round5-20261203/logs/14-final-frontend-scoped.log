@@ -1,0 +1,229 @@
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/frontend
+
+stderr | src/components/timeline/TimelineView.test.tsx > TimelineView: Hub > falls back to the view when the stream ends and reconnects from its cursor
+Warning: An update to TimelineView inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TimelineView (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/frontend/src/components/timeline/TimelineView.tsx:37:25)
+Warning: An update to TimelineView inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TimelineView (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/frontend/src/components/timeline/TimelineView.tsx:37:25)
+
+ ❯ src/components/timeline/TimelineView.test.tsx (44 tests | 1 failed) 4814ms
+     × falls back to the view when the stream ends and reconnects from its cursor 1026ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/timeline/TimelineView.test.tsx > TimelineView: Hub > falls back to the view when the stream ends and reconnects from its cursor
+AssertionError: expected last "vi.fn()" call to have been called with [ 's1', 'c1.40' ]
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"Timeline"[39m
+        [33mclass[39m=[32m"timeline"[39m
+        [33mdata-layout[39m=[32m"wide"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Timeline tools"[39m
+          [33mclass[39m=[32m"tl-toolbar"[39m
+          [33mrole[39m=[32m"toolbar"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"search-field tl-search"[39m
+            [33mrole[39m=[32m"search"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-search"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"13"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.75"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"13"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"11"[39m
+                [33mcy[39m=[32m"11"[39m
+                [33mr[39m=[32m"8"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m21 21-4.3-4.3"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Search events"[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mplaceholder[39m=[32m"Search events"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Event category"[39m
+            [33mclass[39m=[32m"segmented segmented-sm"[39m
+            [33mrole[39m=[32m"radiogroup"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-checked[39m=[32m"true"[39m
+              [33maria-label[39m=[32m"All"[39m
+              [33mclass[39m=[32m"is-on"[39m
+              [33mrole[39m=[32m"radio"[39m
+              [33mtitle[39m=[32m"All"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAll[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-checked[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Model"[39m
+              [33mclass[39m=[32m""[39m
+              [33mrole[39m=[32m"radio"[39m
+              [33mtitle[39m=[32m"Model"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mModel[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-checked[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Tools"[39m
+              [33mclass[39m=[32m""[39m
+              [33mrole[39m=[32m"radio"[39m
+              [33mtitle[39m=[32m"Tools"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mTools[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-checked[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Agents"[39m
+              [33mclass[39m=[32m""[39m
+              [33mrole[39m=[32m"radio"[39m
+              [33mtitle[39m=[32m"Agents"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAgents[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-checked[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Problems"[39m
+              [33mclass[39m=[32m""[39m
+              [33mrole[39m=[32m"radio"[39m
+              [33mtitle[39m=[32m"Problems"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mProblems[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"tl-toolbar-end"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"tl-count"[39m
+            [36m>[39m
+              [0m3 events[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Live updates"[39m
+              [33maria-pressed[39m=[32m"true"[39m
+              [33mclass[39m=[32m"icon-btn is-sm is-active"[39m
+              [33mtitle[39m=[32m"Live updates"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-play"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"13"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.75"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"13"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<polygon[39m
+                  [33mpoints[39m=[32m"6 3 20 12 6 21 6 3"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Reload"[39m
+              [33mclass[39m=[32m"icon-btn is-sm"[39m
+              [33mtitle[39m=[32m"Reload"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-refresh-cw"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"13"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.75"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"13"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M21 3v5h-5"...
+
+- Expected
++ Received
+
+  [
+    "s1",
+-   "c1.40",
++   "",
+  ]
+
+ ❯ src/components/timeline/TimelineView.test.tsx:342:54
+    340|     const before = mocks.hubView.mock.calls.length;
+    341|     emit({ sessionId: "s1", cursor: "c1.40", events: [], closed: true,…
+    342|     await waitFor(() => expect(mocks.startHubEvents).toHaveBeenLastCal…
+       |                                                      ^
+    343|     expect(mocks.hubView.mock.calls.length).toBeGreaterThan(before);
+    344|     expect(await within(agentsColumn()).findByText(labels.hubLive)).to…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 125 passed (126)
+   Start at  14:49:49
+   Duration  5.84s (transform 923ms, setup 529ms, import 2.14s, tests 7.04s, environment 3.34s)
+
+TSC_EXIT=0 VITEST_EXIT=1

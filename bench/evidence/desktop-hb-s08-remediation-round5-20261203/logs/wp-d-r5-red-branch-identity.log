@@ -1,0 +1,14 @@
+--- FAIL: TestR5DeleteRuntimeDriftComparesHostBranch (0.00s)
+    --- FAIL: TestR5DeleteRuntimeDriftComparesHostBranch/owner_re-bound_to_another_branch (0.00s)
+        r5_worktree_target_binding_test.go:343: want ErrDeleteTargetStale mapped to a stale refusal, got <nil> (refusal <nil>)
+    --- FAIL: TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_unprovable (0.00s)
+        r5_worktree_target_binding_test.go:343: want ErrDeleteTargetStale mapped to a stale refusal, got <nil> (refusal <nil>)
+    --- FAIL: TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_missing_from_the_inspection (0.00s)
+        r5_worktree_target_binding_test.go:343: want ErrDeleteTargetStale mapped to a stale refusal, got <nil> (refusal <nil>)
+    --- FAIL: TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_changed (0.00s)
+        r5_worktree_target_binding_test.go:343: want ErrDeleteTargetStale mapped to a stale refusal, got <nil> (refusal <nil>)
+--- FAIL: TestR5DeleteRefusesHostBranchNotNamedByInspectionBeforeDispatch (0.56s)
+    r5_worktree_target_binding_test.go:401: host branch drift = refusal <nil> hasResult=false err=PERMISSION_DENIED: capability sessions.delete.v1 is not granted; want a stale refusal, no result, no error
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	1.088s
+FAIL

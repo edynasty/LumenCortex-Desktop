@@ -1,0 +1,13 @@
+# workpack B: other consumers of the Hub hooks
+# command: (cd frontend && npx vitest run src/app/hooks/sr09_child_guards.test.tsx src/components/timeline)
+
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/frontend
+
+
+ Test Files  14 passed (14)
+      Tests  139 passed (139)
+   Start at  13:54:55
+   Duration  5.34s (transform 2.27s, setup 949ms, import 4.67s, tests 5.78s, environment 5.95s)
+
+EXIT=0

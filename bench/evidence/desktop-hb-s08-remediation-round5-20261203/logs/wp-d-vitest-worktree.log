@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/frontend
+
+
+ Test Files  30 passed (30)
+      Tests  183 passed (183)
+   Start at  13:56:49
+   Duration  3.03s (transform 2.28s, setup 1.88s, import 4.67s, tests 2.83s, environment 12.05s)
+
+EXIT=0

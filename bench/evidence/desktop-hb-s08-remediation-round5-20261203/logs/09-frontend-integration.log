@@ -1,0 +1,165 @@
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/frontend
+
+ ❯ src/app/hooks/useSessionMaintenanceActions.test.ts (9 tests | 1 failed) 37ms
+     × keeps a batch out of the app's sessions when another project opens while it runs 9ms
+ ❯ src/components/worktree/r3_delete_projection.test.tsx (4 tests | 1 failed) 147ms
+     × drops stale A (gen 1) state refresh returning after A -> B -> A (gen 3) 7ms
+ ❯ test-results/projection-round4.review.test.tsx (5 tests | 1 failed) 420ms
+   × protects a deleted row after an optimistic prune and a complete listing when a pre-delete live read is still in flight 59ms
+ ❯ src/components/sessions/useAllSessions.sr07.test.ts (3 tests | 1 failed) 1323ms
+     × never resurrects a session forgotten while multi-page listing is in flight 1091ms
+ ❯ src/components/sessions/useAllSessions.r4.test.ts (5 tests | 2 failed) 2316ms
+     × does not evict a tombstone when an optimistic live prune is followed by a returning stale live row and empty reload 1089ms
+     × evicts reconciled tombstones once live truly drops the ID and a post-delete complete reload finishes with no older loads 1054ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/projection-round4.review.test.tsx > protects a deleted row after an optimistic prune and a complete listing when a pre-delete live read is still in flight
+AssertionError: expected "vi.fn()" to be called 2 times, but got 3 times
+ ❯ test-results/projection-round4.review.test.tsx:67:26
+     65|   rerender({ live: [] });
+     66|   await act(async () => { result.current.reload(); });
+     67|   expect(m.listSessions).toHaveBeenCalledTimes(2);
+       |                          ^
+     68|   expect(result.current.sessions).toEqual([]);
+     69|   rerender({ live: [row('deleted')] });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/components/sessions/useAllSessions.r4.test.ts > R4 Workpack E (R3-SOL-06) — Safe tombstone reconciliation and bounded capacity eviction > does not evict a tombstone when an optimistic live prune is followed by a returning stale live row and empty reload
+AssertionError: expected "vi.fn()" to be called 2 times, but got 3 times
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div />[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/sessions/useAllSessions.r4.test.ts:51:52
+     49|       result.current.reload();
+     50|     });
+     51|     await waitFor(() => expect(mocks.listSessions).toHaveBeenCalledTim…
+       |                                                    ^
+     52|     expect(result.current.sessions).toEqual([]);
+     53|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/components/sessions/useAllSessions.r4.test.ts > R4 Workpack E (R3-SOL-06) — Safe tombstone reconciliation and bounded capacity eviction > evicts reconciled tombstones once live truly drops the ID and a post-delete complete reload finishes with no older loads
+AssertionError: expected "vi.fn()" to be called 2 times, but got 3 times
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div />[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/sessions/useAllSessions.r4.test.ts:114:52
+    112|       result.current.reload();
+    113|     });
+    114|     await waitFor(() => expect(mocks.listSessions).toHaveBeenCalledTim…
+       |                                                    ^
+    115|     expect(result.current.sessions.map((s) => s.id)).toEqual(["kept"]);
+    116|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/components/sessions/useAllSessions.sr07.test.ts > SR-07: session pagination tombstones and post-merge 5,000 cap > never resurrects a session forgotten while multi-page listing is in flight
+AssertionError: expected 'error' to be 'ready' // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div />[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+Expected: "ready"
+Received: "error"
+
+ ❯ src/components/sessions/useAllSessions.sr07.test.ts:37:55
+     35|       page2.resolve({ sessions: [session("kept", 1)] });
+     36|     });
+     37|     await waitFor(() => expect(result.current.status).toBe("ready"));
+       |                                                       ^
+     38|     expect(result.current.sessions.map((s) => s.id)).toEqual(["kept"]);
+     39|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/components/worktree/r3_delete_projection.test.tsx > R3 Workpack C — Cross-workspace Delete, A->B->A, and Tombstone Projection > drops stale A (gen 1) state refresh returning after A -> B -> A (gen 3)
+AssertionError: expected [ 's-stale-from-gen1' ] to deeply equal [ 's-fresh-after-return' ]
+
+- Expected
++ Received
+
+  [
+-   "s-fresh-after-return",
++   "s-stale-from-gen1",
+  ]
+
+ ❯ src/components/worktree/r3_delete_projection.test.tsx:145:69
+    143|     });
+    144|
+    145|     expect(result.current.workspaceState.sessions.map((s) => s.id)).to…
+       |                                                                     ^
+    146|   });
+    147|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/app/hooks/useSessionMaintenanceActions.test.ts > useSessionMaintenanceActions > keeps a batch out of the app's sessions when another project opens while it runs
+AssertionError: expected { workspace: '/elsewhere', …(1) } to deeply equal { workspace: '/elsewhere', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "sessions": [],
++   "sessions": [
++     {
++       "archived": true,
++       "createdAt": "2026-09-22T03:00:00Z",
++       "goal": "task",
++       "id": "session-2",
++       "runtime": {
++         "kind": "local",
++       },
++       "status": "completed",
++       "updatedAt": "2026-09-22T03:00:00Z",
++     },
++   ],
+    "workspace": "/elsewhere",
+  }
+
+ ❯ src/app/hooks/useSessionMaintenanceActions.test.ts:202:23
+    200|     expect(mocks.updateSessionUI).toHaveBeenCalledTimes(2);
+    201|     expect(answer).toEqual({ done: ["session-1", "session-2"], failed:…
+    202|     expect(written()).toEqual({ workspace: "/elsewhere", sessions: [] …
+       |                       ^
+    203|     // The same answers in the batch's own project do reach the app.
+    204|     expect(spies.setWorkspaceState).toHaveBeenCalledTimes(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  5 failed | 5 passed (10)
+      Tests  6 failed | 45 passed (51)
+   Start at  14:05:41
+   Duration  3.69s (transform 2.60s, setup 841ms, import 4.16s, tests 5.58s, environment 6.74s)
+
+
+EXIT=1

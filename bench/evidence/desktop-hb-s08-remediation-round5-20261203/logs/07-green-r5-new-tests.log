@@ -1,0 +1,29 @@
+# workpack B new scoped combination tests (named)
+
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/frontend
+
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B1 — a discarded replay never renews the reconnect budget > consumes the budget to exhaustion while every restart resumes the applied cursor 21ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B1 — a discarded replay never renews the reconnect budget > renews the budget for an event the consumer newly applied 16ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B2/B3 — the stable Host code classifies a failed history read > reads the code out of the Host's error shape 0ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B2/B3 — the stable Host code classifies a failed history read > treats a transient code as transient even when its message names a terminal phrase 0ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B2/B3 — the stable Host code classifies a failed history read > retries a transient refusal from the same cursor and fails closed on a terminal one 5ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B4 — a failed page keeps its pinned cursor > retries the failed page before a newer live notice's cursor, then continues the chain 3ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B4 — a failed page keeps its pinned cursor > bounds automatic transient retries of the pinned page and resumes it on manual refresh 7ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B3 — stream token and remount safety > advances event progress only for a page completed without a newer notice 1ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B3 — stream token and remount safety > never stops the stream a newer mount owns 1ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B3 — stream token and remount safety > starts a remount fresh and ignores a previous mount's notices and cursor 1ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  13:56:45
+   Duration  617ms (transform 154ms, setup 49ms, import 191ms, tests 59ms, environment 227ms)
+
+FRONTEND_EXIT=0
+=== RUN   TestR5HistoryRefusalsCarryStableHostCodes
+--- PASS: TestR5HistoryRefusalsCarryStableHostCodes (0.00s)
+=== RUN   TestR5TransientHistoryRefusalKeepsItsCode
+--- PASS: TestR5TransientHistoryRefusalKeepsItsCode (0.00s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	0.460s
+GO_EXIT=0

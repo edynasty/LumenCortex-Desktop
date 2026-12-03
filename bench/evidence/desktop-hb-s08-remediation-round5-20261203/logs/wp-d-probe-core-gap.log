@@ -1,0 +1,6 @@
+=== RUN   TestProbeWPDLocalDiscardIsSilentlyIgnored
+    zz_probe_wpd_core_gap_test.go:37: CORE_GAP: local target accepted a Discard it cannot honor: action="none" discarded=false (no refusal, no ErrDiscardStale)
+--- PASS: TestProbeWPDLocalDiscardIsSilentlyIgnored (0.61s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	1.011s
+EXIT=0

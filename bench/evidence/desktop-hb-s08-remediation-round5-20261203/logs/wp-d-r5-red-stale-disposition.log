@@ -1,0 +1,14 @@
+# RED: stale stop reported as a plain error (pre-change disposition).
+--- FAIL: TestR4DeleteRemoveRejectsStaleWorkspaceSameSessionID (0.72s)
+    r4_delete_binding_test.go:131: DeleteSession with A binding on B = refusal <nil> hasResult=false err=delete/remove target no longer matches active workspace or inspected checkout: workspace "/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/TestR4DeleteRemoveRejectsStaleWorkspaceSameSessionID1517341536/002" does not match active "/private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/TestR4DeleteRemoveRejectsStaleWorkspaceSameSessionID1517341536/003"; want a stale refusal, no result, no error
+--- FAIL: TestR5DeleteRefusesChangedCheckoutBeforeDispatch (0.37s)
+    r5_worktree_target_binding_test.go:55: changed checkout = refusal <nil> hasResult=false err=delete/remove target no longer matches active workspace or inspected checkout: the session became a worktree after it was inspected as local; want a stale refusal, no result, no error
+--- FAIL: TestR5DeleteRefusesDiscardForNonOwnerBeforeDispatch (0.40s)
+    r5_worktree_target_binding_test.go:98: discard for a local target = refusal <nil> hasResult=false err=delete/remove target no longer matches active workspace or inspected checkout: discard requires an inspected owner checkout, not ""; want a stale refusal, no result, no error
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	1.842s
+--- FAIL: TestR4AppBoundaryEnforcesDeleteRemoveBinding (0.08s)
+    r4_delete_binding_app_test.go:48: unbound App.DeleteSession = refusal <nil> hasResult=false err=delete/remove target no longer matches active workspace or inspected checkout: missing required workspace, generation, operation, or inspection token binding; want a stale refusal, no result, no error
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop	0.634s
+FAIL

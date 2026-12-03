@@ -1,0 +1,4 @@
+# workpack B type check
+# command: (cd frontend && npx tsc --noEmit -p tsconfig.json)
+
+EXIT=0

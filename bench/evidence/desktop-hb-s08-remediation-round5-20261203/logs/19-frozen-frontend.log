@@ -1,0 +1,33 @@
++ git show -s '--format=%H %T' HEAD
+975a1a511c2420198286374a3168296fa3e19a2b 094a7f7ea516328849d321050b7c7be18fbb9c55
++ node scripts/host-baseline/frontend-call-map.mjs
+193 bindings, 17 without a production caller: AcquireWriteLease, AttachProgramDebug, ControlProgramDebug, CreateSessionWithContext, DeleteMCPConfig, GetEditDiff, GetEditSnapshot, GetExecutionTimeline, GetFileRevision, GetMCPConfigs, GetRunSnapshot, GetWorkerTree, QueryRuntimeEvents, RecentMessages, ReleaseWriteLease, SaveExecutionNotebook, SaveMCPConfig
+not reached by the bridge: -
++ git diff --exit-code HEAD -- docs/desktop-2.0/host-integration/frontend-call-map.json
++ cd frontend
++ ./node_modules/.bin/tsc --noEmit
++ ./node_modules/.bin/vitest run --maxWorkers=4 src/components/timeline src/components/sessions src/components/worktree src/components/review src/app/hooks src/lib/r3_approval_isolation.test.tsx src/lib/r4_thread_isolation.test.tsx src/lib/worktree-cleanup.test.ts src/lib/host-events-history-error.test.ts
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/frontend
+
+
+ Test Files  59 passed (59)
+      Tests  476 passed (476)
+   Start at  14:56:43
+   Duration  18.17s (transform 5.68s, setup 4.05s, import 13.67s, tests 18.40s, environment 26.40s)
+
++ CI=1
++ ./node_modules/.bin/playwright test visual-tests/timeline.spec.ts --grep 'groups by run|choosing the reviewer|a paused agent'
+[WebServer] (node:78538) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:78621) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 visual-tests/timeline.spec.ts:31:1 › groups by run, pairs the tool call and says how each ended in words (6.1s)
+  ✓  2 visual-tests/timeline.spec.ts:69:1 › choosing the reviewer reads that subagent's own events, and a task opens its detail (2.0s)
+  ✓  3 visual-tests/timeline.spec.ts:101:1 › a paused agent's detail says where and why it stopped, with continue and the steps (1.4s)
+
+  3 passed (11.7s)
+EXIT=0

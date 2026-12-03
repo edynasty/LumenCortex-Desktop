@@ -1,0 +1,18 @@
+# Workpack D scope at the Wails App boundary (R4 binding, R5 target identity, delete/remove/worktree).
+# GetEventsHistory baseline drift is peer workpack B (HistoryDTO), not this workpack: app.go was already modified before this session.
+=== RUN   TestR4AppBoundaryEnforcesDeleteRemoveBinding
+--- PASS: TestR4AppBoundaryEnforcesDeleteRemoveBinding (0.24s)
+=== RUN   TestR5HistoryRefusalCarriesTheContractsCodeAndRetry
+--- PASS: TestR5HistoryRefusalCarriesTheContractsCodeAndRetry (0.00s)
+=== RUN   TestR5HistoryRefusalKeepsTheHostsDetails
+--- PASS: TestR5HistoryRefusalKeepsTheHostsDetails (0.00s)
+=== RUN   TestR5HistoryResultWireShape
+--- PASS: TestR5HistoryResultWireShape (0.00s)
+=== RUN   TestR5GetEventsHistoryAnswersARefusalInsteadOfAnError
+--- PASS: TestR5GetEventsHistoryAnswersARefusalInsteadOfAnError (0.16s)
+=== RUN   TestR5AppRefusesOwnerRemovalWithoutInspectedIdentity
+--- PASS: TestR5AppRefusesOwnerRemovalWithoutInspectedIdentity (0.79s)
+=== RUN   TestR5AppRefusesDiscardForLocalSession
+--- PASS: TestR5AppRefusesDiscardForLocalSession (0.24s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	2.016s

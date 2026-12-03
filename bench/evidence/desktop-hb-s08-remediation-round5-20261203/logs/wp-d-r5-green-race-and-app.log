@@ -1,0 +1,11 @@
+# GREEN race: worktree/delete/remove subset (backend)
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	19.059s
+# GREEN: same subset at the Wails App boundary
+--- FAIL: TestHostBaselineWailsBindings (0.00s)
+    host_baseline_bindings_test.go:440: binding GetEventsHistory changed: {Method:GetEventsHistory Params:[string string int] Results:[desktop/backend.HostEventsPage error] Domain:events Target:host CoreTypes:[]} -> {Method:GetEventsHistory Params:[string string int] Results:[desktop/main.HostEventsHistoryResult error] Domain:events Target:host CoreTypes:[]}
+    host_baseline_bindings_test.go:440: new wire type desktop/main.HostEventsHistoryRefusal
+    host_baseline_bindings_test.go:440: new wire type desktop/main.HostEventsHistoryResult
+    host_baseline_bindings_test.go:442: the Wails binding surface differs from docs/desktop-2.0/host-integration/wails-binding-baseline.json; if the change is deliberate, regenerate with -update-host-baseline and review the diff
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop	3.966s
+FAIL

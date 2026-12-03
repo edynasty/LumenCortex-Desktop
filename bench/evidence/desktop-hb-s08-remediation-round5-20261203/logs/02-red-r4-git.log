@@ -1,0 +1,7 @@
+--- FAIL: TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch (0.55s)
+    z_sol_r4_delete_test.go:30: changed checkout: want stale before dispatch, got err=PERMISSION_DENIED: capability sessions.delete.v1 is not granted dispatch=1
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	1.097s
+FAIL
+
+EXIT=1

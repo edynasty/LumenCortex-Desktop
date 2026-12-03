@@ -1,0 +1,19 @@
+=== RUN   TestR5DeleteRefusesChangedCheckoutBeforeDispatch
+--- PASS: TestR5DeleteRefusesChangedCheckoutBeforeDispatch (0.49s)
+=== RUN   TestR5DeleteRefusesDiscardForNonOwnerBeforeDispatch
+--- PASS: TestR5DeleteRefusesDiscardForNonOwnerBeforeDispatch (0.30s)
+=== RUN   TestR5DeleteRefusesDiscardDigestNotFromInspectionBeforeDispatch
+--- PASS: TestR5DeleteRefusesDiscardDigestNotFromInspectionBeforeDispatch (0.51s)
+=== RUN   TestR5DeleteRequiresInspectedHeadAndDigestForOwnerRemoval
+--- PASS: TestR5DeleteRequiresInspectedHeadAndDigestForOwnerRemoval (0.82s)
+=== RUN   TestR5RemoveRefusesChangedHeadBeforeDispatch
+--- PASS: TestR5RemoveRefusesChangedHeadBeforeDispatch (0.73s)
+=== RUN   TestR5RemoveRefusesLocalToWorktreeDriftBeforeDispatch
+--- PASS: TestR5RemoveRefusesLocalToWorktreeDriftBeforeDispatch (0.47s)
+=== RUN   TestR5DeleteRefusesWorktreeToLocalDriftBeforeDispatch
+--- PASS: TestR5DeleteRefusesWorktreeToLocalDriftBeforeDispatch (0.71s)
+=== RUN   TestR5RefusesOperationMismatchBeforeDispatch
+--- PASS: TestR5RefusesOperationMismatchBeforeDispatch (0.53s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	4.944s
+EXIT=0

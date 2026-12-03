@@ -1,0 +1,103 @@
+Core 9ccc20075de0f07d472e2d250348a4cb66df616c
+ok  	github.com/edynasty/LumenCortex-Desktop	16.170s
+panic: test timed out after 45s
+	running tests:
+		TestR5DeleteRefusesWorktreeToLocalDriftBeforeDispatch (0s)
+
+goroutine 8360 [running]:
+testing.(*M).startAlarm.func1()
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/testing/testing.go:2802 +0x498
+created by time.goFunc
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/time/sleep.go:215 +0x44
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0xc00017e008, {0x1051f831b, 0x35}, 0x105c7bfd8)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/testing/testing.go:2109 +0x7dc
+testing.runTests.func1(0xc00017e008)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/testing/testing.go:2585 +0x78
+testing.tRunner(0xc00017e008, 0xc00021fa18)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/testing/testing.go:2036 +0x168
+testing.runTests({0x1051e462c, 0x27}, {0x1051fb5b4, 0x38}, 0xc00012a120, {0x105d27bc0, 0xd7, 0xd7}, {0xc00021fa98?, 0x104444858?, ...})
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/testing/testing.go:2583 +0x7a4
+testing.(*M).Run(0xc000230640)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/testing/testing.go:2443 +0xb3c
+github.com/edynasty/LumenCortex-Desktop/internal/backend.TestMain(0xc000230640)
+	/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/internal/backend/testutil_test.go:24 +0xf4
+main.main()
+	_testmain.go:476 +0x108
+
+goroutine 8359 [IO wait]:
+internal/poll.runtime_pollWait(0x135747200, 0x72)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/runtime/netpoll.go:351 +0xa0
+internal/poll.(*pollDesc).wait(0xc00068db20, 0x72, 0x1)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/internal/poll/fd_poll_runtime.go:84 +0xb8
+internal/poll.(*pollDesc).waitRead(...)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0xc00068db00, {0xc000481a00, 0x200, 0x200})
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/internal/poll/fd_unix.go:165 +0x34c
+os.(*File).read(...)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/file_posix.go:30
+os.(*File).Read(0xc000002608, {0xc000481a00, 0x200, 0x200})
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/file.go:144 +0xb0
+bytes.(*Buffer).ReadFrom(0xc00088fa70, {0x105c84af8, 0xc000002608})
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/bytes/buffer.go:229 +0xf0
+io.copyBuffer({0x105c84ce0, 0xc00088fa70}, {0x105c84af8, 0xc000002608}, {0x0, 0x0, 0x0})
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/io/io.go:415 +0x1c0
+io.Copy(...)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/io/io.go:388
+os.genericWriteTo(0xc000002608, {0x105c84ce0, 0xc00088fa70})
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/file.go:295 +0x50
+os.(*File).WriteTo(0xc000002608, {0x105c84ce0, 0xc00088fa70})
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/file.go:273 +0x90
+io.copyBuffer({0x105c84ce0, 0xc00088fa70}, {0x105c84c00, 0xc000002608}, {0x0, 0x0, 0x0})
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/io/io.go:411 +0xac
+io.Copy(...)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/io/io.go:388
+os/exec.(*Cmd).writerDescriptor.func1()
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/exec/exec.go:602 +0x5c
+os/exec.(*Cmd).Start.func2(0xc000336b40)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/exec/exec.go:757 +0x3c
+created by os/exec.(*Cmd).Start in goroutine 8354
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/exec/exec.go:756 +0xb20
+
+goroutine 8354 [syscall]:
+syscall.syscalln(0x104462890, {0xc0001bb218, 0x6, 0x6})
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/runtime/sys_darwin.go:38 +0x20
+syscall.syscall6(0x104462890, 0x86fa, 0xc0001bb2e8, 0x0, 0xc00059efc0, 0x0, 0x0)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/syscall/syscall_darwin.go:407 +0xb4
+syscall.wait4(0x86fa, 0xc0001bb2e8, 0x0, 0xc00059efc0)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/syscall/zsyscall_darwin_arm64.go:44 +0x60
+syscall.Wait4(0x86fa, 0xc0001bb340, 0x0, 0xc00059efc0)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/syscall/syscall_bsd.go:144 +0x48
+os.(*Process).pidWait.func1(...)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/exec_unix.go:64
+os.ignoringEINTR2[...](...)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/file_posix.go:273
+os.(*Process).pidWait(0xc00068edc0)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/exec_unix.go:63 +0xe8
+os.(*Process).wait(0xc00068edc0)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/exec_unix.go:28 +0x44
+os.(*Process).Wait(...)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/exec.go:346
+os/exec.(*Cmd).Wait(0xc000630b60)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/exec/exec.go:930 +0x74
+os/exec.(*Cmd).Run(0xc000630b60)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/exec/exec.go:632 +0x58
+os/exec.(*Cmd).CombinedOutput(0xc000630b60)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/os/exec/exec.go:1047 +0x1fc
+github.com/edynasty/LumenCortex-Desktop/internal/backend.setupGitWorkspace.func1({0xc00088f710, 0x3, 0x3})
+	/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/internal/backend/worktree_test.go:29 +0xa8
+github.com/edynasty/LumenCortex-Desktop/internal/backend.setupGitWorkspace(0xc0000e86c8)
+	/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/internal/backend/worktree_test.go:40 +0x560
+github.com/edynasty/LumenCortex-Desktop/internal/backend.worktreeRuntime(0xc0000e86c8)
+	/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/internal/backend/worktree_cleanup_test.go:68 +0x3c
+github.com/edynasty/LumenCortex-Desktop/internal/backend.TestR5DeleteRefusesWorktreeToLocalDriftBeforeDispatch(0xc0000e86c8)
+	/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-remediation-r5-sol/internal/backend/r5_worktree_target_binding_test.go:253 +0x3c
+testing.tRunner(0xc0000e86c8, 0x105c7bfd8)
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/testing/testing.go:2036 +0x168
+created by testing.(*T).Run in goroutine 1
+	/opt/homebrew/Cellar/go/1.26.5/libexec/src/testing/testing.go:2101 +0x7c0
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	45.698s
+FAIL
+
+EXIT=1

@@ -1,0 +1,6 @@
+=== RUN   TestR5AppRefusesOwnerRemovalWithoutInspectedIdentity
+--- PASS: TestR5AppRefusesOwnerRemovalWithoutInspectedIdentity (0.96s)
+=== RUN   TestR5AppRefusesDiscardForLocalSession
+--- PASS: TestR5AppRefusesDiscardForLocalSession (0.20s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	1.596s

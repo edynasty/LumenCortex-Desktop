@@ -1,0 +1,71 @@
+# GREEN (after restore): stale stop is a typed refusal; Host branch identity compared.
+=== RUN   TestR4DeleteRemoveRejectsStaleWorkspaceSameSessionID
+--- PASS: TestR4DeleteRemoveRejectsStaleWorkspaceSameSessionID (0.84s)
+=== RUN   TestR4DeleteRemoveRejectsABAGenerationMismatch
+--- PASS: TestR4DeleteRemoveRejectsABAGenerationMismatch (0.40s)
+=== RUN   TestR4DeleteRemoveRejectsCheckoutDriftAndOperationMismatch
+--- PASS: TestR4DeleteRemoveRejectsCheckoutDriftAndOperationMismatch (0.80s)
+=== RUN   TestR5HistoryRefusalsCarryStableHostCodes
+--- PASS: TestR5HistoryRefusalsCarryStableHostCodes (0.00s)
+=== RUN   TestR5TransientHistoryRefusalKeepsItsCode
+--- PASS: TestR5TransientHistoryRefusalKeepsItsCode (0.00s)
+=== RUN   TestR5DeleteRefusesChangedCheckoutBeforeDispatch
+--- PASS: TestR5DeleteRefusesChangedCheckoutBeforeDispatch (0.53s)
+=== RUN   TestR5DeleteRefusesDiscardForNonOwnerBeforeDispatch
+--- PASS: TestR5DeleteRefusesDiscardForNonOwnerBeforeDispatch (0.30s)
+=== RUN   TestR5DeleteRefusesDiscardDigestNotFromInspectionBeforeDispatch
+--- PASS: TestR5DeleteRefusesDiscardDigestNotFromInspectionBeforeDispatch (0.50s)
+=== RUN   TestR5DeleteRequiresInspectedHeadAndDigestForOwnerRemoval
+--- PASS: TestR5DeleteRequiresInspectedHeadAndDigestForOwnerRemoval (0.81s)
+=== RUN   TestR5RemoveRefusesChangedHeadBeforeDispatch
+--- PASS: TestR5RemoveRefusesChangedHeadBeforeDispatch (0.66s)
+=== RUN   TestR5RemoveRefusesLocalToWorktreeDriftBeforeDispatch
+--- PASS: TestR5RemoveRefusesLocalToWorktreeDriftBeforeDispatch (0.46s)
+=== RUN   TestR5DeleteRefusesWorktreeToLocalDriftBeforeDispatch
+--- PASS: TestR5DeleteRefusesWorktreeToLocalDriftBeforeDispatch (0.67s)
+=== RUN   TestR5RefusesOperationMismatchBeforeDispatch
+--- PASS: TestR5RefusesOperationMismatchBeforeDispatch (0.51s)
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_on_the_inspected_branch
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_re-bound_to_another_branch
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_unprovable
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_missing_from_the_inspection
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/local_target_stays_local
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/local_target_became_a_worktree
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/worktree_target_became_local
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_changed
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_unprovable_is_non-destructive
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/runtime_unprovable
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/unknown_runtime_kind
+--- PASS: TestR5DeleteRuntimeDriftComparesHostBranch (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_on_the_inspected_branch (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_re-bound_to_another_branch (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_unprovable (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_missing_from_the_inspection (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/local_target_stays_local (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/local_target_became_a_worktree (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/worktree_target_became_local (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_changed (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_unprovable_is_non-destructive (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/runtime_unprovable (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/unknown_runtime_kind (0.00s)
+=== RUN   TestR5DeleteRefusesHostBranchNotNamedByInspectionBeforeDispatch
+--- PASS: TestR5DeleteRefusesHostBranchNotNamedByInspectionBeforeDispatch (0.52s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	7.460s
+=== RUN   TestR4AppBoundaryEnforcesDeleteRemoveBinding
+--- PASS: TestR4AppBoundaryEnforcesDeleteRemoveBinding (0.25s)
+=== RUN   TestR5HistoryRefusalCarriesTheContractsCodeAndRetry
+--- PASS: TestR5HistoryRefusalCarriesTheContractsCodeAndRetry (0.00s)
+=== RUN   TestR5HistoryRefusalKeepsTheHostsDetails
+--- PASS: TestR5HistoryRefusalKeepsTheHostsDetails (0.00s)
+=== RUN   TestR5HistoryResultWireShape
+--- PASS: TestR5HistoryResultWireShape (0.00s)
+=== RUN   TestR5GetEventsHistoryAnswersARefusalInsteadOfAnError
+--- PASS: TestR5GetEventsHistoryAnswersARefusalInsteadOfAnError (0.17s)
+=== RUN   TestR5AppRefusesOwnerRemovalWithoutInspectedIdentity
+--- PASS: TestR5AppRefusesOwnerRemovalWithoutInspectedIdentity (0.76s)
+=== RUN   TestR5AppRefusesDiscardForLocalSession
+--- PASS: TestR5AppRefusesDiscardForLocalSession (0.19s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	1.751s

@@ -1,0 +1,44 @@
+package backend
+
+// WP-D contract-gap probe (Round 5, DT04-CR-19). Run once against Core 9ccc200 to record, in an
+// isolated temporary fixture, that a destructive cleanup option naming a target that does not exist
+// (a Discard for a local session, with an arbitrary head and status digest) is accepted by Core and
+// silently reduced to Action "none", instead of being refused. Nothing is destroyed: the call only
+// unbinds a worktree the session does not have. The probe exists to prove the gap Desktop closes with
+// its own pre-dispatch identity check; it is not a reproduction of any destructive effect.
+//
+//	go test ./internal/backend -run TestProbeWPDLocalDiscardIsSilentlyIgnored -count=1 -v
+
+import (
+	"context"
+	"testing"
+
+	lcx "github.com/edynasty/LumenCortex/runtime"
+)
+
+func TestProbeWPDLocalDiscardIsSilentlyIgnored(t *testing.T) {
+	useConfigDir(t)
+	r, _ := worktreeRuntime(t)
+	ctx := context.Background()
+	session, err := r.CreateSession(ctx, "local session named in a discard")
+	if err != nil {
+		t.Fatal(err)
+	}
+	insp, err := r.InspectSessionWorktree(ctx, session.ID)
+	if err != nil || insp.Role != "" || insp.Path != "" {
+		t.Fatalf("expected a local inspection, got %+v, %v", insp, err)
+	}
+	// A discard naming a head and digest that no inspection ever produced.
+	forged := lcx.WorktreeCleanup{Discard: &lcx.WorktreeDiscard{ExpectHead: "0000000000000000000000000000000000000000", ExpectStatusDigest: "sha256:never-inspected"}}
+	result, err := r.engine.RemoveSessionWorktree(ctx, session.ID, forged)
+	if err != nil {
+		t.Fatalf("Core refused the local discard: %v (Desktop must not rely on this refusal)", err)
+	}
+	t.Logf("CORE_GAP: local target accepted a Discard it cannot honor: action=%q discarded=%v (no refusal, no ErrDiscardStale)", result.Action, result.Discarded)
+	if result.Action != "none" || result.Discarded {
+		t.Fatalf("unexpected Core answer: %+v", result)
+	}
+	if _, err := r.GetSession(ctx, session.ID); err != nil {
+		t.Fatalf("the probe changed the fixture: %v", err)
+	}
+}

@@ -1,0 +1,20 @@
+542c7d601e69ad7589082313faeb33a446317b9bba9671ee8c5f0c8804804db3  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.O3Stq002pw/creation.review.go.txt
+8c3bdd41aeeb5c3ea4f73fcbb14398c997aa10a1ac062ee60ca7eb21d6020b96  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.O3Stq002pw/app-round2.go.txt
+=== RUN   TestSolR2_NewOwnerResourcesSurviveOldCleanup
+    z_r5_historical_app_test.go:37: new generation B published; registered B Hub and PTY before old cleanup; stream kept=true resize=<nil> model requests=0
+--- PASS: TestSolR2_NewOwnerResourcesSurviveOldCleanup (0.26s)
+=== RUN   TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity
+    z_r5_historical_app_test.go:58: returned persisted ID; one authoritative row; worktreeError present; zero model requests
+--- PASS: TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity (0.26s)
+=== RUN   TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession
+    z_r5_historical_creation_test.go:22: create returned id=""; list after error has 0 sessions; model requests=0; create error=worktree requires a git repository: fatal: not a git repository (or any of the parent directories): .git
+--- PASS: TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession (0.17s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	2.656s
+=== RUN   TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch
+    z_r5_original_delete_test.go:30: changed checkout: want stale before dispatch, got err=<nil> dispatch=0
+--- FAIL: TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch (0.48s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	1.045s
+FAIL
+HISTORICAL_EXIT=0 R4_ORIGINAL_DELETE_EXIT=1
