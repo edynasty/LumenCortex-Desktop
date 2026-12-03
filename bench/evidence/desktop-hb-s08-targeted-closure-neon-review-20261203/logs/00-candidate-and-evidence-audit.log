@@ -1,0 +1,44 @@
+=== NEON INDEPENDENT RUN 00: CANDIDATE IDENTITY & 986645c5 EVIDENCE INTEGRITY ===
+timestamp: 2026-12-03T13:02:21Z
+desktop_candidate: 5fdc0525262153ba3ccf74745d5287a61cfe3b41
+desktop_tree: 6a4184556bcfd6e448f7c25203a62e76b0c64359
+desktop_dirty_prod: 0
+opus_evidence_commit: 986645c53e3c25a2859a03aa50a68f1870cfae38
+opus_evidence_parent: 5fdc0525262153ba3ccf74745d5287a61cfe3b41
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+core_dirty: 0
+
+--- Full production diff stat 975a1a51 5fdc0525 -- . ':!bench' ---
+ .../host-integration/DT04_IMPLEMENTATION_RECORD.md |  13 +
+ .../host-integration/direct-allowlist.json         |   2 +-
+ .../app/hooks/useWorkspaceController.a01.test.ts   |  69 ++++
+ frontend/src/app/hooks/useWorkspaceController.ts   |  66 +++-
+ .../app/hooks/useWorkspaceProjection.r5.test.ts    |   5 +-
+ .../hooks/workspaceCommit.a01.composition.test.tsx | 366 +++++++++++++++++++++
+ .../worktree/WorktreeCleanupDialog.sr04.test.tsx   |   3 +-
+ .../worktree/WorktreeCleanupDialog.test.tsx        |  60 +++-
+ .../components/worktree/WorktreeCleanupDialog.tsx  |  12 +
+ internal/backend/r4_delete_binding_test.go         |   7 +
+ internal/backend/r5_delete_reread_matrix_test.go   | 224 +++++++++++++
+ internal/backend/r5_delete_reread_test.go          | 134 ++++++++
+ .../backend/r5_worktree_target_binding_test.go     |  15 +-
+ internal/backend/worktree.go                       |  97 +++++-
+ r4_delete_binding_app_test.go                      |   3 +
+ r5_worktree_target_app_test.go                     |   3 +
+ 16 files changed, 1051 insertions(+), 28 deletions(-)
+
+--- Non-evidence files in 986645c5 and intermediate bf761709 ---
+non_evidence_986645c5=0
+non_evidence_bf761709=0
+
+--- Verify 28-entry SHA256SUMS in 986645c5 ---
+opus_sha256_entries=28
+opus_sha256_status=OK
+
+--- Verify verbatim probe blob parity against original commits ---
+original/delete-round4.review.go.txt: orig=2ec2a763cf63413de0cfc76ec65f4e94018401d6 opus_ev=2ec2a763cf63413de0cfc76ec65f4e94018401d6 match=YES
+original/hub-round4.review.test.ts: orig=cd0271d5433227aec0398764d27bbaff2797af30 opus_ev=cd0271d5433227aec0398764d27bbaff2797af30 match=YES
+original/projection-round4.review.test.tsx: orig=a05a53e374c75acae06bfacd40ec2aec27532465 opus_ev=a05a53e374c75acae06bfacd40ec2aec27532465 match=YES
+opus-original/opus-r5-delete-keepbranch-drift.review.go.txt: orig=056990d02a7fcd0849354bc9276c50ad11ea7c26 opus_ev=056990d02a7fcd0849354bc9276c50ad11ea7c26 match=YES
+opus-original/opus-r5-workspace-commit.review.test.tsx: orig=a5f0bd053f88303ea7eb8a9175ab3d64b625d055 opus_ev=a5f0bd053f88303ea7eb8a9175ab3d64b625d055 match=YES

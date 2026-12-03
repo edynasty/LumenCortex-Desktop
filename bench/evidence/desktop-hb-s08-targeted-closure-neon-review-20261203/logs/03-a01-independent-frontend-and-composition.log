@@ -1,0 +1,115 @@
+=== NEON INDEPENDENT RUN 03: TSC + A01 COMPOSITION MATRIX + OPUS A01 PROBE + NEON REAL-BRIDGE PROBE ===
+timestamp: 2026-12-03T13:00:41Z
+desktop_candidate: 5fdc0525262153ba3ccf74745d5287a61cfe3b41
+desktop_tree: 6a4184556bcfd6e448f7c25203a62e76b0c64359
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+
+--- Part A: Frontend TypeScript typecheck ---
+TSC_EXIT=0
+
+--- Part B: A01 Production Composition Matrix (13 tests) + A01/D01/AllSessions Targeted Suites ---
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-neon/frontend
+
+ ✓ src/lib/worktree-cleanup.test.ts (11 tests) 3ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > installs a snapshot that completes after a newer one-row patch, with the patch applied on top
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-neon/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > never replaces a session row with one Core reports as older, in either completion order
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-neon/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > keeps at most 64 patches to apply again; an older snapshot is rejected rather than installed without one
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-neon/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts (3 tests) 204ms
+stderr | src/components/sessions/useAllSessions.r4.test.ts > R4 Workpack E (R3-SOL-06) — Safe tombstone reconciliation and bounded capacity eviction > never evicts an active tombstone still present in stale live when TOMBSTONE_MAX inactive entries are forgotten
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-neon/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceProjection.r5.test.ts (2 tests) 188ms
+ ✓ src/components/sessions/useAllSessions.sr07.test.ts (3 tests) 334ms
+ ✓ src/components/sessions/useAllSessions.r4.test.ts (5 tests) 413ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.sr04.test.tsx (4 tests) 283ms
+ ✓ src/components/worktree/r4_delete_binding.test.tsx (4 tests) 339ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.test.tsx (6 tests) 423ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx (13 tests) 997ms
+
+ Test Files  9 passed (9)
+      Tests  51 passed (51)
+   Start at  21:01:10
+   Duration  3.45s (transform 4.05s, setup 989ms, import 5.96s, tests 3.18s, environment 9.19s)
+
+FRONTEND_A01_D01_SUITE_EXIT=0
+
+--- Part C: Verbatim Opus Original A01 Probe (3/3 expected) ---
+12cc630b60986ed2183b54f6af3bb2768e42619a8505ff95343807b464261c9e  frontend/test-results/opus-r5-workspace-commit.review.test.tsx
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-neon/frontend
+
+stdout | test-results/opus-r5-workspace-commit.review.test.tsx > Stop: post-stop State reads are not discarded because the thread's one-row patch finished first
+state calls=4; shown status=interrupted activeRuns=[] liveRevision=5
+
+stdout | test-results/opus-r5-workspace-commit.review.test.tsx > Stop: reconcileAuthoritative's own State read survives its sibling refreshCurrent finishing first
+minimal: shown status=interrupted activeRuns=[]
+
+ ✓ test-results/opus-r5-workspace-commit.review.test.tsx (3 tests) 182ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  21:01:14
+   Duration  883ms (transform 189ms, setup 56ms, import 293ms, tests 182ms, environment 246ms)
+
+OPUS_ORIG_A01_EXIT=0
+
+--- Part D: Neon Independent Real-Bridge Consumer Probe (D01 + A01, 3 tests) ---
+fcf47cb7f0b226fa486b8f222c0b99032daa8e9c450b952cac0a5497e7cf0cab  frontend/test-results/neon-tc-consumer.review.test.tsx
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-neon/frontend
+
+ ✓ test-results/neon-tc-consumer.review.test.tsx (3 tests) 165ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  21:01:15
+   Duration  1.01s (transform 253ms, setup 53ms, import 364ms, tests 165ms, environment 302ms)
+
+NEON_TS_PROBE_EXIT=0

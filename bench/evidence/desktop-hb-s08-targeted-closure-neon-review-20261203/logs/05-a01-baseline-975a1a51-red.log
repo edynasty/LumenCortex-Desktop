@@ -1,0 +1,114 @@
+=== NEON INDEPENDENT RUN 05: A01 COMPOSITION MATRIX ON 975a1a51 BASELINE (RED PROOF) ===
+timestamp: 2026-12-03T13:01:47Z
+baseline_parent: 975a1a511c2420198286374a3168296fa3e19a2b
+baseline_frontend_diff_vs_975a1a51: 0
+794c651969f057a164f03ba06451dd02e06b8500552b03daf9bf873eb55852ac  /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend/src/app/hooks/__neon_a01_baseline_check__.test.tsx
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend
+
+ ❯ src/app/hooks/__neon_a01_baseline_check__.test.tsx (13 tests | 3 failed) 982ms
+     × Stop shows Core's post-stop state when the thread read completes first, and Continue, Retry and Review are allowed again 91ms
+     ✓ Stop shows Core's post-stop state when the State read completes first, and Continue, Retry and Review are allowed again 75ms
+     × Stop racing the lifecycle notices: every post-stop State read counts though the thread patch finished first 69ms
+     ✓ two reads of the open thread completing in reverse order never replace Core's newer row with the older one 75ms
+     ✓ an older State read completing after a newer one never brings back the run the newer one ended 77ms
+     ✓ State read succeeds and the thread read fails: the snapshot stands and the failure is shown 61ms
+     ✓ State read fails and the thread read succeeds: the row is patched, no run state is made up, and the next State read settles it 67ms
+     ✓ a confirmed deletion stays applied when a State read issued before it completes before the deletion's own read 69ms
+     ✓ a confirmed deletion stays applied when a State read issued before it completes after the deletion's own read 69ms
+     ✓ A -> B with the same session id: A's late State failure, thread patch and queued notice never touch B 84ms
+     ✓ an ordinary State read answered by another workspace never moves the window's owner; Open does 75ms
+     ✓ A -> B -> A: reads issued under A's first generation never write A's third 95ms
+     × approval: the State read after approve-and-start shows the new run though the thread reads finished first 75ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/hooks/__neon_a01_baseline_check__.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop shows Core's post-stop state when the thread read completes first, and Continue, Retry and Review are allowed again
+AssertionError: expected [ { sessionId: 's1', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "runId": "r1",
++     "sessionEpoch": "1",
++     "sessionId": "s1",
++   },
++ ]
+
+ ❯ src/app/hooks/__neon_a01_baseline_check__.test.tsx:135:52
+    133|         await stop;
+    134|       });
+    135|       expect(result.current.ctrl.state.activeRuns).toEqual([]);
+       |                                                    ^
+    136|       expect(result.current.ctrl.state.sessions[0]?.status).toBe("inte…
+    137|       expect(result.current.running).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/app/hooks/__neon_a01_baseline_check__.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop racing the lifecycle notices: every post-stop State read counts though the thread patch finished first
+AssertionError: expected [ { sessionId: 's1', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "runId": "r1",
++     "sessionEpoch": "1",
++     "sessionId": "s1",
++   },
++ ]
+
+ ❯ src/app/hooks/__neon_a01_baseline_check__.test.tsx:167:50
+    165|     });
+    166|     expect(m.state).toHaveBeenCalledTimes(4);
+    167|     expect(result.current.ctrl.state.activeRuns).toEqual([]);
+       |                                                  ^
+    168|     expect(result.current.ctrl.state.sessions[0]?.status).toBe("interr…
+    169|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/app/hooks/__neon_a01_baseline_check__.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > approval: the State read after approve-and-start shows the new run though the thread reads finished first
+AssertionError: expected { workspace: '/a', …(3) } to deeply equal { workspace: '/a', …(3) }
+
+- Expected
++ Received
+
+@@ -1,13 +1,7 @@
+  {
+-   "activeRuns": [
+-     {
+-       "runId": "r2",
+-       "sessionEpoch": "1",
+-       "sessionId": "s1",
+-     },
+-   ],
++   "activeRuns": [],
+    "sessions": [
+      {
+        "createdAt": "2026-12-03T00:00:00Z",
+        "goal": "g",
+        "id": "s1",
+
+ ❯ src/app/hooks/__neon_a01_baseline_check__.test.tsx:362:39
+    360|       await approve;
+    361|     });
+    362|     expect(result.current.ctrl.state).toEqual(after);
+       |                                       ^
+    363|     expect(result.current.running).toBe(true);
+    364|     expect(result.current.error).toBe("");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+   Start at  21:01:48
+   Duration  1.89s (transform 206ms, setup 79ms, import 337ms, tests 982ms, environment 387ms)
+
+A01_BASELINE_RED_EXIT=1 (expected non-zero: 3 failed / 10 passed on 975a1a51)

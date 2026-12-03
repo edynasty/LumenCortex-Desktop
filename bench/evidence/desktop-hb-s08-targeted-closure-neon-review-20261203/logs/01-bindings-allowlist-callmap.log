@@ -1,0 +1,24 @@
+=== NEON INDEPENDENT RUN 01: BINDINGS, DIRECT-ALLOWLIST & CALL-MAP ===
+timestamp: 2026-12-03T13:00:30Z
+desktop_candidate: 5fdc0525262153ba3ccf74745d5287a61cfe3b41
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+
+193 bindings, 17 without a production caller: AcquireWriteLease, AttachProgramDebug, ControlProgramDebug, CreateSessionWithContext, DeleteMCPConfig, GetEditDiff, GetEditSnapshot, GetExecutionTimeline, GetFileRevision, GetMCPConfigs, GetRunSnapshot, GetWorkerTree, QueryRuntimeEvents, RecentMessages, ReleaseWriteLease, SaveExecutionNotebook, SaveMCPConfig
+not reached by the bridge: -
+frontend_call_map_diff_lines=0
+
+=== RUN   TestBridgeDeclaresExactlyTheBoundAppMethods
+--- PASS: TestBridgeDeclaresExactlyTheBoundAppMethods (0.02s)
+=== RUN   TestWireTypesMatchGoDTOs
+--- PASS: TestWireTypesMatchGoDTOs (0.00s)
+=== RUN   TestHostDirectAllowlist
+--- PASS: TestHostDirectAllowlist (3.76s)
+=== RUN   TestHostBaselineWailsBindings
+--- PASS: TestHostBaselineWailsBindings (0.02s)
+=== RUN   TestHostBaselineEmitSites
+--- PASS: TestHostBaselineEmitSites (0.12s)
+=== RUN   TestHostBaselineManifestsListTheSameBindings
+--- PASS: TestHostBaselineManifestsListTheSameBindings (0.05s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	5.734s
+BINDINGS_ALLOWLIST_EXIT=0

@@ -1,0 +1,155 @@
+package backend
+
+// Independent Consumer Contract Review Probe — Gemini 4 Neon (HB-S08 Targeted Closure 5fdc0525)
+// Tests OPUS-R5-D01 criteria against real embedded Core 9ccc2007 and temporary Git repos:
+//   1. Concurrent Delete race on one re-read confirmation (atomic single consumption, -race clean)
+//   2. Pre-dispatch typed stale vs Host grant revocation distinction (never count grant refusal as 0-dispatch)
+//   3. Late old read cannot resurrect a drift-invalidated confirmation
+//   4. Full real Git/Core re-read protocol for ignored file, untracked file, HEAD move, and valid unchanged target
+//
+// Run via go test -race -overlay against ./internal/backend:
+//   LCX_CORE_SOURCE=<core-9ccc2007> scripts/with-local-core.sh go test -race -v -count=1 -overlay=<json> -run TestNeonTC_ ./internal/backend
+
+import (
+	"context"
+	"path/filepath"
+	"sync"
+	"sync/atomic"
+	"testing"
+
+	"github.com/edynasty/LumenCortex/hostapi"
+)
+
+func TestNeonTC_D01ConcurrentDeletesConsumeOneRereadExactlyOnce(t *testing.T) {
+	r, root, session, identity, insp := keepBranchFixture(t)
+	ctx := context.Background()
+	rereadForDelete(t, r, session.ID)
+
+	// Revoke sessions.delete so the winning goroutine reaches Host and is refused cleanly without
+	// deleting the session, proving concurrency serialization is strictly in consumeRereadConfirmation.
+	r.host.embedded.SetGrants([]string{hostapi.CapSessionsRead})
+	t.Cleanup(func() { r.host.embedded.SetGrants(nil) })
+
+	var dispatched atomic.Int32
+	r.deleteDispatchHook = func(op, _ string, _ uint64, _ string) {
+		if op == "delete" {
+			dispatched.Add(1)
+		}
+	}
+
+	const workers = 6
+	start := make(chan struct{})
+	var wg sync.WaitGroup
+	var permDenied atomic.Int32
+	var staleRefused atomic.Int32
+	var unexpected atomic.Int32
+
+	for i := 0; i < workers; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			<-start
+			out, err := r.DeleteSessionBound(ctx, session.ID, keepBranchDelete(insp))
+			switch {
+			case hostCode(err) == hostapi.CodePermissionDenied && out.Refusal == nil && out.Result == nil:
+				permDenied.Add(1)
+			case err == nil && out.Refusal != nil && out.Refusal.Code == WorktreeRefusalStale && out.Result == nil:
+				staleRefused.Add(1)
+			default:
+				unexpected.Add(1)
+				t.Errorf("unexpected concurrent Delete answer: out=%+v err=%v", out, err)
+			}
+		}()
+	}
+	close(start)
+	wg.Wait()
+
+	if unexpected.Load() != 0 {
+		t.Fatalf("unexpected outcomes: %d", unexpected.Load())
+	}
+	if dispatched.Load() != 1 || permDenied.Load() != 1 || staleRefused.Load() != workers-1 {
+		t.Fatalf("concurrent double-consume check failed: dispatched=%d permDenied=%d staleRefused=%d (want 1, 1, %d)",
+			dispatched.Load(), permDenied.Load(), staleRefused.Load(), workers-1)
+	}
+	if _, err := r.GetSession(ctx, session.ID); err != nil || !exists(identity.Path) || !hasBranch(root, identity.Branch) {
+		t.Fatalf("fixture mutated: sessionErr=%v checkout=%v branch=%v", err, exists(identity.Path), hasBranch(root, identity.Branch))
+	}
+}
+
+func TestNeonTC_D01DistinguishesHostGrantRefusalFromPreDispatchStale(t *testing.T) {
+	r, root, session, identity, insp := keepBranchFixture(t)
+	ctx := context.Background()
+	dispatched := newDispatchCounter(r)
+
+	// 1. Without a re-read, even with grants revoked, Delete stops at Desktop pre-dispatch with typed stale (dispatch=0).
+	r.host.embedded.SetGrants([]string{hostapi.CapSessionsRead})
+	t.Cleanup(func() { r.host.embedded.SetGrants(nil) })
+	out, err := r.DeleteSessionBound(ctx, session.ID, keepBranchDelete(insp))
+	wantStale(t, "no reread before delete", out.Refusal, out.Result != nil, err)
+	if dispatched.Load() != 0 {
+		t.Fatalf("no-reread stop dispatched %d times, want 0", dispatched.Load())
+	}
+
+	// 2. With a valid unchanged re-read and sessions.delete grant revoked, Delete reaches Host auth boundary (dispatch=1, PERMISSION_DENIED error, NOT stale).
+	rereadForDelete(t, r, session.ID)
+	out, err = r.DeleteSessionBound(ctx, session.ID, keepBranchDelete(insp))
+	if hostCode(err) != hostapi.CodePermissionDenied || out.Refusal != nil || out.Result != nil || dispatched.Load() != 1 {
+		t.Fatalf("host delete grant refusal: out=%+v err=%v dispatch=%d (want PERMISSION_DENIED, refusal=nil, dispatch=1)", out, err, dispatched.Load())
+	}
+
+	// 3. Immediately retrying after Host refusal without a fresh re-read MUST return typed stale with 0 new dispatches (even with grants restored).
+	r.host.embedded.SetGrants(nil)
+	out, err = r.DeleteSessionBound(ctx, session.ID, keepBranchDelete(insp))
+	wantStale(t, "retry after host refusal without fresh reread", out.Refusal, out.Result != nil, err)
+	if dispatched.Load() != 1 {
+		t.Fatalf("retry without fresh reread dispatched, total=%d want 1", dispatched.Load())
+	}
+
+	// 4. When sessions.read itself is also revoked, deleteTargetRuntimeDrift stops at the Host read auth boundary as PERMISSION_DENIED (NOT typed stale).
+	rereadForDelete(t, r, session.ID)
+	r.host.embedded.SetGrants([]string{})
+	out, err = r.DeleteSessionBound(ctx, session.ID, keepBranchDelete(insp))
+	if hostCode(err) != hostapi.CodePermissionDenied || out.Refusal != nil || out.Result != nil || dispatched.Load() != 1 {
+		t.Fatalf("sessions.read grant revoked: out=%+v err=%v dispatch=%d (want PERMISSION_DENIED, refusal=nil, dispatch=1)", out, err, dispatched.Load())
+	}
+
+	// 5. Restoring grants and issuing a fresh re-read allows the legitimate unchanged target to execute exactly once.
+	r.host.embedded.SetGrants(nil)
+	rereadForDelete(t, r, session.ID)
+	out, err = r.DeleteSessionBound(ctx, session.ID, keepBranchDelete(insp))
+	if err != nil || out.Result == nil || !out.Result.Worktree.DirectoryRemoved || !out.Result.Worktree.BranchKept || dispatched.Load() != 2 {
+		t.Fatalf("legitimate unchanged delete after fresh reread: out=%+v err=%v dispatch=%d", out, err, dispatched.Load())
+	}
+	if exists(identity.Path) || !hasBranch(root, identity.Branch) {
+		t.Fatalf("post-delete state unexpected: checkout=%v branch=%v", exists(identity.Path), hasBranch(root, identity.Branch))
+	}
+}
+
+func TestNeonTC_D01LateReadCannotResurrectInvalidatedConfirmation(t *testing.T) {
+	r, root, session, identity, insp := keepBranchFixture(t)
+	ctx := context.Background()
+	r.mu.RLock()
+	pin := workspacePin{generation: r.generation, workspace: r.workspace, engine: r.engine, host: r.host}
+	r.mu.RUnlock()
+
+	// Record a mark AFTER insp was issued, simulating an older concurrent read that saw the clean state.
+	markBeforeDrift := r.worktreeObservationMark()
+	oldCleanRaw := insp.WorktreeInspection
+
+	// Drift happens: ignored .env is written, and a fresher re-read observes it -> invalidates insp.
+	secret := filepath.Join(identity.Path, ".env")
+	writeFile(t, secret, "SECRET=after-confirm\n")
+	rereadForDelete(t, r, session.ID)
+
+	// Now the late read carrying the old clean state completes and calls bindWorktreeInspection.
+	r.bindWorktreeInspection(pin, session.ID, oldCleanRaw, markBeforeDrift)
+
+	// The invalidated confirmation must remain dead (typed stale, 0 dispatches, .env intact).
+	dispatched := newDispatchCounter(r)
+	out, err := r.DeleteSessionBound(ctx, session.ID, keepBranchDelete(insp))
+	wantStale(t, "late clean read after drift invalidation", out.Refusal, out.Result != nil, err)
+	if dispatched.Load() != 0 || !exists(secret) || !exists(identity.Path) || !hasBranch(root, identity.Branch) {
+		t.Fatalf("invalidated confirmation resurrected: dispatch=%d .env=%v checkout=%v branch=%v",
+			dispatched.Load(), exists(secret), exists(identity.Path), hasBranch(root, identity.Branch))
+	}
+}
