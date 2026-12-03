@@ -1,0 +1,76 @@
+# 2026-12-03T08:04:00Z Opus independent Vitest probes (frontend/test-results, gitignored); Desktop 975a1a511c2420198286374a3168296fa3e19a2b
+ddbabc42f446d6c6289facbf77911d8a40c4f56655f7ad711915fa39366697a2  /tmp/opus-r5/probes/opus-r5-hub-round4-adapted.review.test.ts
+12cc630b60986ed2183b54f6af3bb2768e42619a8505ff95343807b464261c9e  /tmp/opus-r5/probes/opus-r5-workspace-commit.review.test.tsx
+$ npx vitest run test-results/opus-r5-hub-round4-adapted.review.test.ts test-results/opus-r5-workspace-commit.review.test.tsx
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend
+
+stdout | test-results/opus-r5-workspace-commit.review.test.tsx > Stop: post-stop State reads are not discarded because the thread's one-row patch finished first
+state calls=4; shown status=interrupted activeRuns=[{"sessionId":"s1","runId":"r1","sessionEpoch":"1"}] liveRevision=5
+
+stdout | test-results/opus-r5-workspace-commit.review.test.tsx > Stop: reconcileAuthoritative's own State read survives its sibling refreshCurrent finishing first
+minimal: shown status=interrupted activeRuns=[{"sessionId":"s1","runId":"r1","sessionEpoch":"1"}]
+
+ ❯ test-results/opus-r5-workspace-commit.review.test.tsx (3 tests | 2 failed) 180ms
+   × Stop: post-stop State reads are not discarded because the thread's one-row patch finished first 67ms
+   × Stop: reconcileAuthoritative's own State read survives its sibling refreshCurrent finishing first 56ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/opus-r5-workspace-commit.review.test.tsx > Stop: post-stop State reads are not discarded because the thread's one-row patch finished first
+AssertionError: expected [ { sessionId: 's1', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "runId": "r1",
++     "sessionEpoch": "1",
++     "sessionId": "s1",
++   },
++ ]
+
+ ❯ test-results/opus-r5-workspace-commit.review.test.tsx:91:28
+     89|   const shown = result.current.ctrl.state;
+     90|   console.log(`state calls=${m.state.mock.calls.length}; shown status=…
+     91|   expect(shown.activeRuns).toEqual([]);
+       |                            ^
+     92| });
+     93|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test-results/opus-r5-workspace-commit.review.test.tsx > Stop: reconcileAuthoritative's own State read survives its sibling refreshCurrent finishing first
+AssertionError: expected [ { sessionId: 's1', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "runId": "r1",
++     "sessionEpoch": "1",
++     "sessionId": "s1",
++   },
++ ]
+
+ ❯ test-results/opus-r5-workspace-commit.review.test.tsx:108:28
+    106|   const shown = result.current.ctrl.state;
+    107|   console.log(`minimal: shown status=${shown.sessions[0]?.status} acti…
+    108|   expect(shown.activeRuns).toEqual([]);
+       |                            ^
+    109| });
+    110|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 3 passed (5)
+   Start at  16:04:00
+   Duration  895ms (transform 358ms, setup 100ms, import 509ms, tests 201ms, environment 516ms)
+
+OPUS_FRONTEND_EXIT=1

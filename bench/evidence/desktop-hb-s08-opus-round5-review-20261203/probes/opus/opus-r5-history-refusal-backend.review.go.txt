@@ -1,0 +1,30 @@
+package backend
+
+// Opus Round 5 probe: an unknown required event refused by Desktop keeps BOTH the Go sentinel
+// (errors.Is ErrEventTypeUnsupported) and the Host code/retry class (hostapi.AsError), so the
+// fail-closed invariant the Round 4 string assertion pinned is carried by the structured shape.
+import (
+	"errors"
+	"testing"
+	"time"
+
+	"github.com/edynasty/LumenCortex/hostapi"
+)
+
+func TestOpusR5UnknownRequiredEventRefusalIsSentinelAndTerminalHostCode(t *testing.T) {
+	page := hostapi.EventsHistoryPage{CursorSchema: hostapi.CursorSchemaV11, Events: []hostapi.EventEnvelope{{
+		ID: "e1", Type: "opus.required.unknown", SchemaVersion: 1, Reliability: hostapi.ReliabilityDurable, At: time.Unix(0, 0),
+	}}}
+	err := validateHistoryPage(page, func(string) bool { return false })
+	host, ok := hostapi.AsError(err)
+	t.Logf("err=%v sentinel=%v hostCode=%v retry=%v", err, errors.Is(err, ErrEventTypeUnsupported), host.Code, host.Retry)
+	if err == nil || !errors.Is(err, ErrEventTypeUnsupported) || !ok || host.Code != hostapi.CodeNotSupported || host.Retry != hostapi.RetryNever {
+		t.Fatalf("unknown required event: want ErrEventTypeUnsupported + NOT_SUPPORTED/never, got %v", err)
+	}
+	// A newer cursor schema also stays terminal.
+	err = validateHistoryPage(hostapi.EventsHistoryPage{CursorSchema: hostapi.CursorSchemaV11 + 1}, nil)
+	host, ok = hostapi.AsError(err)
+	if !errors.Is(err, ErrEventCursorSchemaUnsupported) || !ok || host.Retry != hostapi.RetryNever {
+		t.Fatalf("newer cursor schema: got %v", err)
+	}
+}

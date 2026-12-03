@@ -1,0 +1,36 @@
+# 2026-12-03T07:46:02Z Opus Round 5 independent review: freeze + implementer evidence integrity
+## Desktop review worktree
+975a1a511c2420198286374a3168296fa3e19a2b
+094a7f7ea516328849d321050b7c7be18fbb9c55
+review/desktop-2.0-hb-s08-opus-round5
+?? bench/
+## Remote heads (git ls-remote origin)
+5b1b7dc145cf670db29699d9d1cd456de39720c8	refs/heads/feat/desktop-2.0-hb-s08-remediation-r5-sol
+8ca6d8c0782dfcea407845fa5d894aef529620e9	refs/heads/review/desktop-2.0-hb-s08-sol-round4
+## Candidate/evidence identity
+975a1a511c2420198286374a3168296fa3e19a2b tree=094a7f7ea516328849d321050b7c7be18fbb9c55 parent=21904818ac0744692dc7589853943030f40f1e48
+5b1b7dc145cf670db29699d9d1cd456de39720c8 tree=a6d4bbc73553fb8788303e5335afb84900deccfe parent=975a1a511c2420198286374a3168296fa3e19a2b
+21904818ac0744692dc7589853943030f40f1e48 tree=e7e058cd2568045eac726d9f9d961bf4df64efe8 parent=65127e07794b15003d5dfda87aced739566b60fe
+8ca6d8c0782dfcea407845fa5d894aef529620e9 tree=a4b0f19d5d9d39a65482450d14af2468ee27c7b5 parent=21904818ac0744692dc7589853943030f40f1e48
+## Evidence commit touches only bench/evidence (975a1a51..5b1b7dc1)
+     52 bench/evidence/desktop-hb-s08-remediation-round5-20261203
+## Production range 21904818..975a1a51 commits
+975a1a511c2420198286374a3168296fa3e19a2b fix(desktop): reconcile HB-S08 consumer ownership and recovery
+## Core clean worktree
+9ccc20075de0f07d472e2d250348a4cb66df616c
+e593758203bd14fa50c567178dd4fd956f8f8f9b
+core dirty files: 0
+## Implementer SHA256SUMS (from 5b1b7dc1 checkout)
+5b1b7dc145cf670db29699d9d1cd456de39720c8
+tracked diff lines: 0
+shasum exit=0
+OK=51 NOT_OK=0
+entries=51 files_in_dir=51
+## Round 4 probes in R5 evidence identical to 8ca6d8c0 originals
+delete-round4.review.go.txt 8ca6d8c0=1d705866d012fbfe1afb22ad2727a258fb8f6a5efda6ae197b58a71d27df1a86 r5copy=1d705866d012fbfe1afb22ad2727a258fb8f6a5efda6ae197b58a71d27df1a86 MATCH
+hub-round4.review.test.ts 8ca6d8c0=0f6e6bae06ebe961db887a970ee11b299320c2ff1548162e1ade6bdb6d35cc3e r5copy=0f6e6bae06ebe961db887a970ee11b299320c2ff1548162e1ade6bdb6d35cc3e MATCH
+projection-round4.review.test.tsx 8ca6d8c0=12afe28a18268727c1ca7c4bde4a81c3b5ac852b7daccbb11bfdc3221dc2653d r5copy=12afe28a18268727c1ca7c4bde4a81c3b5ac852b7daccbb11bfdc3221dc2653d MATCH
+## Toolchain
+go version go1.26.5 darwin/arm64
+v24.20.0
+11.19.0

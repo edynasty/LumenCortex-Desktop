@@ -1,0 +1,48 @@
+package backend
+
+// Opus Round 5 adaptation of the Round 4 original probe delete-round4.review.go.txt (sha256 1d705866...).
+// Only the first assertion is adapted to the Round 5 refusal shape; every other step is byte-identical.
+
+import (
+	"strings"
+	"sync/atomic"
+	"testing"
+
+	"github.com/edynasty/LumenCortex/hostapi"
+)
+
+// The grant is withheld deliberately so both the correct and incorrect Desktop dispatch paths
+// leave even the temporary fixture untouched. The dispatch seam precedes the actual Host request.
+func TestOpusR5AdaptedR4BoundDeleteRefusesChangedCheckoutBeforeDispatch(t *testing.T) {
+	useConfigDir(t)
+	r, _ := worktreeRuntime(t)
+	ctx := t.Context()
+	session, err := r.CreateSession(ctx, "isolated checkout change")
+	if err != nil { t.Fatal(err) }
+	id := session.ID
+	old, err := r.InspectSessionWorktree(ctx, id)
+	if err != nil || old.Path != "" { t.Fatalf("old inspection path=%q err=%v", old.Path, err) }
+	// A legitimate public Core worktree change under the same workspace owner. Do not perform a
+	// second Desktop inspection, because that would invalidate the old token through another path.
+	identity, err := r.engine.AttachWorktree(ctx, id, "HEAD")
+	if err != nil || identity.Path == "" { t.Fatalf("attach path=%q err=%v", identity.Path, err) }
+	var sent atomic.Int32
+	r.deleteDispatchHook = func(string, string, uint64, string) { sent.Add(1) }
+	r.host.embedded.SetGrants([]string{hostapi.CapSessionsRead})
+	// Adapted assertion (Round 5 interface): the same ErrDeleteTargetStale sentinel now reaches the page as a
+	// typed refusal {Code: stale} with a nil error (staleTargetRefusal). Safety property unchanged: stale,
+	// nothing dispatched, fixture intact.
+	if out, err := r.DeleteSessionBound(ctx, id, boundCleanupFromInspection(old, "delete")); err != nil || out.Result != nil || out.Refusal == nil || out.Refusal.Code != WorktreeRefusalStale || !strings.Contains(out.Refusal.Message, ErrDeleteTargetStale.Error()) || sent.Load() != 0 {
+		t.Errorf("changed checkout: want typed stale before dispatch, got outcome=%+v err=%v dispatch=%d", out, err, sent.Load())
+	} else {
+		t.Logf("typed stale: %s; dispatch=%d", out.Refusal.Message, sent.Load())
+	}
+	if _, err := r.GetSession(ctx, id); err != nil || !exists(identity.Path) { t.Fatalf("fixture changed: session=%v checkout=%v", err, exists(identity.Path)) }
+	fresh, err := r.InspectSessionWorktree(ctx, id)
+	if err != nil || fresh.Path != identity.Path { t.Fatalf("read after refusal: inspection=%+v err=%v", fresh, err) }
+	before := sent.Load()
+	if out, err := r.DeleteSessionBound(ctx, id, boundCleanupFromInspection(fresh, "delete")); hostCode(err) != hostapi.CodePermissionDenied || out.Result != nil || out.Refusal != nil || sent.Load() != before+1 {
+		t.Fatalf("current target reaches granted boundary exactly once: outcome=%+v err=%v dispatch=%d", out, err, sent.Load()-before)
+	}
+	if _, err := r.GetSession(ctx, id); err != nil || !exists(identity.Path) { t.Fatalf("grant refusal changed fixture: session=%v checkout=%v", err, exists(identity.Path)) }
+}

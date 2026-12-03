@@ -1,0 +1,39 @@
+# 2026-12-03T08:03:30Z Opus independent Go probes (go -overlay, not in candidate); Desktop 975a1a511c2420198286374a3168296fa3e19a2b Core 9ccc20075de0f07d472e2d250348a4cb66df616c
+a03308851bce14706babc844964bf48e982241bbdfbf02cc827fdd55406f46af  /tmp/opus-r5/probes/opus-r5-delete-keepbranch-drift.review.go.txt
+f88b7ac2a0ed54d05bdb0354cd286948ab13db9c3e9921af428404a4c4ea1eb6  /tmp/opus-r5/probes/opus-r5-delete-round4-adapted.review.go.txt
+14799190ba28c59e210e21e8b214c9dc26efe3e4fb852124822387d911fa7922  /tmp/opus-r5/probes/opus-r5-history-refusal-app.review.go.txt
+7ff42022eca62f10b91a32f36cb248345f1af912bfd6c835263a23efacbeabd2  /tmp/opus-r5/probes/opus-r5-history-refusal-backend.review.go.txt
+$ go test -modfile=<tmp replace->Core 9ccc2007> -overlay=<opus> -race -count=1 -v -run ^TestOpusR5 ./internal/backend
+=== RUN   TestOpusR5DeleteKeepBranchIgnoredFileAfterInspection
+    z_opus_r5_delete_keepbranch_test.go:65: observable before dispatch: statusDigest changed=true ignored=[.env] head same=true path same=true
+    z_opus_r5_delete_keepbranch_test.go:70: delete outcome: err=<nil> refusal=<nil> result=&{SessionID:session_e3efd5d39e459564c4bc6da1 Worktree:{Action:removed Path: Branch: DirectoryRemoved:true BranchDeleted:false BranchKept:true Discarded:false Commits:[] IgnoredFiles:[]} DeletedChildren:[]} dispatch=1
+    z_opus_r5_delete_keepbranch_test.go:71: after delete: checkout exists=false .env exists=false branch kept=true
+    z_opus_r5_delete_keepbranch_test.go:73: DELETE: the KeepBranch confirmation for inspection without ignored files reached Core (dispatch=1) and removed /private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/TestOpusR5DeleteKeepBranchIgnoredFileAfterInspection1987462839/.002.lumencortex-worktrees/session_e3efd5d39e459564c4bc6da1/.env, an ignored file the dialog never showed
+--- FAIL: TestOpusR5DeleteKeepBranchIgnoredFileAfterInspection (1.06s)
+=== RUN   TestOpusR5RemoveKeepBranchIgnoredFileAfterInspection
+    z_opus_r5_delete_keepbranch_test.go:84: remove outcome: err=<nil> refusal=&{Code:stale Message:delete/remove target no longer matches active workspace or inspected checkout: checkout status changed after inspection Inspection:<nil> Dependents:[]} result=<nil> dispatch=0 .env exists=true
+--- PASS: TestOpusR5RemoveKeepBranchIgnoredFileAfterInspection (0.75s)
+=== RUN   TestOpusR5DeleteDefaultIgnoredFileAfterInspectionIsRefusedByCore
+    z_opus_r5_delete_keepbranch_test.go:107: default delete outcome: err=<nil> refusal=&{Code:refused Message:PRECONDITION_FAILED: the state changed since it was read Inspection:<nil> Dependents:[]} result=<nil> dispatch=1 .env exists=true
+--- PASS: TestOpusR5DeleteDefaultIgnoredFileAfterInspectionIsRefusedByCore (0.61s)
+=== RUN   TestOpusR5DeleteKeepBranchUntrackedFileAfterInspectionIsRefusedByCore
+    z_opus_r5_delete_keepbranch_test.go:122: untracked delete outcome: err=<nil> refusal=&{Code:refused Message:PRECONDITION_FAILED: the state changed since it was read Inspection:<nil> Dependents:[]} result=<nil> dispatch=1 draft exists=true
+--- PASS: TestOpusR5DeleteKeepBranchUntrackedFileAfterInspectionIsRefusedByCore (0.67s)
+=== RUN   TestOpusR5AdaptedR4BoundDeleteRefusesChangedCheckoutBeforeDispatch
+    z_opus_r5_delete_round4_adapted_test.go:38: typed stale: delete/remove target no longer matches active workspace or inspected checkout: the session became a worktree after it was inspected as local; dispatch=0
+--- PASS: TestOpusR5AdaptedR4BoundDeleteRefusesChangedCheckoutBeforeDispatch (0.50s)
+=== RUN   TestOpusR5UnknownRequiredEventRefusalIsSentinelAndTerminalHostCode
+    z_opus_r5_history_refusal_test.go:20: err=NOT_SUPPORTED: event type unsupported by this Desktop: event e1 has required/unpublished type "opus.required.unknown" sentinel=true hostCode=NOT_SUPPORTED retry=never
+--- PASS: TestOpusR5UnknownRequiredEventRefusalIsSentinelAndTerminalHostCode (0.00s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	6.445s
+FAIL
+BACKEND_EXIT=1
+$ go test -modfile=<tmp> -overlay=<opus> -race -count=1 -v -run ^TestOpusR5 .
+=== RUN   TestOpusR5HistoryRefusalShapeAtWailsBoundary
+    z_opus_r5_history_refusal_app_test.go:16: NOT_SUPPORTED -> {Code:NOT_SUPPORTED Retry:never Message:the operation or capability is not supported by this server Details:[]}
+    z_opus_r5_history_refusal_app_test.go:21: prose -> {Code:INTERNAL Retry:after_reconcile Message:NOT_SUPPORTED: looks like a code but is only prose Details:[]}
+--- PASS: TestOpusR5HistoryRefusalShapeAtWailsBoundary (0.00s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	1.725s
+APP_EXIT=0

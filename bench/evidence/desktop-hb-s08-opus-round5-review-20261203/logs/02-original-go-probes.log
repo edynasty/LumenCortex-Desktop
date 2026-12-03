@@ -1,0 +1,25 @@
+# 2026-12-03T07:51:35Z original Go probes, unmodified, injected by go -overlay; Desktop 975a1a511c2420198286374a3168296fa3e19a2b Core 9ccc20075de0f07d472e2d250348a4cb66df616c
+8c3bdd41aeeb5c3ea4f73fcbb14398c997aa10a1ac062ee60ca7eb21d6020b96  /tmp/opus-r5/probes/hist/app-round2.go.txt
+542c7d601e69ad7589082313faeb33a446317b9bba9671ee8c5f0c8804804db3  /tmp/opus-r5/probes/hist/creation.review.go.txt
+1d705866d012fbfe1afb22ad2727a258fb8f6a5efda6ae197b58a71d27df1a86  /tmp/opus-r5/probes/hist/delete-round4.review.go.txt
+$ go test -modfile=<tmp replace->Core 9ccc2007> -overlay=<hist> -race -count=1 -v -run "^(TestSolR2_NewOwnerResourcesSurviveOldCleanup|TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity|TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession)$" .
+=== RUN   TestSolR2_NewOwnerResourcesSurviveOldCleanup
+    z_opus_hist_app_round2_test.go:37: new generation B published; registered B Hub and PTY before old cleanup; stream kept=true resize=<nil> model requests=0
+--- PASS: TestSolR2_NewOwnerResourcesSurviveOldCleanup (0.28s)
+=== RUN   TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity
+    z_opus_hist_app_round2_test.go:58: returned persisted ID; one authoritative row; worktreeError present; zero model requests
+--- PASS: TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity (0.25s)
+=== RUN   TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession
+    z_opus_hist_creation_test.go:22: create returned id=""; list after error has 0 sessions; model requests=0; create error=worktree requires a git repository: fatal: not a git repository (or any of the parent directories): .git
+--- PASS: TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession (0.15s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	2.403s
+HISTORICAL_GO_EXIT=0
+$ go test ... -race -count=1 -v -run "^TestSolR4BoundDelete" ./internal/backend   (Round 4 original Delete probe, unmodified)
+=== RUN   TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch
+    z_opus_r4_original_delete_test.go:30: changed checkout: want stale before dispatch, got err=<nil> dispatch=0
+--- FAIL: TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch (0.55s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	1.229s
+FAIL
+R4_ORIGINAL_DELETE_EXIT=1

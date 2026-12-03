@@ -1,0 +1,11 @@
+# 2026-12-03T08:04:25Z same probe on Round 4 baseline 21904818ac0744692dc7589853943030f40f1e48 (temporary detached worktree, node_modules linked; package.json/lock unchanged in 21904818..975a1a51)
+
+ RUN  v4.1.11 /private/tmp/opus-r5/base-21904818/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:04:26
+   Duration  1.34s (transform 405ms, setup 74ms, import 587ms, tests 178ms, environment 353ms)
+
+BASELINE_EXIT=0

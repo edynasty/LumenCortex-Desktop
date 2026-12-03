@@ -1,0 +1,25 @@
+package main
+
+// Opus Round 5 probe: the Wails boundary turns a Desktop or Host NOT_SUPPORTED refusal into the
+// structured {code, retry:"never"} the page classifies by; a transport-level error is INTERNAL (retried).
+import (
+	"errors"
+	"fmt"
+	"testing"
+
+	"github.com/edynasty/LumenCortex/hostapi"
+)
+
+func TestOpusR5HistoryRefusalShapeAtWailsBoundary(t *testing.T) {
+	wrapped := fmt.Errorf("history: %w", hostapi.NewError(hostapi.CodeNotSupported, ""))
+	got := hostEventsHistoryRefusal(wrapped)
+	t.Logf("NOT_SUPPORTED -> %+v", *got)
+	if got.Code != string(hostapi.CodeNotSupported) || got.Retry != string(hostapi.RetryNever) {
+		t.Fatalf("NOT_SUPPORTED refusal = %+v", *got)
+	}
+	other := hostEventsHistoryRefusal(errors.New("NOT_SUPPORTED: looks like a code but is only prose"))
+	t.Logf("prose -> %+v", *other)
+	if other.Code != string(hostapi.CodeInternal) || other.Retry == string(hostapi.RetryNever) {
+		t.Fatalf("a message must not classify: %+v", *other)
+	}
+}

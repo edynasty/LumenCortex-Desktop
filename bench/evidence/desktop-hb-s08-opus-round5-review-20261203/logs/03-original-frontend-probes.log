@@ -1,0 +1,57 @@
+# 2026-12-03T07:51:59Z original frontend probes, unmodified byte copies under ignored frontend/test-results; Desktop 975a1a511c2420198286374a3168296fa3e19a2b
+8b71ec6958e952237d565fb5cefe0de15e8a55c952042707073c72b8744feca1  test-results/opus-hist-frontend-state.review.test.ts
+512884c2fe1c372caf94b8ab1a39e10f5548c3eac713f4fa759e39e7115c9ea1  test-results/opus-hist-reconnect-reset.review.test.ts
+7bfdc2f4e0ec374b0dcabd99d1c7de9bda05ea274b690f7db3ebeea491b9a423  test-results/opus-hist-round3-boundaries.review.test.ts
+c3fa3db39bfd434c6850a8fcff1097def6c2e130cbade30097c412984a467286  test-results/opus-hist-state-round2.review.test.ts
+0f6e6bae06ebe961db887a970ee11b299320c2ff1548162e1ade6bdb6d35cc3e  test-results/opus-r4-hub.review.test.ts
+12afe28a18268727c1ca7c4bde4a81c3b5ac852b7daccbb11bfdc3221dc2653d  test-results/opus-r4-projection.review.test.tsx
+$ npx vitest run test-results/opus-hist-*  (six historical = 4 TS files here + 2 Go files in log 02)
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend
+
+
+ Test Files  4 passed (4)
+      Tests  15 passed (15)
+   Start at  15:52:01
+   Duration  1.42s (transform 783ms, setup 536ms, import 1.28s, tests 626ms, environment 2.19s)
+
+HISTORICAL_FRONTEND_EXIT=0
+$ npx vitest run test-results/opus-r4-*  (Round 4 originals)
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend
+
+ ❯ test-results/opus-r4-hub.review.test.ts (6 tests | 1 failed) 79ms
+   × recognizes the Host NOT_SUPPORTED code with its standard message as terminal 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/opus-r4-hub.review.test.ts > recognizes the Host NOT_SUPPORTED code with its standard message as terminal
+AssertionError: expected { reads: 6, lost: false } to deeply equal { reads: 1, lost: true }
+
+- Expected
++ Received
+
+  {
+-   "lost": true,
+-   "reads": 1,
++   "lost": false,
++   "reads": 6,
+  }
+
+ ❯ test-results/opus-r4-hub.review.test.ts:93:89
+     91|   m.eventsHistory.mockRejectedValue('NOT_SUPPORTED: the operation or c…
+     92|   await tick(90_000);
+     93|   expect({ reads: m.eventsHistory.mock.calls.length, lost: result.curr…
+       |                                                                                         ^
+     94| });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 10 passed (11)
+   Start at  15:52:03
+   Duration  1.59s (transform 706ms, setup 206ms, import 866ms, tests 518ms, environment 564ms)
+
+R4_ORIGINAL_FRONTEND_EXIT=1
