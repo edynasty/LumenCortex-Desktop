@@ -1,0 +1,93 @@
+=== INDEPENDENT REVIEW RUN 03: 3 VERBATIM ROUND 4 PROBES (FROM 8ca6d8c0, UNMODIFIED) ===
+timestamp: 2026-12-03T07:46:39Z
+desktop_commit: 975a1a511c2420198286374a3168296fa3e19a2b
+desktop_tree: 094a7f7ea516328849d321050b7c7be18fbb9c55
+desktop_dirty_prod: 0
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+core_dirty: 0
+
+--- Extracted Round 4 verbatim probe SHA256 ---
+1d705866d012fbfe1afb22ad2727a258fb8f6a5efda6ae197b58a71d27df1a86  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T//neon-r5-probes.YXS2B1/delete_round4_review_test.go
+0f6e6bae06ebe961db887a970ee11b299320c2ff1548162e1ade6bdb6d35cc3e  frontend/test-results/hub-round4.review.test.ts
+12afe28a18268727c1ca7c4bde4a81c3b5ac852b7daccbb11bfdc3221dc2653d  frontend/test-results/projection-round4.review.test.tsx
+
+--- Part A: verbatim delete-round4.review.go.txt (-race -count=1 -overlay) ---
+=== RUN   TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch
+    delete_round4_review_test.go:30: changed checkout: want stale before dispatch, got err=<nil> dispatch=0
+--- FAIL: TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch (1.53s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	2.288s
+FAIL
+R4_VERBATIM_GO_EXIT=1 (expected non-zero due to old bare-error assertion vs Round 5 structured WorktreeRefusalStale outcome)
+
+--- Part B: verbatim projection-round4.review.test.tsx (5/5 expected PASS) ---
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend
+
+stderr | test-results/projection-round4.review.test.tsx > protects a future late live row when capacity trimmed an apparently inactive tombstone
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/projection-round4.review.test.tsx (5 tests) 433ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:46:54
+   Duration  3.18s (transform 696ms, setup 174ms, import 1.23s, tests 433ms, environment 1.12s)
+
+R4_VERBATIM_PROJ_EXIT=0
+
+--- Part C: verbatim hub-round4.review.test.ts (5/6 PASS + 1 expected RED on string NOT_SUPPORTED mock) ---
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend
+
+ ❯ test-results/hub-round4.review.test.ts (6 tests | 1 failed) 168ms
+   ✓ does not renew the retry budget on a replay already discarded by the consumer 98ms
+   ✓ replenishes retry budget after over 30 seconds of healthy idle stream 19ms
+   × recognizes the Host NOT_SUPPORTED code with its standard message as terminal 17ms
+   ✓ uses the stable Host code instead of the message when recovering a failed read 10ms
+   ✓ preserves unidentified steer replay protection across a reset in the same owner 5ms
+   ✓ retries the failed history page before proceeding beyond a newer live cursor 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > recognizes the Host NOT_SUPPORTED code with its standard message as terminal
+AssertionError: expected { reads: 6, lost: false } to deeply equal { reads: 1, lost: true }
+
+- Expected
++ Received
+
+  {
+-   "lost": true,
+-   "reads": 1,
++   "lost": false,
++   "reads": 6,
+  }
+
+ ❯ test-results/hub-round4.review.test.ts:93:89
+     91|   m.eventsHistory.mockRejectedValue('NOT_SUPPORTED: the operation or c…
+     92|   await tick(90_000);
+     93|   expect({ reads: m.eventsHistory.mock.calls.length, lost: result.curr…
+       |                                                                                         ^
+     94| });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  15:46:57
+   Duration  958ms (transform 324ms, setup 48ms, import 400ms, tests 168ms, environment 227ms)
+
+R4_VERBATIM_HUB_EXIT=1 (expected non-zero due to raw string NOT_SUPPORTED mock bypassing structured HostEventsHistoryError)

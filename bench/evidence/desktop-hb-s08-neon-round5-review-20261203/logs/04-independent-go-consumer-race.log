@@ -1,0 +1,157 @@
+=== INDEPENDENT REVIEW RUN 04: NEON GO PROBE + CR-19 GAP PROBE + TARGETED CONSUMER -RACE ===
+timestamp: 2026-12-03T07:49:11Z
+desktop_commit: 975a1a511c2420198286374a3168296fa3e19a2b
+desktop_tree: 094a7f7ea516328849d321050b7c7be18fbb9c55
+desktop_dirty_prod: 0
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+core_dirty: 0
+
+--- Probe SHA256 ---
+68f7a695ad10f1002ad38942d92ab97e6967c0e379ce46eb0cfe49c8cbf19b95  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T//neon-r5-own.kii2RE/neon_r5_consumer_review_test.go
+5f6e81fe44f986b7dbd8d913f1785c63edcab68ccc2aa26f29276da8ea2945cd  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T//neon-r5-own.kii2RE/wpd_local_discard_gap_review_test.go
+
+--- Part A: Independent Neon Round 5 Go Consumer Contract Probe (-race -overlay) ---
+=== RUN   TestNeonR5_AppRuntimeEventStampsWorkspaceGenerationAndDropsStaleOwner
+--- PASS: TestNeonR5_AppRuntimeEventStampsWorkspaceGenerationAndDropsStaleOwner (0.28s)
+=== RUN   TestNeonR5_AppGetEventsHistoryReturnsStructuredRefusalNotProseError
+--- PASS: TestNeonR5_AppGetEventsHistoryReturnsStructuredRefusalNotProseError (0.00s)
+=== RUN   TestNeonR5_AppDeleteAndRemoveRejectCrossOperationTokensAndStaleDigest
+--- PASS: TestNeonR5_AppDeleteAndRemoveRejectCrossOperationTokensAndStaleDigest (0.69s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	3.419s
+NEON_GO_PROBE_EXIT=0
+
+--- Part B: Core 9ccc200 CR-19 Local Discard Gap Probe (-race -overlay) ---
+=== RUN   TestProbeWPDLocalDiscardIsSilentlyIgnored
+    wpd_local_discard_gap_review_test.go:37: CORE_GAP: local target accepted a Discard it cannot honor: action="none" discarded=false (no refusal, no ErrDiscardStale)
+--- PASS: TestProbeWPDLocalDiscardIsSilentlyIgnored (0.37s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	2.044s
+CR19_GAP_PROBE_EXIT=0
+
+--- Part C: Targeted Root Package Consumer & Frozen Scenarios (-race) ---
+=== RUN   TestR3A1_NewOwnerResourcesSurviveOldCleanupAndOldTerminalCloses
+--- PASS: TestR3A1_NewOwnerResourcesSurviveOldCleanupAndOldTerminalCloses (0.34s)
+=== RUN   TestR3A5_LateSubscribeAfterStopDoesNotRegisterOrDisturbNewOwner
+--- PASS: TestR3A5_LateSubscribeAfterStopDoesNotRegisterOrDisturbNewOwner (0.25s)
+=== RUN   TestHostBaseline_WS01_OpenWorkspaceState
+--- PASS: TestHostBaseline_WS01_OpenWorkspaceState (0.16s)
+=== RUN   TestHostBaseline_SES01_SessionCreateListReadPatch
+--- PASS: TestHostBaseline_SES01_SessionCreateListReadPatch (0.16s)
+=== RUN   TestHostBaseline_SES02_RunEventsAndReply
+--- PASS: TestHostBaseline_SES02_RunEventsAndReply (0.34s)
+=== RUN   TestHostBaseline_SES03_CancelInterrupts
+--- PASS: TestHostBaseline_SES03_CancelInterrupts (0.33s)
+=== RUN   TestHostBaseline_SES04_ResumeInANewApp
+--- PASS: TestHostBaseline_SES04_ResumeInANewApp (0.54s)
+=== RUN   TestHostBaseline_LIFE01_ProjectSwitchStopsTheRun
+--- PASS: TestHostBaseline_LIFE01_ProjectSwitchStopsTheRun (0.33s)
+=== RUN   TestHostBaseline_LIFE02_ShutdownStopsTheRun
+--- PASS: TestHostBaseline_LIFE02_ShutdownStopsTheRun (0.35s)
+=== RUN   TestHBS08R_WS01_ReopenKeepsTheRunStreamAndTerminal
+--- PASS: TestHBS08R_WS01_ReopenKeepsTheRunStreamAndTerminal (0.31s)
+=== RUN   TestHBS08R_SwitchToAnotherProjectStillStopsTheRun
+--- PASS: TestHBS08R_SwitchToAnotherProjectStillStopsTheRun (0.39s)
+=== RUN   TestHBS08R_FailedOpenKeepsTheOpenProject
+--- PASS: TestHBS08R_FailedOpenKeepsTheOpenProject (1.22s)
+=== RUN   TestHBS08R_AliasRetargetKeepsDesktopPathsOnTheOpenProject
+--- PASS: TestHBS08R_AliasRetargetKeepsDesktopPathsOnTheOpenProject (0.32s)
+=== RUN   TestR4AppBoundaryEnforcesDeleteRemoveBinding
+--- PASS: TestR4AppBoundaryEnforcesDeleteRemoveBinding (0.34s)
+=== RUN   TestR5HistoryRefusalCarriesTheContractsCodeAndRetry
+--- PASS: TestR5HistoryRefusalCarriesTheContractsCodeAndRetry (0.00s)
+=== RUN   TestR5HistoryRefusalKeepsTheHostsDetails
+--- PASS: TestR5HistoryRefusalKeepsTheHostsDetails (0.00s)
+=== RUN   TestR5HistoryResultWireShape
+--- PASS: TestR5HistoryResultWireShape (0.00s)
+=== RUN   TestR5GetEventsHistoryAnswersARefusalInsteadOfAnError
+--- PASS: TestR5GetEventsHistoryAnswersARefusalInsteadOfAnError (0.20s)
+=== RUN   TestR5AppRefusesOwnerRemovalWithoutInspectedIdentity
+--- PASS: TestR5AppRefusesOwnerRemovalWithoutInspectedIdentity (1.13s)
+=== RUN   TestR5AppRefusesDiscardForLocalSession
+--- PASS: TestR5AppRefusesDiscardForLocalSession (0.29s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	8.691s
+ROOT_TARGETED_GO_EXIT=0
+
+--- Part D: Targeted internal/backend Consumer & Worktree/Events Suites (-race) ---
+=== RUN   TestHostEventsHistoryIsCoresHistory
+--- PASS: TestHostEventsHistoryIsCoresHistory (0.28s)
+=== RUN   TestHostEventsHistoryRefusesANewerEventSchema
+--- PASS: TestHostEventsHistoryRefusesANewerEventSchema (0.00s)
+=== RUN   TestHostEventsHistoryIsScopedToTheSession
+--- PASS: TestHostEventsHistoryIsScopedToTheSession (0.25s)
+=== RUN   TestR4DeleteRemoveRejectsStaleWorkspaceSameSessionID
+--- PASS: TestR4DeleteRemoveRejectsStaleWorkspaceSameSessionID (1.21s)
+=== RUN   TestR4DeleteRemoveRejectsABAGenerationMismatch
+--- PASS: TestR4DeleteRemoveRejectsABAGenerationMismatch (0.46s)
+=== RUN   TestR4DeleteRemoveRejectsCheckoutDriftAndOperationMismatch
+--- PASS: TestR4DeleteRemoveRejectsCheckoutDriftAndOperationMismatch (0.88s)
+=== RUN   TestR5HistoryRefusalsCarryStableHostCodes
+--- PASS: TestR5HistoryRefusalsCarryStableHostCodes (0.00s)
+=== RUN   TestR5TransientHistoryRefusalKeepsItsCode
+--- PASS: TestR5TransientHistoryRefusalKeepsItsCode (0.00s)
+=== RUN   TestR5DeleteRefusesChangedCheckoutBeforeDispatch
+--- PASS: TestR5DeleteRefusesChangedCheckoutBeforeDispatch (0.59s)
+=== RUN   TestR5DeleteRefusesDiscardForNonOwnerBeforeDispatch
+--- PASS: TestR5DeleteRefusesDiscardForNonOwnerBeforeDispatch (0.36s)
+=== RUN   TestR5DeleteRefusesDiscardDigestNotFromInspectionBeforeDispatch
+--- PASS: TestR5DeleteRefusesDiscardDigestNotFromInspectionBeforeDispatch (0.59s)
+=== RUN   TestR5DeleteRequiresInspectedHeadAndDigestForOwnerRemoval
+--- PASS: TestR5DeleteRequiresInspectedHeadAndDigestForOwnerRemoval (1.08s)
+=== RUN   TestR5RemoveRefusesChangedHeadBeforeDispatch
+--- PASS: TestR5RemoveRefusesChangedHeadBeforeDispatch (0.93s)
+=== RUN   TestR5RemoveRefusesLocalToWorktreeDriftBeforeDispatch
+--- PASS: TestR5RemoveRefusesLocalToWorktreeDriftBeforeDispatch (0.62s)
+=== RUN   TestR5DeleteRefusesWorktreeToLocalDriftBeforeDispatch
+--- PASS: TestR5DeleteRefusesWorktreeToLocalDriftBeforeDispatch (0.91s)
+=== RUN   TestR5RefusesOperationMismatchBeforeDispatch
+--- PASS: TestR5RefusesOperationMismatchBeforeDispatch (0.62s)
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_on_the_inspected_branch
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_re-bound_to_another_branch
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_unprovable
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_missing_from_the_inspection
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/local_target_stays_local
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/local_target_became_a_worktree
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/worktree_target_became_local
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_changed
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_unprovable_is_non-destructive
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/runtime_unprovable
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/unknown_runtime_kind
+--- PASS: TestR5DeleteRuntimeDriftComparesHostBranch (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_on_the_inspected_branch (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_re-bound_to_another_branch (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_unprovable (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_missing_from_the_inspection (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/local_target_stays_local (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/local_target_became_a_worktree (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/worktree_target_became_local (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_changed (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_unprovable_is_non-destructive (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/runtime_unprovable (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/unknown_runtime_kind (0.00s)
+=== RUN   TestR5DeleteRefusesHostBranchNotNamedByInspectionBeforeDispatch
+--- PASS: TestR5DeleteRefusesHostBranchNotNamedByInspectionBeforeDispatch (0.78s)
+=== RUN   TestWorktreeCleanupOutcomes
+=== RUN   TestWorktreeCleanupOutcomes/clean_worktree_is_removed
+=== RUN   TestWorktreeCleanupOutcomes/dirty_refuses,_keep_branch_refuses,_inspected_discard_removes
+=== RUN   TestWorktreeCleanupOutcomes/a_discard_of_changed_work_is_stale
+=== RUN   TestWorktreeCleanupOutcomes/unapplied_commits_refuse;_keep_branch_keeps_them
+=== RUN   TestWorktreeCleanupOutcomes/ignored_local_files_refuse_the_default
+=== RUN   TestWorktreeCleanupOutcomes/uncertain_ownership_is_retained_only
+=== RUN   TestWorktreeCleanupOutcomes/missing_directory_is_diagnosed_and_detachable
+=== RUN   TestWorktreeCleanupOutcomes/delete_session_is_a_different_operation
+--- PASS: TestWorktreeCleanupOutcomes (6.92s)
+    --- PASS: TestWorktreeCleanupOutcomes/clean_worktree_is_removed (0.49s)
+    --- PASS: TestWorktreeCleanupOutcomes/dirty_refuses,_keep_branch_refuses,_inspected_discard_removes (0.94s)
+    --- PASS: TestWorktreeCleanupOutcomes/a_discard_of_changed_work_is_stale (1.08s)
+    --- PASS: TestWorktreeCleanupOutcomes/unapplied_commits_refuse;_keep_branch_keeps_them (0.66s)
+    --- PASS: TestWorktreeCleanupOutcomes/ignored_local_files_refuse_the_default (0.95s)
+    --- PASS: TestWorktreeCleanupOutcomes/uncertain_ownership_is_retained_only (0.44s)
+    --- PASS: TestWorktreeCleanupOutcomes/missing_directory_is_diagnosed_and_detachable (0.57s)
+    --- PASS: TestWorktreeCleanupOutcomes/delete_session_is_a_different_operation (1.02s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	18.245s
+BACKEND_TARGETED_GO_EXIT=0

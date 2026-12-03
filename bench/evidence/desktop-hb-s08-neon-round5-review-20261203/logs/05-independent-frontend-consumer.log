@@ -1,0 +1,90 @@
+=== INDEPENDENT REVIEW RUN 05: TSC + NEON TS PROBE (REAL BRIDGE) + TARGETED CONSUMER VITEST ===
+timestamp: 2026-12-03T07:55:44Z
+desktop_commit: 975a1a511c2420198286374a3168296fa3e19a2b
+desktop_tree: 094a7f7ea516328849d321050b7c7be18fbb9c55
+desktop_dirty_prod: 0
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+core_dirty: 0
+
+--- Part A: Frontend TypeScript typecheck (tsc --noEmit) ---
+TSC_EXIT=0
+
+--- Part B: Independent Neon Round 5 TS Consumer Probe (real bridge.ts, 6 tests) ---
+02b32911815482ff76819cecee371dd57a72ff8529044a4a3bcfa881196976c1  frontend/test-results/neon-r5-consumer.review.test.tsx
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend
+
+stderr | test-results/neon-r5-consumer.review.test.tsx > Neon Round 5 independent consumer contract probes (real bridge.ts) > 6. useAllSessions with liveRevision prevents stale live rows from resurrecting deleted sessions
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | test-results/neon-r5-consumer.review.test.tsx > Neon Round 5 independent consumer contract probes (real bridge.ts) > 6. useAllSessions with liveRevision prevents stale live rows from resurrecting deleted sessions
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/neon-r5-consumer.review.test.tsx (6 tests) 158ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  15:56:08
+   Duration  1.13s (transform 247ms, setup 56ms, import 363ms, tests 158ms, environment 335ms)
+
+NEON_TS_PROBE_EXIT=0
+
+--- Part C: Targeted Round 5 & Consumer Contract Vitest Suite (14 files) ---
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend
+
+stderr | src/components/sessions/useAllSessions.r4.test.ts > R4 Workpack E (R3-SOL-06) — Safe tombstone reconciliation and bounded capacity eviction > never evicts an active tombstone still present in stale live when TOMBSTONE_MAX inactive entries are forgotten
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceProjection.r5.test.ts (2 tests) 173ms
+ ✓ src/components/timeline/useAgentHub.r3.test.ts (6 tests) 191ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.sr04.test.tsx (4 tests) 131ms
+ ✓ src/components/worktree/r4_delete_binding.test.tsx (4 tests) 138ms
+ ✓ src/components/sessions/useAllSessions.r4.test.ts (5 tests) 296ms
+ ✓ src/components/sessions/useAllSessions.sr07.test.ts (3 tests) 307ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.test.tsx (4 tests) 204ms
+ ✓ src/lib/worktree-cleanup.test.ts (11 tests) 4ms
+ ✓ src/lib/r3_approval_isolation.test.tsx (5 tests) 373ms
+ ✓ src/lib/host-events-history-error.test.ts (7 tests) 4ms
+ ✓ src/components/timeline/useHubStream.test.ts (12 tests) 31ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts (8 tests) 102ms
+ ✓ src/components/timeline/useTimelineEvents.test.ts (19 tests) 70ms
+ ✓ src/lib/r4_thread_isolation.test.tsx (5 tests) 406ms
+
+ Test Files  14 passed (14)
+      Tests  95 passed (95)
+   Start at  15:56:10
+   Duration  1.66s (transform 1.66s, setup 737ms, import 3.17s, tests 2.43s, environment 4.75s)
+
+SUITE_TS_EXIT=0

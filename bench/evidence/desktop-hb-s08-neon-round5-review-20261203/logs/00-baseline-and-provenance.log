@@ -1,0 +1,36 @@
+=== INDEPENDENT REVIEW RUN 00: BASELINES, GIT IDENTITY, SHA256SUMS & PROBE BLOB INTEGRITY ===
+timestamp: 2026-12-03T07:54:19Z
+desktop_review_head: 975a1a511c2420198286374a3168296fa3e19a2b
+desktop_review_tree: 094a7f7ea516328849d321050b7c7be18fbb9c55
+desktop_r5_prod: 975a1a511c2420198286374a3168296fa3e19a2b
+desktop_r5_prod_tree: 094a7f7ea516328849d321050b7c7be18fbb9c55
+desktop_r5_evidence: 5b1b7dc145cf670db29699d9d1cd456de39720c8
+desktop_r5_evidence_parent: 975a1a511c2420198286374a3168296fa3e19a2b
+desktop_r4_prod: 21904818ac0744692dc7589853943030f40f1e48
+desktop_r4_prod_tree: e7e058cd2568045eac726d9f9d961bf4df64efe8
+desktop_r4_sol_review: 8ca6d8c0782dfcea407845fa5d894aef529620e9
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+core_dirty: 0
+
+--- 1. Diff stat 21904818..975a1a51 ---
+ 49 files changed, 2460 insertions(+), 635 deletions(-)
+
+--- 2. Non-evidence files in evidence commit 5b1b7dc1 (must be 0) ---
+evidence_commit_non_evidence_files=0
+
+--- 3. Verify Round 5 SHA256SUMS (51 entries) ---
+r5_sha256_entries=51 status=OK
+
+--- 4. Verify Round 4 Sol review SHA256SUMS ---
+r4_sha256_entries=22 status=OK
+
+--- 5. Verify lockfile SHA256 on 975a1a51 (cross-check against 20-frozen-macos-probe.log) ---
+0cfe6d041b66dcd2467050fda4517e21a5c28f7549c7f88ef60595403f506f90  frontend/package-lock.json
+1fd8706d668ed57034095eb352504046965f5a7bb211590dcba0dbcc58b321dc  go.mod
+bf13acfd1bc70a435d81e32099837fb9a6337c840030709f92edb2944b6d52a0  go.sum
+
+--- 6. Verify verbatim Round 4 probe blob SHAs match byte-for-byte between 8ca6d8c0 and 5b1b7dc1 ---
+delete-round4.review.go.txt: r4=2ec2a763cf63413de0cfc76ec65f4e94018401d6 r5=2ec2a763cf63413de0cfc76ec65f4e94018401d6 match=YES
+hub-round4.review.test.ts: r4=cd0271d5433227aec0398764d27bbaff2797af30 r5=cd0271d5433227aec0398764d27bbaff2797af30 match=YES
+projection-round4.review.test.tsx: r4=a05a53e374c75acae06bfacd40ec2aec27532465 r5=a05a53e374c75acae06bfacd40ec2aec27532465 match=YES

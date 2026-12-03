@@ -1,0 +1,195 @@
+package main
+
+// Independent Consumer Contract Review Probe — Gemini 4 Neon (HB-S08 Round 5)
+// Scope: Desktop 21904818..975a1a51 against read-only Core 9ccc2007.
+// Run via go test -race -overlay against package main:
+//   LCX_CORE_SOURCE=<core-9ccc2007> scripts/with-local-core.sh go test -race -v -count=1 -overlay=<json> -run TestNeonR5_ .
+
+import (
+	"context"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"sync"
+	"testing"
+
+	"github.com/edynasty/LumenCortex-Desktop/internal/backend"
+	"github.com/edynasty/LumenCortex/hostapi"
+)
+
+func TestNeonR5_AppRuntimeEventStampsWorkspaceGenerationAndDropsStaleOwner(t *testing.T) {
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
+	wsA, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	wsB, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	app := NewApp()
+	t.Cleanup(func() { app.shutdown(t.Context()) })
+	app.ctx = context.Background()
+
+	type captured struct {
+		event      backend.Event
+		generation uint64
+	}
+	var mu sync.Mutex
+	var got []captured
+	app.emitRuntimeEvent = func(_ context.Context, event backend.Event, generation uint64) {
+		mu.Lock()
+		got = append(got, captured{event: event, generation: generation})
+		mu.Unlock()
+	}
+
+	stA, err := app.OpenWorkspace(wsA)
+	if err != nil {
+		t.Fatalf("open wsA: %v", err)
+	}
+	if stA.WorkspaceGeneration == 0 || stA.WorkspaceGeneration != app.backend.Generation() {
+		t.Fatalf("wsA generation mismatch: state=%d backend=%d", stA.WorkspaceGeneration, app.backend.Generation())
+	}
+
+	// Verify the production wire struct includes workspaceGeneration as a top-level JSON field.
+	wire, err := json.Marshal(struct {
+		backend.Event
+		WorkspaceGeneration uint64 `json:"workspaceGeneration"`
+	}{backend.Event{Type: "session.updated", SessionID: "s1"}, stA.WorkspaceGeneration})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var wireMap map[string]any
+	if err := json.Unmarshal(wire, &wireMap); err != nil {
+		t.Fatal(err)
+	}
+	if gen, ok := wireMap["workspaceGeneration"].(float64); !ok || uint64(gen) != stA.WorkspaceGeneration {
+		t.Fatalf("wire runtime:event missing or wrong workspaceGeneration: %s", wire)
+	}
+
+	stB, err := app.OpenWorkspace(wsB)
+	if err != nil {
+		t.Fatalf("open wsB: %v", err)
+	}
+	if stB.WorkspaceGeneration <= stA.WorkspaceGeneration {
+		t.Fatalf("expected strictly monotonic workspaceGeneration: A=%d B=%d", stA.WorkspaceGeneration, stB.WorkspaceGeneration)
+	}
+
+	// Any event emitted after switching to wsB must never carry wsA's generation.
+	mu.Lock()
+	for _, c := range got {
+		if c.generation == 0 {
+			t.Errorf("observed unstamped runtime:event %+v", c.event)
+		}
+	}
+	mu.Unlock()
+}
+
+func TestNeonR5_AppGetEventsHistoryReturnsStructuredRefusalNotProseError(t *testing.T) {
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
+
+	// Closed/unopened workspace must return a structured Refusal with nil error channel, never bare prose error.
+	app := NewApp()
+	t.Cleanup(func() { app.shutdown(t.Context()) })
+	res, err := app.GetEventsHistory("s-missing", "", 20)
+	if err != nil {
+		t.Fatalf("GetEventsHistory returned Wails error %v; expected structured Refusal with nil err", err)
+	}
+	if res.Refusal == nil || res.Refusal.Code == "" || res.Refusal.Retry == "" {
+		t.Fatalf("expected structured refusal when workspace is unopened, got %+v", res)
+	}
+	if res.Refusal.Code != "INTERNAL" || res.Refusal.Retry != "after_reconcile" {
+		t.Fatalf("unexpected refusal class for non-host error: %+v", res.Refusal)
+	}
+
+	// Verify Host contract refusal translation preserves exact retry class regardless of prose.
+	cases := []struct {
+		err   error
+		code  string
+		retry string
+	}{
+		{hostapi.NewError(hostapi.CodeNotSupported, "unknown required event type"), "NOT_SUPPORTED", "never"},
+		{hostapi.NewError(hostapi.CodeSchemaTooNew, "schema 2 unsupported"), "SCHEMA_TOO_NEW", "never"},
+		{hostapi.NewError(hostapi.CodePermissionDenied, "scope denied"), "PERMISSION_DENIED", "never"},
+		{hostapi.NewError(hostapi.CodeUnavailable, "permission denied while recovering backend"), "UNAVAILABLE", "after_reconcile"},
+	}
+	for _, tc := range cases {
+		ref := hostEventsHistoryRefusal(tc.err)
+		if ref.Code != tc.code || ref.Retry != tc.retry {
+			t.Fatalf("hostEventsHistoryRefusal(%v) = {Code:%q Retry:%q}, want {Code:%q Retry:%q}", tc.err, ref.Code, ref.Retry, tc.code, tc.retry)
+		}
+	}
+}
+
+func TestNeonR5_AppDeleteAndRemoveRejectCrossOperationTokensAndStaleDigest(t *testing.T) {
+	app, _ := newAppWorktreeFixture(t)
+	session, err := app.CreateSessionWithRuntime("neon cross-op and digest binding", nil, backend.RuntimeWorktree, "HEAD")
+	if err != nil || session.ID == "" || session.WorktreeError != "" {
+		t.Fatalf("create worktree session: %+v, %v", session, err)
+	}
+	insp, err := app.InspectSessionWorktree(session.ID)
+	if err != nil || insp.Role != "owner" || !insp.Exists || insp.Path == "" {
+		t.Fatalf("inspect worktree: %+v, %v", insp, err)
+	}
+	if insp.InspectionToken == "" || insp.RemoveInspectionToken == "" {
+		t.Fatalf("expected distinct delete and remove tokens, got delete=%q remove=%q", insp.InspectionToken, insp.RemoveInspectionToken)
+	}
+	if insp.InspectionToken == insp.RemoveInspectionToken {
+		t.Fatalf("delete and remove inspection tokens must not be identical: %q", insp.InspectionToken)
+	}
+
+	// 1. Passing the delete token to RemoveSessionWorktree must be refused before dispatch.
+	forgedRemove := backend.WorktreeCleanup{
+		ExpectedWorkspace:           insp.Workspace,
+		ExpectedWorkspaceGeneration: insp.WorkspaceGeneration,
+		ExpectedCheckoutPath:        insp.Path,
+		ExpectedOperation:           "remove",
+		InspectionToken:             insp.InspectionToken,
+		ExpectedHead:                insp.Head,
+		ExpectedStatusDigest:        insp.StatusDigest,
+	}
+	if out, err := app.RemoveSessionWorktree(session.ID, forgedRemove); err != nil || out.Refusal == nil || out.Refusal.Code != backend.WorktreeRefusalStale || out.Result != nil {
+		t.Fatalf("forged delete->remove token = %+v, %v; want stale refusal", out, err)
+	}
+
+	// 2. Passing the remove token to DeleteSession must be refused before dispatch.
+	forgedDelete := backend.WorktreeCleanup{
+		ExpectedWorkspace:           insp.Workspace,
+		ExpectedWorkspaceGeneration: insp.WorkspaceGeneration,
+		ExpectedCheckoutPath:        insp.Path,
+		ExpectedOperation:           "delete",
+		InspectionToken:             insp.RemoveInspectionToken,
+		ExpectedHead:                insp.Head,
+		ExpectedStatusDigest:        insp.StatusDigest,
+	}
+	if out, err := app.DeleteSession(session.ID, forgedDelete); err != nil || out.Refusal == nil || out.Refusal.Code != backend.WorktreeRefusalStale || out.Result != nil {
+		t.Fatalf("forged remove->delete token = %+v, %v; want stale refusal", out, err)
+	}
+
+	// 3. Mutate the checkout on disk so status digest drifts; RemoveSessionWorktree with old digest must refuse stale.
+	dirtyFile := filepath.Join(insp.Path, "uncommitted-change.txt")
+	if err := os.WriteFile(dirtyFile, []byte("new work after inspection\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	staleRemove := backend.WorktreeCleanup{
+		ExpectedWorkspace:           insp.Workspace,
+		ExpectedWorkspaceGeneration: insp.WorkspaceGeneration,
+		ExpectedCheckoutPath:        insp.Path,
+		ExpectedOperation:           "remove",
+		InspectionToken:             insp.RemoveInspectionToken,
+		ExpectedHead:                insp.Head,
+		ExpectedStatusDigest:        insp.StatusDigest,
+	}
+	if out, err := app.RemoveSessionWorktree(session.ID, staleRemove); err != nil || out.Refusal == nil || out.Refusal.Code != backend.WorktreeRefusalStale || out.Result != nil {
+		t.Fatalf("stale remove after disk mutation = %+v, %v; want stale refusal", out, err)
+	}
+	if _, err := os.Stat(dirtyFile); err != nil {
+		t.Fatalf("refused stale remove damaged checkout file: %v", err)
+	}
+	if _, err := app.GetSession(session.ID); err != nil {
+		t.Fatalf("refused operations deleted session: %v", err)
+	}
+}

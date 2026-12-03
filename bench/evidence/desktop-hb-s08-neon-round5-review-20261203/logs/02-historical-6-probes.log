@@ -1,0 +1,59 @@
+=== INDEPENDENT REVIEW RUN 02: 6 VERBATIM HISTORICAL PROBES (R1, R2, R3) ===
+timestamp: 2026-12-03T07:46:30Z
+desktop_commit: 975a1a511c2420198286374a3168296fa3e19a2b
+desktop_tree: 094a7f7ea516328849d321050b7c7be18fbb9c55
+desktop_dirty_prod: 0
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+core_dirty: 0
+
+--- Extracted historical probe SHA256 ---
+542c7d601e69ad7589082313faeb33a446317b9bba9671ee8c5f0c8804804db3  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T//neon-r5-probes.YXS2B1/creation_review_test.go
+8c3bdd41aeeb5c3ea4f73fcbb14398c997aa10a1ac062ee60ca7eb21d6020b96  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T//neon-r5-probes.YXS2B1/app_round2_review_test.go
+8b71ec6958e952237d565fb5cefe0de15e8a55c952042707073c72b8744feca1  frontend/test-results/frontend-state.review.test.ts
+c3fa3db39bfd434c6850a8fcff1097def6c2e130cbade30097c412984a467286  frontend/test-results/state-round2.review.test.ts
+512884c2fe1c372caf94b8ab1a39e10f5548c3eac713f4fa759e39e7115c9ea1  frontend/test-results/reconnect-reset.review.test.ts
+7bfdc2f4e0ec374b0dcabd99d1c7de9bda05ea274b690f7db3ebeea491b9a423  frontend/test-results/round3-boundaries.review.test.ts
+
+--- Part A: 2 Go historical probes (3 tests, -race -count=1 -overlay) ---
+=== RUN   TestSolR2_NewOwnerResourcesSurviveOldCleanup
+    app_round2_review_test.go:37: new generation B published; registered B Hub and PTY before old cleanup; stream kept=true resize=<nil> model requests=0
+--- PASS: TestSolR2_NewOwnerResourcesSurviveOldCleanup (0.37s)
+=== RUN   TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity
+    app_round2_review_test.go:58: returned persisted ID; one authoritative row; worktreeError present; zero model requests
+--- PASS: TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity (0.38s)
+=== RUN   TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession
+    creation_review_test.go:22: create returned id=""; list after error has 0 sessions; model requests=0; create error=worktree requires a git repository: fatal: not a git repository (or any of the parent directories): .git
+--- PASS: TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession (0.24s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	2.526s
+HIST_GO_EXIT=0
+
+--- Part B: 4 TS historical probes (15 tests, vitest run) ---
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend
+
+ ✓ test-results/reconnect-reset.review.test.ts (1 test) 24ms
+stderr | test-results/round3-boundaries.review.test.ts > R3 tombstone capacity cannot evict an ID still in a stale projection
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-neon-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/round3-boundaries.review.test.ts (5 tests) 201ms
+ ✓ test-results/frontend-state.review.test.ts (5 tests) 243ms
+ ✓ test-results/state-round2.review.test.ts (4 tests) 164ms
+
+ Test Files  4 passed (4)
+      Tests  15 passed (15)
+   Start at  15:46:38
+   Duration  1.79s (transform 940ms, setup 456ms, import 1.59s, tests 632ms, environment 3.08s)
+
+HIST_TS_EXIT=0

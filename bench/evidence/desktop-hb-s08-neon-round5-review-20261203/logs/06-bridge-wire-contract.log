@@ -1,0 +1,35 @@
+=== INDEPENDENT REVIEW RUN 06: BRIDGE DECLARATIONS, WIRE DTOs & APR/PERM FROZEN SCENARIOS ===
+timestamp: 2026-12-03T07:52:30Z
+desktop_commit: 975a1a511c2420198286374a3168296fa3e19a2b
+desktop_tree: 094a7f7ea516328849d321050b7c7be18fbb9c55
+desktop_dirty_prod: 0
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+core_dirty: 0
+
+=== RUN   TestBridgeDeclaresExactlyTheBoundAppMethods
+--- PASS: TestBridgeDeclaresExactlyTheBoundAppMethods (0.02s)
+=== RUN   TestWireTypesMatchGoDTOs
+--- PASS: TestWireTypesMatchGoDTOs (0.00s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	1.554s
+BRIDGE_WIRE_EXIT=0
+
+=== RUN   TestHostRevokedGrantRefusesWithoutFallback
+--- PASS: TestHostRevokedGrantRefusesWithoutFallback (0.21s)
+=== RUN   TestHostUnsupportedCapabilityIsRefused
+--- PASS: TestHostUnsupportedCapabilityIsRefused (0.07s)
+=== RUN   TestHostDeleteRefusesWithoutGrantAndNeverFallsBack
+--- PASS: TestHostDeleteRefusesWithoutGrantAndNeverFallsBack (0.79s)
+=== RUN   TestHostBaseline_APR01_HumanGateWaitsForApproval
+--- PASS: TestHostBaseline_APR01_HumanGateWaitsForApproval (0.29s)
+=== RUN   TestHostBaseline_PERM01_DisabledToolIsNotRun
+--- PASS: TestHostBaseline_PERM01_DisabledToolIsNotRun (0.26s)
+=== RUN   TestHostBaseline_PERM02_ReadOnlyPolicyRefusesWrites
+--- PASS: TestHostBaseline_PERM02_ReadOnlyPolicyRefusesWrites (0.27s)
+=== RUN   TestR3A3_Core9ccc200_OpenStartsSchedulerBeforeReturn
+    r3_ownership_test.go:103: Core 9ccc200 lcx.Open one-shot shell marker exists before commit/supervisor: true
+--- PASS: TestR3A3_Core9ccc200_OpenStartsSchedulerBeforeReturn (1.63s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	5.080s
+FROZEN_SCENARIOS_EXIT=0
