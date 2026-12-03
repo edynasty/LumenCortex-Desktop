@@ -1,0 +1,13 @@
+# 2026-12-03T09:24:44Z A01 production-composition matrix, red on 975a1a51 source, green on the candidate; Desktop base bf7617093d488154a00968b0b78b8931795fb667 + uncommitted requirements diff; Core 9ccc20075de0f07d472e2d250348a4cb66df616c via GOFLAGS=-modfile; go1.26.5 darwin/arm64; Node v24.20.0
+$ npx vitest run src/app/hooks/workspaceCommit.a01.composition.test.tsx   (candidate)
+      Tests  13 passed (13)
+GREEN_EXIT=0
+## baseline: review worktree 02f1d28d, frontend/src identical to 975a1a51: yes
+$ npx vitest run src/app/hooks/workspaceCommit.a01.composition.test.tsx   (975a1a51 source, same test file copied in and removed afterwards)
+     × Stop shows Core's post-stop state when the thread read completes first, and Continue, Retry and Review are allowed again 86ms
+     × Stop racing the lifecycle notices: every post-stop State read counts though the thread patch finished first 67ms
+     × approval: the State read after approve-and-start shows the new run though the thread reads finished first 67ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 10 passed (13)
+RED_EXIT=1
+## baseline worktree status after removal: ''

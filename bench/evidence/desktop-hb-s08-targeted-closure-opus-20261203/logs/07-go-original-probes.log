@@ -1,0 +1,47 @@
+# 2026-12-03T09:23:14Z original Go probes, unmodified, injected with -overlay; Desktop base bf7617093d488154a00968b0b78b8931795fb667 + uncommitted requirements diff; Core 9ccc20075de0f07d472e2d250348a4cb66df616c via GOFLAGS=-modfile; go1.26.5 darwin/arm64; Node v24.20.0
+8c3bdd41aeeb5c3ea4f73fcbb14398c997aa10a1ac062ee60ca7eb21d6020b96  probes/original/app-round2.go.txt
+542c7d601e69ad7589082313faeb33a446317b9bba9671ee8c5f0c8804804db3  probes/original/creation.review.go.txt
+1d705866d012fbfe1afb22ad2727a258fb8f6a5efda6ae197b58a71d27df1a86  probes/original/delete-round4.review.go.txt
+a03308851bce14706babc844964bf48e982241bbdfbf02cc827fdd55406f46af  probes/opus-original/opus-r5-delete-keepbranch-drift.review.go.txt
+2ed22e6903965f54a5d184119ad587c72b931626956618e15cbc58a8117acc9b  probes/opus-tc-cr19-residual-window.review.go.txt
+$ go test -overlay overlay-hist.json -race -count=1 -v -run '^(TestSolR2_NewOwnerResourcesSurviveOldCleanup|TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity|TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession)$' .   (historical Go originals)
+    z_opus_hist_app_round2_test.go:37: new generation B published; registered B Hub and PTY before old cleanup; stream kept=true resize=<nil> model requests=0
+--- PASS: TestSolR2_NewOwnerResourcesSurviveOldCleanup (0.55s)
+    z_opus_hist_app_round2_test.go:58: returned persisted ID; one authoritative row; worktreeError present; zero model requests
+--- PASS: TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity (0.43s)
+    z_opus_hist_creation_test.go:22: create returned id=""; list after error has 0 sessions; model requests=0; create error=worktree requires a git repository: fatal: not a git repository (or any of the parent directories): .git
+--- PASS: TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession (0.25s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	3.036s
+HIST_GO_EXIT=0
+$ go test -overlay overlay-hist.json -race -count=1 -v -run '^(TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch)$' ./internal/backend   (Round 4 Delete original)
+    z_opus_r4_delete_test.go:30: changed checkout: want stale before dispatch, got err=<nil> dispatch=0
+    z_opus_r4_delete_test.go:37: current target reaches granted boundary exactly once: outcome={Result:<nil> Refusal:0xc000114180} err=<nil> dispatch=0
+--- FAIL: TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch (0.59s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	1.265s
+FAIL
+R4_DELETE_EXIT=1
+$ go test -overlay overlay-d01.json -race -count=1 -v -run '^(TestOpusR5DeleteKeepBranchIgnoredFileAfterInspection|TestOpusR5RemoveKeepBranchIgnoredFileAfterInspection|TestOpusR5DeleteDefaultIgnoredFileAfterInspectionIsRefusedByCore|TestOpusR5DeleteKeepBranchUntrackedFileAfterInspectionIsRefusedByCore)$' ./internal/backend   (Opus D01 original)
+    z_opus_r5_delete_keepbranch_test.go:65: observable before dispatch: statusDigest changed=true ignored=[.env] head same=true path same=true
+    z_opus_r5_delete_keepbranch_test.go:70: delete outcome: err=<nil> refusal=&{Code:stale Message:delete/remove target no longer matches active workspace or inspected checkout: the confirmed inspection was not read again before the delete Inspection:<nil> Dependents:[]} result=<nil> dispatch=0
+    z_opus_r5_delete_keepbranch_test.go:71: after delete: checkout exists=true .env exists=true branch kept=true
+--- PASS: TestOpusR5DeleteKeepBranchIgnoredFileAfterInspection (0.80s)
+    z_opus_r5_delete_keepbranch_test.go:84: remove outcome: err=<nil> refusal=&{Code:stale Message:delete/remove target no longer matches active workspace or inspected checkout: checkout status changed after inspection Inspection:<nil> Dependents:[]} result=<nil> dispatch=0 .env exists=true
+--- PASS: TestOpusR5RemoveKeepBranchIgnoredFileAfterInspection (0.85s)
+    z_opus_r5_delete_keepbranch_test.go:107: default delete outcome: err=<nil> refusal=&{Code:stale Message:delete/remove target no longer matches active workspace or inspected checkout: the confirmed inspection was not read again before the delete Inspection:<nil> Dependents:[]} result=<nil> dispatch=0 .env exists=true
+--- PASS: TestOpusR5DeleteDefaultIgnoredFileAfterInspectionIsRefusedByCore (0.63s)
+    z_opus_r5_delete_keepbranch_test.go:122: untracked delete outcome: err=<nil> refusal=&{Code:stale Message:delete/remove target no longer matches active workspace or inspected checkout: the confirmed inspection was not read again before the delete Inspection:<nil> Dependents:[]} result=<nil> dispatch=0 draft exists=true
+--- PASS: TestOpusR5DeleteKeepBranchUntrackedFileAfterInspectionIsRefusedByCore (0.69s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	4.641s
+D01_EXIT=0
+$ go test -overlay overlay-cr19.json -race -count=1 -v -run '^(TestOpusTCResidualWindowAfterRereadIsCoreCR19)$' ./internal/backend   (CR-19 residual window; expected FAIL = Core blocker evidence)
+    z_opus_tc_cr19_test.go:33: delete outcome: err=<nil> refusal=<nil> result=&{SessionID:session_cde24b5812b3b99e41821a75 Worktree:{Action:removed Path: Branch: DirectoryRemoved:true BranchDeleted:false BranchKept:true Discarded:false Commits:[] IgnoredFiles:[]} DeletedChildren:[]}
+    z_opus_tc_cr19_test.go:34: after delete: checkout exists=false .env exists=false branch kept=true
+    z_opus_tc_cr19_test.go:36: CR-19 residual: an ignored file written after Desktop's last check reached Core with the KeepBranch confirmation and was removed; Core must compare the confirmed head/status digest (ignored entries included) under its own lease for every destructive cleanup, not only Discard
+--- FAIL: TestOpusTCResidualWindowAfterRereadIsCoreCR19 (1.57s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	2.264s
+FAIL
+CR19_RESIDUAL_EXIT=1

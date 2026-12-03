@@ -1,11 +1,11 @@
 # DT04-CR-19 补充证据（交 Core 规划线）
 
-来源：Opus Round 5 独立审核 `OPUS-R5-D01`，以及本轮定向整改之后的残留窗口复现。Desktop 候选 `3170af81`，Core `9ccc2007`（未修改）。真实 Embedded Core，临时 Git 仓库，无模型，未使用用户工作区。
+来源：Opus Round 5 独立审核 `OPUS-R5-D01`，以及本轮定向整改之后的残留窗口复现。Desktop 候选 `5fdc0525`（首次复现于已被取代的 `3170af81`），Core `9ccc2007`（未修改）。真实 Embedded Core，临时 Git 仓库，无模型，未使用用户工作区。
 
 ## 事实
 
 1. **会真实丢数据。** 用户按检查 I 确认 KeepBranch 删除后，owner checkout 里出现被忽略的 `.env`。在基线 `975a1a51` 上，确认到达 Core，Core 删除了目录和 `.env`（`logs/01-baseline-975a1a51-repro.log`）。
-2. **Desktop 能缩小窗口，但关不掉。** 候选 `3170af81` 在 Delete 前重读 Core 检查，看到漂移就作废确认，用户思考期间的变化因此被拦截。探针 `probes/opus-tc-cr19-residual-window.review.go.txt` 在 Desktop 全部检查之后、Host 请求之前（`deleteDispatchHook`）写入 `.env`：Core 仍然删除了目录和 `.env`，返回结果却是 `IgnoredFiles:[]`，`BranchKept:true`（`logs/04-core-cr19-residual-window.log`，退出码 1，符合预期）。
+2. **Desktop 能缩小窗口，但关不掉。** 候选在每次 Delete 前重读 Core 检查，看到漂移就作废确认，每次重读只能用于一次 Delete，用户思考期间的变化因此被拦截。探针 `probes/opus-tc-cr19-residual-window.review.go.txt` 在 Desktop 全部检查之后、Host 请求之前（`deleteDispatchHook`）写入 `.env`：Core 仍然删除了目录和 `.env`，返回结果却是 `IgnoredFiles:[]`，`BranchKept:true`。`3170af81` 上见 `logs/04-core-cr19-residual-window.log`，`5fdc0525` 上见 `logs/07-go-original-probes.log` 末段，退出码均为 1，符合预期。
 3. **契约缺口。** `hostapi.DeleteSessionRequest` 只携带 `KeepBranch` 和可选的 `Discard{ExpectHead, ExpectStatusDigest}`。KeepBranch 与默认清理不带任何确认时的身份，Core 的 `planCleanup` 只在 owner 分支且 `Discard != nil` 时比较 head/digest。Desktop 的规则是 Discard 与 KeepBranch 互斥，所以 KeepBranch 删除没有办法把确认身份交给 Core。
 
 ## 建议追加的 CR-19 验收条件

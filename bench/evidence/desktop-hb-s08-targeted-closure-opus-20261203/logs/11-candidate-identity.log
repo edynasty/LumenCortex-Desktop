@@ -1,0 +1,27 @@
+# 2026-12-03T09:27:24Z candidate identity: logs 06-10 ran on bf761709 + an uncommitted diff; this records that the diff is exactly the committed candidate
+$ git rev-parse HEAD HEAD^{tree}
+5fdc0525262153ba3ccf74745d5287a61cfe3b41
+6a4184556bcfd6e448f7c25203a62e76b0c64359
+$ git log --format="%h %s" 975a1a51..HEAD
+5fdc0525 docs(desktop): record the per-Delete re-read and the A01 composition matrix (§4.25)
+a6beefbc test(desktop): order every WorkspaceState writer in the production composition (OPUS-R5-A01)
+e4c7041a fix(desktop): spend one worktree re-read per Delete (OPUS-R5-D01)
+bf761709 docs(desktop): record HB-S08 Round 5 targeted closure evidence (Opus)
+3170af81 docs(desktop): record HB-S08 Round 5 targeted closure (§4.25)
+87379aea fix(desktop): commit full State snapshots apart from row patches (OPUS-R5-A01)
+92658142 fix(desktop): re-read the worktree before a Host-only delete (OPUS-R5-D01)
+$ git diff --stat HEAD -- . ":!bench"   (working tree that ran 06-10 vs candidate, outside evidence; empty = identical)
+DIFF_LINES=0
+$ git diff --stat bf761709 HEAD -- . ":!bench"   (what the requirements pass committed)
+ .../host-integration/DT04_IMPLEMENTATION_RECORD.md |   6 +-
+ .../hooks/workspaceCommit.a01.composition.test.tsx | 366 +++++++++++++++++++++
+ .../worktree/WorktreeCleanupDialog.test.tsx        |  30 ++
+ internal/backend/r4_delete_binding_test.go         |   5 +
+ internal/backend/r5_delete_reread_matrix_test.go   | 224 +++++++++++++
+ .../backend/r5_worktree_target_binding_test.go     |   2 +
+ internal/backend/worktree.go                       |  18 +-
+ 7 files changed, 643 insertions(+), 8 deletions(-)
+$ git show --name-only --format= bf761709 | grep -v "^bench/evidence/"   (evidence-only commit inside the range; empty = no production path)
+NON_EVIDENCE_PATHS=0
+$ git diff --stat 975a1a51 HEAD -- . ":!bench"   (production diff of the whole targeted closure)
+ 16 files changed, 1051 insertions(+), 28 deletions(-)
