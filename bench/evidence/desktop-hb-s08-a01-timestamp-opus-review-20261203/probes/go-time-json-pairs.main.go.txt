@@ -1,0 +1,100 @@
+// Opus A01 timestamp probe generator: real Go time.Time JSON (the Core/Desktop Session.updatedAt DTO
+// encoding) for pairs of instants, with Go's own ordering as the expected answer. Deterministic seed.
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"math/rand/v2"
+	"os"
+	"time"
+)
+
+type pair struct {
+	Case string `json:"case"`
+	A    string `json:"a"`
+	B    string `json:"b"`
+	Cmp  int    `json:"cmp"` // Go a.Compare(b)
+}
+
+func enc(t time.Time) string {
+	b, err := json.Marshal(t)
+	if err != nil {
+		panic(err)
+	}
+	var s string
+	if err := json.Unmarshal(b, &s); err != nil {
+		panic(err)
+	}
+	return s
+}
+
+func main() {
+	r := rand.New(rand.NewPCG(20261203, 5))
+	minT := time.Date(0, 1, 1, 0, 0, 0, 0, time.UTC).Add(48 * time.Hour)
+	maxT := time.Date(9999, 12, 31, 0, 0, 0, 0, time.UTC).Add(-48 * time.Hour)
+	zone := func() *time.Location {
+		if r.IntN(3) == 0 {
+			return time.UTC
+		}
+		m := r.IntN(2*24*60-1) - (24*60 - 1) // whole minutes in (-24h, 24h)
+		return time.FixedZone(fmt.Sprintf("z%d", m), m*60)
+	}
+	nanos := func() int {
+		switch r.IntN(5) {
+		case 0:
+			return 0
+		case 1:
+			return r.IntN(1000) * 1_000_000 // millisecond only
+		case 2:
+			return r.IntN(1_000_000) * 1000 // microsecond
+		default:
+			return r.IntN(1_000_000_000)
+		}
+	}
+	instant := func() time.Time {
+		span := maxT.Unix() - minT.Unix()
+		return time.Unix(minT.Unix()+r.Int64N(span), int64(nanos())).UTC()
+	}
+	var out []pair
+	add := func(c string, a, b time.Time) {
+		out = append(out, pair{c, enc(a.In(zone())), enc(b.In(zone())), a.Compare(b)})
+	}
+	for range 400 {
+		a := instant()
+		add("random", a, instant())
+		add("same instant, other zones", a, a)
+		add("+1ns", a, a.Add(time.Nanosecond))
+		add("-1ns", a, a.Add(-time.Nanosecond))
+		add("same millisecond", a.Truncate(time.Millisecond).Add(time.Duration(r.IntN(1_000_000))), a.Truncate(time.Millisecond).Add(time.Duration(r.IntN(1_000_000))))
+		add("+1s", a, a.Add(time.Second))
+		add("+59s", a, a.Add(59*time.Second))
+	}
+	edges := []time.Time{
+		time.Date(1969, 12, 31, 23, 59, 59, 999_999_999, time.UTC),
+		time.Date(1970, 1, 1, 0, 0, 0, 0, time.UTC),
+		time.Date(1970, 1, 1, 0, 0, 0, 1, time.UTC),
+		time.Date(1, 1, 1, 0, 0, 0, 0, time.UTC), // Go zero time
+		time.Date(1, 1, 1, 0, 0, 0, 1, time.UTC),
+		time.Date(1900, 2, 28, 23, 59, 59, 999_999_999, time.UTC),
+		time.Date(1900, 3, 1, 0, 0, 0, 0, time.UTC),
+		time.Date(2000, 2, 29, 12, 0, 0, 0, time.UTC), // valid leap day
+		time.Date(2024, 2, 29, 23, 59, 59, 999_999_999, time.UTC),
+		time.Date(2024, 3, 1, 0, 0, 0, 0, time.UTC),
+		time.Date(2026, 12, 31, 23, 59, 59, 999_999_999, time.UTC),
+		time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC),
+		time.Date(9999, 12, 31, 0, 0, 0, 0, time.UTC),
+		time.Date(2026, 12, 3, 0, 0, 1, 123_100_000, time.UTC),
+		time.Date(2026, 12, 3, 0, 0, 1, 123_900_000, time.UTC),
+	}
+	for _, a := range edges {
+		for _, b := range edges {
+			add("edge grid", a, b)
+		}
+		add("edge +1ns", a, a.Add(time.Nanosecond))
+		add("edge -1ns", a, a.Add(-time.Nanosecond))
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(out); err != nil {
+		panic(err)
+	}
+}

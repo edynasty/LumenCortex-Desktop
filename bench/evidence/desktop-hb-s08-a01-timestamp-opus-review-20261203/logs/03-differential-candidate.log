@@ -1,0 +1,282 @@
+# 2026-12-03T14:20:41Z differential probe against real Go time.Time JSON, candidate; TZ varied
+# Desktop HEAD 5b6d7995c5831752c2a55bfd34fddecd71d4c311 tree c4afc65ad9ad92969ff7559766b99317cfd482a2; tracked diff lines: 0
+# Core 9ccc20075de0f07d472e2d250348a4cb66df616c (not exercised: frontend-only change); Node v24.20.0
+7dcb489d33898016712dfb25eaccdd046bbf8429731bd9b7d12c1497f322967e  frontend/src/app/hooks/useWorkspaceController.ts
+4a52b922048f18f06985c6fac0b2d469259f9793efd2647a3309cb2fca2743a0  frontend/src/app/hooks/useWorkspaceController.a01.test.ts
+0cfe6d041b66dcd2467050fda4517e21a5c28f7549c7f88ef60595403f506f90  frontend/package-lock.json
+53b50f24d6c42bd5a4eb0ea2413f89444bd782f55ad76299cff91b5eedd79f8d  frontend/test-results/opus-a01-timestamp-differential.review.test.ts
+ac68885134132326b32298a2e1005e45c0cd81e3ccaf223877c41e228cf76745  frontend/test-results/a01-row-time.review.test.tsx
+12cc630b60986ed2183b54f6af3bb2768e42619a8505ff95343807b464261c9e  frontend/test-results/opus-r5-workspace-commit.review.test.tsx
+# pairs.json 68c4f8bb29078f91744715d71c9f865525d7844e14115473cd9345fb6324cfb9 (3055 Go time.Time JSON pairs)
+$ TZ=UTC npx vitest run --reporter=verbose test-results/opus-a01-timestamp-differential.review.test.ts
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-opus/frontend
+
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > keeps the base row exactly when Go orders it strictly after the patch row (base=a, patch=b)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > loaded the Go pairs 1ms
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > keeps the base row exactly when Go orders it strictly after the patch row (base=a, patch=b) 74ms
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > and with the roles swapped (base=b, patch=a)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > never orders an invalid timestamp: the patch wins whichever side is invalid
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > and with the roles swapped (base=b, patch=a) 60ms
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > never orders an invalid timestamp: the patch wins whichever side is invalid 54ms
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > valid leap days and the Go zero time stay ordered
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > valid leap days and the Go zero time stay ordered 53ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:20:42
+   Duration  885ms (transform 54ms, setup 77ms, import 100ms, tests 244ms, environment 364ms)
+
+DIFF_EXIT[UTC]=0
+$ TZ=Asia/Kathmandu npx vitest run --reporter=verbose test-results/opus-a01-timestamp-differential.review.test.ts
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-opus/frontend
+
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > keeps the base row exactly when Go orders it strictly after the patch row (base=a, patch=b)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > and with the roles swapped (base=b, patch=a)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > loaded the Go pairs 1ms
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > keeps the base row exactly when Go orders it strictly after the patch row (base=a, patch=b) 72ms
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > never orders an invalid timestamp: the patch wins whichever side is invalid
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > and with the roles swapped (base=b, patch=a) 62ms
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > never orders an invalid timestamp: the patch wins whichever side is invalid 55ms
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > valid leap days and the Go zero time stay ordered
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > valid leap days and the Go zero time stay ordered 54ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  20:05:43
+   Duration  661ms (transform 46ms, setup 43ms, import 77ms, tests 245ms, environment 209ms)
+
+DIFF_EXIT[Asia/Kathmandu]=0
+$ TZ=America/St_Johns npx vitest run --reporter=verbose test-results/opus-a01-timestamp-differential.review.test.ts
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-opus/frontend
+
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > keeps the base row exactly when Go orders it strictly after the patch row (base=a, patch=b)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > and with the roles swapped (base=b, patch=a)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > loaded the Go pairs 1ms
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > keeps the base row exactly when Go orders it strictly after the patch row (base=a, patch=b) 73ms
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > never orders an invalid timestamp: the patch wins whichever side is invalid
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > and with the roles swapped (base=b, patch=a) 62ms
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > never orders an invalid timestamp: the patch wins whichever side is invalid 54ms
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > valid leap days and the Go zero time stay ordered
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > valid leap days and the Go zero time stay ordered 52ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  10:50:44
+   Duration  658ms (transform 49ms, setup 46ms, import 79ms, tests 243ms, environment 202ms)
+
+DIFF_EXIT[America/St_Johns]=0
+$ TZ=Pacific/Kiritimati npx vitest run --reporter=verbose test-results/opus-a01-timestamp-differential.review.test.ts
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-opus/frontend
+
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > keeps the base row exactly when Go orders it strictly after the patch row (base=a, patch=b)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > loaded the Go pairs 1ms
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > keeps the base row exactly when Go orders it strictly after the patch row (base=a, patch=b) 72ms
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > and with the roles swapped (base=b, patch=a)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > never orders an invalid timestamp: the patch wins whichever side is invalid
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > and with the roles swapped (base=b, patch=a) 62ms
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > never orders an invalid timestamp: the patch wins whichever side is invalid 54ms
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > valid leap days and the Go zero time stay ordered
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > valid leap days and the Go zero time stay ordered 53ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:20:46
+   Duration  659ms (transform 51ms, setup 43ms, import 82ms, tests 244ms, environment 201ms)
+
+DIFF_EXIT[Pacific/Kiritimati]=0

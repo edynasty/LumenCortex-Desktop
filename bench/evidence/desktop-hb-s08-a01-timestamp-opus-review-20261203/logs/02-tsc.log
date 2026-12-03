@@ -1,0 +1,12 @@
+# 2026-12-03T14:20:22Z TypeScript check (tsc --noEmit -p .)
+# Desktop HEAD 5b6d7995c5831752c2a55bfd34fddecd71d4c311 tree c4afc65ad9ad92969ff7559766b99317cfd482a2; tracked diff lines: 0
+# Core 9ccc20075de0f07d472e2d250348a4cb66df616c (not exercised: frontend-only change); Node v24.20.0
+7dcb489d33898016712dfb25eaccdd046bbf8429731bd9b7d12c1497f322967e  frontend/src/app/hooks/useWorkspaceController.ts
+4a52b922048f18f06985c6fac0b2d469259f9793efd2647a3309cb2fca2743a0  frontend/src/app/hooks/useWorkspaceController.a01.test.ts
+0cfe6d041b66dcd2467050fda4517e21a5c28f7549c7f88ef60595403f506f90  frontend/package-lock.json
+53b50f24d6c42bd5a4eb0ea2413f89444bd782f55ad76299cff91b5eedd79f8d  frontend/test-results/opus-a01-timestamp-differential.review.test.ts
+ac68885134132326b32298a2e1005e45c0cd81e3ccaf223877c41e228cf76745  frontend/test-results/a01-row-time.review.test.tsx
+12cc630b60986ed2183b54f6af3bb2768e42619a8505ff95343807b464261c9e  frontend/test-results/opus-r5-workspace-commit.review.test.tsx
+# pairs.json 68c4f8bb29078f91744715d71c9f865525d7844e14115473cd9345fb6324cfb9 (3055 Go time.Time JSON pairs)
+$ npx tsc --noEmit -p .
+TSC_EXIT=0

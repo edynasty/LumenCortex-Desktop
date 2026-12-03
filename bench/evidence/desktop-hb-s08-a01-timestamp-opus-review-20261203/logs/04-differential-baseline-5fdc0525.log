@@ -1,0 +1,327 @@
+# 2026-12-03T14:20:46Z differential probe against the pre-fix controller: frontend/src/app/hooks/useWorkspaceController.ts from 5fdc0525 swapped in, restored after
+# swapped file 31a33aefb6c9d7957df7d93775d476d14a783867e2798f5a2e96cc0f3bf159b3
+$ npx vitest run --reporter=verbose test-results/opus-a01-timestamp-differential.review.test.ts
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-opus/frontend
+
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > keeps the base row exactly when Go orders it strictly after the patch row (base=a, patch=b)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-a01-timestamp-differential.review.test.ts > loaded the Go pairs 1ms
+ × test-results/opus-a01-timestamp-differential.review.test.ts > keeps the base row exactly when Go orders it strictly after the patch row (base=a, patch=b) 68ms
+   → expected [ …(5) ] to deeply equal []
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > and with the roles swapped (base=b, patch=a)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > never orders an invalid timestamp: the patch wins whichever side is invalid
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ × test-results/opus-a01-timestamp-differential.review.test.ts > and with the roles swapped (base=b, patch=a) 57ms
+   → expected [ { case: '+1ns', …(3) }, …(4) ] to deeply equal []
+ × test-results/opus-a01-timestamp-differential.review.test.ts > never orders an invalid timestamp: the patch wins whichever side is invalid 56ms
+   → expected [ { …(2) }, { …(2) }, { …(2) }, …(23) ] to deeply equal []
+stderr | test-results/opus-a01-timestamp-differential.review.test.ts > valid leap days and the Go zero time stay ordered
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-opus-round5/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ × test-results/opus-a01-timestamp-differential.review.test.ts > valid leap days and the Go zero time stay ordered 53ms
+   → expected [ 'patch', 'base', 'patch', 'base' ] to deeply equal [ 'base', 'base', 'base', 'base' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/opus-a01-timestamp-differential.review.test.ts > keeps the base row exactly when Go orders it strictly after the patch row (base=a, patch=b)
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "a": "4517-04-13T14:48:59.000825289-17:43",
++     "b": "4517-04-14T18:53:59.000720459+10:22",
++     "case": "same millisecond",
++     "cmp": 1,
++   },
++   {
++     "a": "3347-12-23T14:42:28.179845692Z",
++     "b": "3347-12-24T10:08:28.179845691+19:26",
++     "case": "-1ns",
++     "cmp": 1,
++   },
++   {
++     "a": "3347-12-24T13:24:28.179860293+22:42",
++     "b": "3347-12-23T11:14:28.179281696-03:28",
++     "case": "same millisecond",
++     "cmp": 1,
++   },
++   {
++     "a": "8066-09-28T02:57:38.047991+14:43",
++     "b": "8066-09-28T01:40:38.047990999+13:26",
++     "case": "-1ns",
++     "cmp": 1,
++   },
++   {
++     "a": "1730-10-05T13:04:19.248521747-00:44",
++     "b": "1730-10-05T21:35:19.248521746+07:47",
++     "case": "-1ns",
++     "cmp": 1,
++   },
++ ]
+
+ ❯ test-results/opus-a01-timestamp-differential.review.test.ts:55:29
+     53|   const got = await survivors(pairs.map((p) => ({ base: p.a, patch: p.…
+     54|   const wrong = pairs.filter((p, i) => got[i] !== (p.cmp > 0 ? "base" …
+     55|   expect(wrong.slice(0, 5)).toEqual([]);
+       |                             ^
+     56| });
+     57|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test-results/opus-a01-timestamp-differential.review.test.ts > and with the roles swapped (base=b, patch=a)
+AssertionError: expected [ { case: '+1ns', …(3) }, …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "a": "4517-04-14T23:49:59+15:18",
++     "b": "4517-04-15T00:01:59.000000001+15:30",
++     "case": "+1ns",
++     "cmp": -1,
++   },
++   {
++     "a": "3347-12-23T16:53:28.179845692+02:11",
++     "b": "3347-12-23T01:20:28.179845693-13:22",
++     "case": "+1ns",
++     "cmp": -1,
++   },
++   {
++     "a": "8066-09-27T12:29:38.047991+00:15",
++     "b": "8066-09-26T18:23:38.047991001-17:51",
++     "case": "+1ns",
++     "cmp": -1,
++   },
++   {
++     "a": "8066-09-27T02:37:38.047579049-09:37",
++     "b": "8066-09-26T21:48:38.047709185-14:26",
++     "case": "same millisecond",
++     "cmp": -1,
++   },
++   {
++     "a": "1730-10-05T07:32:19.248521747-06:16",
++     "b": "1730-10-05T23:59:19.248521748+10:11",
++     "case": "+1ns",
++     "cmp": -1,
++   },
++ ]
+
+ ❯ test-results/opus-a01-timestamp-differential.review.test.ts:61:29
+     59|   const got = await survivors(pairs.map((p) => ({ base: p.b, patch: p.…
+     60|   const wrong = pairs.filter((p, i) => got[i] !== (p.cmp < 0 ? "base" …
+     61|   expect(wrong.slice(0, 5)).toEqual([]);
+       |                             ^
+     62| });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test-results/opus-a01-timestamp-differential.review.test.ts > never orders an invalid timestamp: the patch wins whichever side is invalid
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(23) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "base": "2030-02-30T00:00:00Z",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "2030-02-30T00:00:00Z",
++   },
++   {
++     "base": "2030-04-31T00:00:00Z",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "2030-04-31T00:00:00Z",
++   },
++   {
++     "base": "2100-02-29T00:00:00Z",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2030-01-01T24:00:00Z",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "2030-01-01T24:00:00Z",
++   },
++   {
++     "base": "2030-01-01T00:00:00.1234567890Z",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "2030-01-01T00:00:00.1234567890Z",
++   },
++   {
++     "base": "2030-01-01T00:00:00z",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "2030-01-01T00:00:00z",
++   },
++   {
++     "base": "2030-01-01t00:00:00Z",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "2030-01-01t00:00:00Z",
++   },
++   {
++     "base": "2030-01-01 00:00:00Z",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "2030-01-01 00:00:00Z",
++   },
++   {
++     "base": "+012030-01-01T00:00:00Z",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2030-01-01T00:00:00+0000",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "2030-01-01T00:00:00+0000",
++   },
++   {
++     "base": "2030-01-01T00:00:00",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "2030-01-01T00:00:00",
++   },
++   {
++     "base": "2030-01-01",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "2030-01-01",
++   },
++   {
++     "base": "2030-01-01T00:00Z",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "2030-01-01T00:00Z",
++   },
++   {
++     "base": "Tue, 01 Jan 2030 00:00:00 GMT",
++     "patch": "2000-01-01T00:00:00Z",
++   },
++   {
++     "base": "2099-01-01T00:00:00Z",
++     "patch": "Tue, 01 Jan 2030 00:00:00 GMT",
++   },
++ ]
+
+ ❯ test-results/opus-a01-timestamp-differential.review.test.ts:84:17
+     82|   const got = await survivors(rows);
+     83|   const wrong = rows.filter((_, i) => got[i] !== "patch");
+     84|   expect(wrong).toEqual([]);
+       |                 ^
+     85| });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test-results/opus-a01-timestamp-differential.review.test.ts > valid leap days and the Go zero time stay ordered
+AssertionError: expected [ 'patch', 'base', 'patch', 'base' ] to deeply equal [ 'base', 'base', 'base', 'base' ]
+
+- Expected
++ Received
+
+  [
+-   "base",
+-   "base",
++   "patch",
+    "base",
++   "patch",
+    "base",
+  ]
+
+ ❯ test-results/opus-a01-timestamp-differential.review.test.ts:94:33
+     92|     { base: "0000-12-31T23:59:59.999999999-00:01", patch: "0001-01-01T…
+     93|   ];
+     94|   expect(await survivors(rows)).toEqual(["base", "base", "base", "base…
+       |                                 ^
+     95| });
+     96|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  22:20:47
+   Duration  653ms (transform 50ms, setup 45ms, import 79ms, tests 237ms, environment 205ms)
+
+BASELINE_DIFF_EXIT=1
+# restored 7dcb489d33898016712dfb25eaccdd046bbf8429731bd9b7d12c1497f322967e; tracked diff lines: 0
