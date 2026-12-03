@@ -1,0 +1,25 @@
+=== NEON INDEPENDENT RUN 00: BASELINE, EVIDENCE & FILE-HASH BINDING ===
+timestamp: 2026-12-03T14:19:02Z
+desktop_candidate: 5b6d7995c5831752c2a55bfd34fddecd71d4c311
+desktop_tree: c4afc65ad9ad92969ff7559766b99317cfd482a2
+desktop_dirty_prod: 0
+sol_evidence_commit: b6bd1f8a6741ea276405a8b1fed9b2d5d1714126
+sol_evidence_parent: 5b6d7995c5831752c2a55bfd34fddecd71d4c311
+sol_review_commit: 885ceb8936faea0b6f31d969dea10fd72226ba1d
+core_commit: 9ccc20075de0f07d472e2d250348a4cb66df616c
+core_tree: e593758203bd14fa50c567178dd4fd956f8f8f9b
+core_dirty: 0
+
+--- Diff stat 5fdc0525..5b6d7995 (must be 2 files only) ---
+ .../app/hooks/useWorkspaceController.a01.test.ts   | 60 ++++++++++++++++++++++
+ frontend/src/app/hooks/useWorkspaceController.ts   | 29 +++++++++--
+ 2 files changed, 85 insertions(+), 4 deletions(-)
+non_evidence_in_b6bd1f8a=0
+
+--- Verify Sol b6bd1f8a SHA256SUMS ---
+sol_b6bd1f8a_sha256_entries=4 status=OK
+
+--- Cross-check source & lockfile SHA256 on 5b6d7995 against Sol logs 02/03 ---
+0cfe6d041b66dcd2467050fda4517e21a5c28f7549c7f88ef60595403f506f90  frontend/package-lock.json
+7dcb489d33898016712dfb25eaccdd046bbf8429731bd9b7d12c1497f322967e  frontend/src/app/hooks/useWorkspaceController.ts
+4a52b922048f18f06985c6fac0b2d469259f9793efd2647a3309cb2fca2743a0  frontend/src/app/hooks/useWorkspaceController.a01.test.ts

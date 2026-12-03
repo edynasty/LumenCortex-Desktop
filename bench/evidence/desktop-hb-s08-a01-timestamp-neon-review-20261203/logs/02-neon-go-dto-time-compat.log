@@ -1,0 +1,126 @@
+=== NEON INDEPENDENT RUN 02: GO DTO time.Time JSON COMPATIBILITY PROBE ===
+timestamp: 2026-12-03T14:19:26Z
+desktop_candidate: 5b6d7995c5831752c2a55bfd34fddecd71d4c311
+go_version: go version go1.26.5 darwin/arm64
+
+--- Part A: Verify actual Go encoding/json time.Time.MarshalJSON() outputs ---
+zero => "0001-01-01T00:00:00Z"
+neg_epoch_1 => "1969-12-31T23:59:59.100000001Z"
+neg_epoch_2 => "1969-12-31T23:59:59.100000002Z"
+plus_14 => "2027-01-01T13:59:59.999999999+14:00"
+minus_12 => "2026-12-31T12:00:00-12:00"
+leap_2028 => "2028-02-29T23:59:59.999999999Z"
+max_9999 => "9999-12-31T23:59:59.999999999Z"
+plus_08_subms => "2026-12-03T08:00:01.123456788+08:00"
+GO_JSON_SAMPLES_EXIT=0
+
+--- Part B: Run Neon Go DTO time.Time JSON compatibility Vitest probe (7 tests) ---
+47ac8b380fdaa91f8632696b50584320aca08cd9721123b4a32a7f0e78cec69d  frontend/test-results/neon-a01-go-dto-time-compat.review.test.ts
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-neon/frontend
+
+stderr | test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: Go zero time.Time{} vs real 2026 instant
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-neon/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: negative Unix epoch same second sub-ms
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-neon/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: Go zero time.Time{} vs real 2026 instant 64ms
+stderr | test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: year rollover across extreme valid offsets (+14:00 vs -12:00)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-neon/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: negative Unix epoch same second sub-ms 55ms
+ ✓ test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: year rollover across extreme valid offsets (+14:00 vs -12:00) 54ms
+stderr | test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: valid leap day 2028-02-29 nanosecond order
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-neon/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: Go max 4-digit year 9999 nanosecond order
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-neon/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: valid leap day 2028-02-29 nanosecond order 54ms
+ ✓ test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: Go max 4-digit year 9999 nanosecond order 54ms
+stderr | test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: Go +08:00 vs UTC within same millisecond
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-neon/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > orders exact Go time.Time JSON values in both late-snapshot and patch paths: Go +08:00 vs UTC within same millisecond 54ms
+stderr | test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > treats invalid calendar rollovers (2026-02-30, 2026-04-31, 00:00:60) as undecidable (patch wins)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-neon/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/neon-a01-go-dto-time-compat.review.test.ts > Neon A01 Go DTO time.Time JSON compatibility > treats invalid calendar rollovers (2026-02-30, 2026-04-31, 00:00:60) as undecidable (patch wins) 160ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  22:19:27
+   Duration  911ms (transform 46ms, setup 47ms, import 78ms, tests 495ms, environment 206ms)
+
+NEON_GO_DTO_PROBE_EXIT=0
