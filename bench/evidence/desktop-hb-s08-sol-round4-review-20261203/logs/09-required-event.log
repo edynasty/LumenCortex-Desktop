@@ -1,0 +1,6 @@
+=== RUN   TestR3B3_EventsHistoryRefusesUnknownRequiredEvent
+--- PASS: TestR3B3_EventsHistoryRefusesUnknownRequiredEvent (0.27s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	1.919s
+
+EXIT=0

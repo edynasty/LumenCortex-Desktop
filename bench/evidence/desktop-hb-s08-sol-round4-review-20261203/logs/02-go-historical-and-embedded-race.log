@@ -1,0 +1,15 @@
+Desktop 21904818ac0744692dc7589853943030f40f1e48 e7e058cd2568045eac726d9f9d961bf4df64efe8
+Core 9ccc20075de0f07d472e2d250348a4cb66df616c e593758203bd14fa50c567178dd4fd956f8f8f9b
+github.com/edynasty/LumenCortex v0.1.4 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200
+542c7d601e69ad7589082313faeb33a446317b9bba9671ee8c5f0c8804804db3  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.8rT55jj1sG/creation.go
+8c3bdd41aeeb5c3ea4f73fcbb14398c997aa10a1ac062ee60ca7eb21d6020b96  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.8rT55jj1sG/ownership.go
+go test -overlay=… -race -v -count=1 -timeout=35s -run ^Test(SolR2_|ReviewWorktreeCreationFailure|R4|HostDelete|WorktreeCleanup|HostDirectAllowlist|HostBaselineWailsBindings|HostBaselineManifestsListTheSameBindings|R3A[1245]|HubStreamStopsAtARequiredUnknownEvent|HostEventsHistory|HostEventCursor|ReopenAppliesTheDebugSetting) . ./internal/backend
+# github.com/edynasty/LumenCortex-Desktop
+app.go:8:2: found packages backend (agent_debugger.go) and main (z_sol_r4_historical_test.go) in /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/internal/backend
+FAIL	github.com/edynasty/LumenCortex-Desktop [setup failed]
+# github.com/edynasty/LumenCortex-Desktop/internal/backend
+app.go:8:2: found packages backend (agent_debugger.go) and main (z_sol_r4_historical_test.go) in /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/internal/backend
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend [setup failed]
+FAIL
+
+EXIT=1

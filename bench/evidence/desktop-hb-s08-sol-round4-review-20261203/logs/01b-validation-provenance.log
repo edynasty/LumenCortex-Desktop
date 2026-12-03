@@ -1,0 +1,24 @@
+01-final-go-vet.log --- EXIT=0
+02-final-go-build.log --- EXIT=0
+03-final-go-test-all.log --- EXIT=0
+04-final-go-test-race.log --- EXIT=0
+05-final-go-host-focused-race.log --- EXIT=0
+06-final-tsc.log --- EXIT=0
+07-final-vitest-all.log --- EXIT=0
+08-final-frontend-build.log --- EXIT=0
+09-final-playwright-all.log --- EXIT=0
+10-final-sol-probes.log --- EXIT=0
+10b-core-blocked-r3-sol-03.log --- EXIT=1 (EXPECTED NON-ZERO: BLOCKED_BY_CORE_DT04_CR18)
+11-final-probe-build.log --- EXIT=0
+12-final-probe-dt07-thread.log --- EXIT=0
+12-final-probe-m1-s0.log --- EXIT=0
+12-final-probe-m2-a3.log --- EXIT=0
+12-final-probe-smoke.log --- EXIT=0
+    commit: 21904818ac0744692dc7589853943030f40f1e48-dirty
+    self-check: ok
+{"scenario":"dt07-thread","steps":[[true,4]]}
+{"scenario":"m1-s0","steps":[[true,26]]}
+{"scenario":"m2-a3","steps":[[true,7]]}
+{"scenario":"smoke","steps":[[true,5]]}
+923a4b12cb9f5fb7e74204b44d2ea1c274f6b92ce6c442e2a60c511d75ccbe43  -
+231c388b9114d39d8acc4236db347dd9be79ad306a814264331e50d181fa2fab  -

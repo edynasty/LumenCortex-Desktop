@@ -1,0 +1,91 @@
+vitest run test-results/hub-round4.review.test.ts
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend
+
+ ❯ test-results/hub-round4.review.test.ts (5 tests | 3 failed) 34ms
+   × stops automatic retries when only an already-applied event is replayed before each failure 18ms
+   × recognizes the Host NOT_SUPPORTED code with its standard message as terminal 4ms
+   × uses the stable Host code instead of the message when recovering a failed read 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > stops automatic retries when only an already-applied event is replayed before each failure
+AssertionError: expected { first: 8, latest: 9, …(1) } to deeply equal { Object (first, latest, ...) }
+
+- Expected
++ Received
+
+  {
+-   "exhausted": true,
++   "exhausted": false,
+    "first": 8,
+-   "latest": 8,
++   "latest": 9,
+  }
+
+ ❯ test-results/hub-round4.review.test.ts:46:80
+     44|   const first = starts;
+     45|   await tick(5_000);
+     46|   expect({ first, latest: starts, exhausted: result.current.streamExha…
+       |                                                                                ^
+     47| });
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > recognizes the Host NOT_SUPPORTED code with its standard message as terminal
+AssertionError: expected { reads: 6, lost: false } to deeply equal { reads: 1, lost: true }
+
+- Expected
++ Received
+
+  {
+-   "lost": true,
+-   "reads": 1,
++   "lost": false,
++   "reads": 6,
+  }
+
+ ❯ test-results/hub-round4.review.test.ts:70:89
+     68|   m.eventsHistory.mockRejectedValue('NOT_SUPPORTED: the operation or c…
+     69|   await tick(90_000);
+     70|   expect({ reads: m.eventsHistory.mock.calls.length, lost: result.curr…
+       |                                                                                         ^
+     71| });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > uses the stable Host code instead of the message when recovering a failed read
+AssertionError: expected { cursors: [ 'c1' ], lost: true } to deeply equal { Object (cursors, lost) }
+
+- Expected
++ Received
+
+  {
+    "cursors": [
+      "c1",
+-     "c1",
+    ],
+-   "lost": false,
++   "lost": true,
+  }
+
+ ❯ test-results/hub-round4.review.test.ts:80:110
+     78|   m.eventsHistory.mockRejectedValueOnce('UNAVAILABLE: recovering after…
+     79|   await tick(36_000);
+     80|   expect({ cursors: m.eventsHistory.mock.calls.map(([, after]) => afte…
+       |                                                                                                              ^
+     81| });
+     82|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  12:48:22
+   Duration  616ms (transform 147ms, setup 43ms, import 187ms, tests 34ms, environment 241ms)
+
+
+EXIT=1

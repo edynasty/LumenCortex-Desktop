@@ -1,0 +1,141 @@
+vitest run test-results/projection-round4.review.test.tsx
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend
+
+ × test-results/projection-round4.review.test.tsx > does not roll the current workspace back when a previously started runtime-event read returns late 67ms
+   → expected { workspace: '/a', …(3) } to deeply equal { workspace: '/b', …(3) }
+ × test-results/projection-round4.review.test.tsx > protects a future late live row when capacity trimmed an apparently inactive tombstone 58ms
+   → expected [ 'deleted' ] to deeply equal []
+ × test-results/projection-round4.review.test.tsx > protects a deleted row after an optimistic prune and a complete listing when a pre-delete live read is still in flight 55ms
+   → expected [ 'deleted' ] to deeply equal []
+ × test-results/projection-round4.review.test.tsx > keeps an invalidated live snapshot hidden while authoritative reload fails 109ms
+   → expected [ 'gone-0' ] to deeply equal []
+ × test-results/projection-round4.review.test.tsx > preserves newer Review draft edits when an earlier send for the same thread completes 97ms
+   → expected '' to be 'new unsent draft' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/projection-round4.review.test.tsx > does not roll the current workspace back when a previously started runtime-event read returns late
+AssertionError: expected { workspace: '/a', …(3) } to deeply equal { workspace: '/b', …(3) }
+
+- Expected
++ Received
+
+  {
+    "activeRuns": [],
+    "sessions": [
+      {
+        "createdAt": "",
+-       "goal": "from-B",
+-       "id": "from-B",
++       "goal": "from-A",
++       "id": "from-A",
+        "status": "completed",
+        "updatedAt": "",
+      },
+    ],
+-   "workspace": "/b",
+-   "workspaceGeneration": 2,
++   "workspace": "/a",
++   "workspaceGeneration": 1,
+  }
+
+ ❯ test-results/projection-round4.review.test.tsx:47:32
+     45|   expect(result.current.state.workspaceGeneration).toBe(2);
+     46|   await act(async () => { lateA.resolve(snap('/a', 1, [row('from-A')])…
+     47|   expect(result.current.state).toEqual(snap('/b', 2, [row('from-B')]));
+       |                                ^
+     48| });
+     49|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  test-results/projection-round4.review.test.tsx > protects a future late live row when capacity trimmed an apparently inactive tombstone
+AssertionError: expected [ 'deleted' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "deleted",
++ ]
+
+ ❯ test-results/projection-round4.review.test.tsx:58:52
+     56|   expect(result.current.sessions).toEqual([]);
+     57|   rerender({ live: [row('deleted')] }); // state snapshot from a read …
+     58|   expect(result.current.sessions.map((s) => s.id)).toEqual([]);
+       |                                                    ^
+     59| });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  test-results/projection-round4.review.test.tsx > protects a deleted row after an optimistic prune and a complete listing when a pre-delete live read is still in flight
+AssertionError: expected [ 'deleted' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "deleted",
++ ]
+
+ ❯ test-results/projection-round4.review.test.tsx:70:52
+     68|   expect(result.current.sessions).toEqual([]);
+     69|   rerender({ live: [row('deleted')] });
+     70|   expect(result.current.sessions.map((s) => s.id)).toEqual([]);
+       |                                                    ^
+     71| });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  test-results/projection-round4.review.test.tsx > keeps an invalidated live snapshot hidden while authoritative reload fails
+AssertionError: expected [ 'gone-0' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gone-0",
++ ]
+
+ ❯ test-results/projection-round4.review.test.tsx:82:52
+     80|   expect(result.current.sessions).toEqual([]);
+     81|   rerender({ live: [row('gone-0')] }); // a different serialized reply…
+     82|   expect(result.current.sessions.map((s) => s.id)).toEqual([]);
+       |                                                    ^
+     83| });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  test-results/projection-round4.review.test.tsx > preserves newer Review draft edits when an earlier send for the same thread completes
+AssertionError: expected '' to be 'new unsent draft' // Object.is equality
+
+- Expected
++ Received
+
+- new unsent draft
+
+ ❯ test-results/projection-round4.review.test.tsx:96:21
+     94|   expect(box.value).toBe('new unsent draft');
+     95|   await act(async () => { send.resolve({ status: 'sent' }); await send…
+     96|   expect(box.value).toBe('new unsent draft');
+       |                     ^
+     97| });
+     98|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  12:50:26
+   Duration  1.09s (transform 237ms, setup 43ms, import 345ms, tests 387ms, environment 198ms)
+
+
+EXIT=1

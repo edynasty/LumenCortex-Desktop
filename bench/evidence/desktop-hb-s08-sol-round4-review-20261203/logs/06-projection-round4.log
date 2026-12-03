@@ -1,0 +1,203 @@
+vitest run test-results/projection-round4.review.test.tsx
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend
+
+Error: Uncaught [TypeError: Cannot read properties of undefined (reading 'head')]
+    at reportException (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:353:9)
+    at invokeEventListeners (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+    at invokeGuardedCallback (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+    at beginWork$1 (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:27490:7)
+    at performUnitOfWork (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:26599:12) TypeError: Cannot read properties of undefined (reading 'head')
+    at /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/delivery-model.ts:202:29
+    at item (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/delivery-model.ts:116:20)
+    at checks (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/delivery-model.ts:198:10)
+    at deliveryItems (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/delivery-model.ts:246:5)
+    at DeliveryChecklist (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/DeliveryChecklist.tsx:62:17)
+    at renderWithHooks (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+Error: Uncaught [TypeError: Cannot read properties of undefined (reading 'head')]
+    at reportException (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:353:9)
+    at invokeEventListeners (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+    at invokeGuardedCallback (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+    at beginWork$1 (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:27490:7)
+    at performUnitOfWork (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:26599:12) TypeError: Cannot read properties of undefined (reading 'head')
+    at /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/delivery-model.ts:202:29
+    at item (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/delivery-model.ts:116:20)
+    at checks (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/delivery-model.ts:198:10)
+    at deliveryItems (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/delivery-model.ts:246:5)
+    at DeliveryChecklist (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/DeliveryChecklist.tsx:62:17)
+    at renderWithHooks (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+stderr | test-results/projection-round4.review.test.tsx > preserves newer Review draft edits when an earlier send for the same thread completes
+The above error occurred in the <DeliveryChecklist> component:
+
+    at DeliveryChecklist (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/DeliveryChecklist.tsx:23:30)
+    at section
+    at ReviewWorkspace (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/src/components/review/ReviewWorkspace.tsx:18:28)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ❯ test-results/projection-round4.review.test.tsx (4 tests | 4 failed) 298ms
+   × does not roll the current workspace back when a previously started runtime-event read returns late 66ms
+   × protects a future late live row when capacity trimmed an apparently inactive tombstone 57ms
+   × keeps an invalidated live snapshot hidden while authoritative reload fails 109ms
+   × preserves newer Review draft edits when an earlier send for the same thread completes 65ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/projection-round4.review.test.tsx > does not roll the current workspace back when a previously started runtime-event read returns late
+AssertionError: expected { workspace: '/a', …(3) } to deeply equal { workspace: '/b', …(3) }
+
+- Expected
++ Received
+
+  {
+    "activeRuns": [],
+    "sessions": [
+      {
+        "createdAt": "",
+-       "goal": "from-B",
+-       "id": "from-B",
++       "goal": "from-A",
++       "id": "from-A",
+        "status": "completed",
+        "updatedAt": "",
+      },
+    ],
+-   "workspace": "/b",
+-   "workspaceGeneration": 2,
++   "workspace": "/a",
++   "workspaceGeneration": 1,
+  }
+
+ ❯ test-results/projection-round4.review.test.tsx:47:32
+     45|   expect(result.current.state.workspaceGeneration).toBe(2);
+     46|   await act(async () => { lateA.resolve(snap('/a', 1, [row('from-A')])…
+     47|   expect(result.current.state).toEqual(snap('/b', 2, [row('from-B')]));
+       |                                ^
+     48| });
+     49|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test-results/projection-round4.review.test.tsx > protects a future late live row when capacity trimmed an apparently inactive tombstone
+AssertionError: expected [ 'deleted' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "deleted",
++ ]
+
+ ❯ test-results/projection-round4.review.test.tsx:58:52
+     56|   expect(result.current.sessions).toEqual([]);
+     57|   rerender({ live: [row('deleted')] }); // state snapshot from a read …
+     58|   expect(result.current.sessions.map((s) => s.id)).toEqual([]);
+       |                                                    ^
+     59| });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test-results/projection-round4.review.test.tsx > keeps an invalidated live snapshot hidden while authoritative reload fails
+AssertionError: expected [ 'gone-0' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gone-0",
++ ]
+
+ ❯ test-results/projection-round4.review.test.tsx:70:52
+     68|   expect(result.current.sessions).toEqual([]);
+     69|   rerender({ live: [row('gone-0')] }); // a different serialized reply…
+     70|   expect(result.current.sessions.map((s) => s.id)).toEqual([]);
+       |                                                    ^
+     71| });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test-results/projection-round4.review.test.tsx > preserves newer Review draft edits when an earlier send for the same thread completes
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Send to agent"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test-results/projection-round4.review.test.tsx:79:26
+     77|   const box = await screen.findByLabelText(copy.en.reviewInstruction) …
+     78|   fireEvent.change(box, { target: { value: 'submitted' } });
+     79|   fireEvent.click(screen.getByRole('button', { name: copy.en.sendToAge…
+       |                          ^
+     80|   expect(onSendInstruction).toHaveBeenCalledTimes(1);
+     81|   fireEvent.change(box, { target: { value: 'new unsent draft' } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'head')
+ ❯ src/components/review/delivery-model.ts:202:29
+    200|     const required = all.filter((check) => check.spec.required);
+    201|     const optional = all.length - required.length;
+    202|     const source = info.env.head ? fill(labels.deliverySourceChecks, {…
+       |                             ^
+    203|     const details: DeliveryDetail[] = [
+    204|       ...[...required, ...all.filter((check) => !check.spec.required)]…
+ ❯ item src/components/review/delivery-model.ts:116:20
+ ❯ checks src/components/review/delivery-model.ts:198:10
+ ❯ deliveryItems src/components/review/delivery-model.ts:246:5
+ ❯ DeliveryChecklist src/components/review/DeliveryChecklist.tsx:62:17
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom.development.js:26599:12
+
+This error originated in "test-results/projection-round4.review.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "preserves newer Review draft edits when an earlier send for the same thread completes". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+     Errors  1 error
+   Start at  12:48:23
+   Duration  985ms (transform 237ms, setup 43ms, import 348ms, tests 298ms, environment 195ms)
+
+
+EXIT=1

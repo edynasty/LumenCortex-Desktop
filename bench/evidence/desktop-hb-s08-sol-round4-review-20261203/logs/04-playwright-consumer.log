@@ -1,0 +1,16 @@
+CI=1 playwright test visual-tests/workspace-modes.spec.ts -g workspace-switch/approval and visual-tests/timeline.spec.ts -g worker navigation
+[WebServer] (node:68161) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:68184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 visual-tests/timeline.spec.ts:69:1 › choosing the reviewer reads that subagent's own events, and a task opens its detail (2.8s)
+  ✓  2 visual-tests/workspace-modes.spec.ts:71:1 › a switch asks nothing of Core: a running thread, its runtime and the terminal are left alone (5.2s)
+  ✓  3 visual-tests/workspace-modes.spec.ts:203:3 › @1440: the badge opens the inbox under it; a gate is approved in place, a row opens its session in Agents (1.2s)
+  ✓  4 visual-tests/workspace-modes.spec.ts:203:3 › @560: the badge opens the inbox under it; a gate is approved in place, a row opens its session in Agents (1.0s)
+
+  4 passed (12.0s)
+
+EXIT=0

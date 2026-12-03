@@ -1,0 +1,146 @@
+vitest run --reporter=verbose test-results/hub-round4.review.test.ts
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend
+
+stderr | test-results/hub-round4.review.test.ts > does not renew the retry budget on a replay already discarded by the consumer
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ × test-results/hub-round4.review.test.ts > does not renew the retry budget on a replay already discarded by the consumer 19ms
+   → expected { starts: 9, exhausted: false } to deeply equal { starts: 6, exhausted: true }
+ ✓ test-results/hub-round4.review.test.ts > replenishes retry budget after over 30 seconds of healthy idle stream 7ms
+ × test-results/hub-round4.review.test.ts > recognizes the Host NOT_SUPPORTED code with its standard message as terminal 4ms
+   → expected { reads: 6, lost: false } to deeply equal { reads: 1, lost: true }
+ × test-results/hub-round4.review.test.ts > uses the stable Host code instead of the message when recovering a failed read 3ms
+   → expected { cursors: [ 'c1' ], lost: true } to deeply equal { Object (cursors, lost) }
+ ✓ test-results/hub-round4.review.test.ts > preserves unidentified steer replay protection across a reset in the same owner 4ms
+ × test-results/hub-round4.review.test.ts > retries the failed history page before proceeding beyond a newer live cursor 5ms
+   → expected [ 'c1', 'c2', 'c3', 'c4', 'c5', …(2) ] to deeply equal [ 'c1', 'c2', 'c3', 'c4', 'c5', …(2) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > does not renew the retry budget on a replay already discarded by the consumer
+AssertionError: expected { starts: 9, exhausted: false } to deeply equal { starts: 6, exhausted: true }
+
+- Expected
++ Received
+
+  {
+-   "exhausted": true,
+-   "starts": 6,
++   "exhausted": false,
++   "starts": 9,
+  }
+
+ ❯ test-results/hub-round4.review.test.ts:69:59
+     67|   expect(onApplied).toHaveBeenCalledTimes(1);
+     68|   expect(m.startHubEvents.mock.calls.slice(1).every(([, after]) => aft…
+     69|   expect({ starts, exhausted: result.current.exhausted }).toEqual({ st…
+       |                                                           ^
+     70| });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > recognizes the Host NOT_SUPPORTED code with its standard message as terminal
+AssertionError: expected { reads: 6, lost: false } to deeply equal { reads: 1, lost: true }
+
+- Expected
++ Received
+
+  {
+-   "lost": true,
+-   "reads": 1,
++   "lost": false,
++   "reads": 6,
+  }
+
+ ❯ test-results/hub-round4.review.test.ts:93:89
+     91|   m.eventsHistory.mockRejectedValue('NOT_SUPPORTED: the operation or c…
+     92|   await tick(90_000);
+     93|   expect({ reads: m.eventsHistory.mock.calls.length, lost: result.curr…
+       |                                                                                         ^
+     94| });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > uses the stable Host code instead of the message when recovering a failed read
+AssertionError: expected { cursors: [ 'c1' ], lost: true } to deeply equal { Object (cursors, lost) }
+
+- Expected
++ Received
+
+  {
+    "cursors": [
+      "c1",
+-     "c1",
+    ],
+-   "lost": false,
++   "lost": true,
+  }
+
+ ❯ test-results/hub-round4.review.test.ts:103:110
+    101|   m.eventsHistory.mockRejectedValueOnce('UNAVAILABLE: recovering after…
+    102|   await tick(36_000);
+    103|   expect({ cursors: m.eventsHistory.mock.calls.map(([, after]) => afte…
+       |                                                                                                              ^
+    104| });
+    105|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > retries the failed history page before proceeding beyond a newer live cursor
+AssertionError: expected [ 'c1', 'c2', 'c3', 'c4', 'c5', …(2) ] to deeply equal [ 'c1', 'c2', 'c3', 'c4', 'c5', …(2) ]
+
+- Expected
++ Received
+
+@@ -3,7 +3,7 @@
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+-   "c6",
++   "c20",
+  ]
+
+ ❯ test-results/hub-round4.review.test.ts:133:64
+    131|   act(() => deliver(1, 2, { events: [{ ...event, id: 'newer-event', ty…
+    132|   await tick(4_000);
+    133|   expect(m.eventsHistory.mock.calls.map(([, after]) => after)).toEqual…
+       |                                                                ^
+    134| });
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  13:01:43
+   Duration  591ms (transform 133ms, setup 48ms, import 172ms, tests 43ms, environment 228ms)
+
+
+EXIT=1

@@ -1,0 +1,111 @@
+vitest run test-results/hub-round4.review.test.ts
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend
+
+ × test-results/hub-round4.review.test.ts > stops automatic retries when only an already-applied event is replayed before each failure 15ms
+   → expected 0 to be greater than 0
+ ✓ test-results/hub-round4.review.test.ts > replenishes retry budget after over 30 seconds of healthy idle stream 5ms
+ × test-results/hub-round4.review.test.ts > recognizes the Host NOT_SUPPORTED code with its standard message as terminal 6ms
+   → expected { reads: 6, lost: false } to deeply equal { reads: 1, lost: true }
+ × test-results/hub-round4.review.test.ts > uses the stable Host code instead of the message when recovering a failed read 3ms
+   → expected { cursors: [ 'c1' ], lost: true } to deeply equal { Object (cursors, lost) }
+ ✓ test-results/hub-round4.review.test.ts > preserves unidentified steer replay protection across a reset in the same owner 2ms
+ × test-results/hub-round4.review.test.ts > retries the failed history page before proceeding beyond a newer live cursor 3ms
+   → expected [ 'c1', 'c2', 'c3', 'c4', 'c5', …(2) ] to deeply equal [ 'c1', 'c2', 'c3', 'c4', 'c5', …(2) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > stops automatic retries when only an already-applied event is replayed before each failure
+AssertionError: expected 0 to be greater than 0
+ ❯ test-results/hub-round4.review.test.ts:49:23
+     47|   const first = starts;
+     48|   await tick(5_000);
+     49|   expect(replayCount).toBeGreaterThan(0);
+       |                       ^
+     50|   expect({ first, latest: starts, exhausted: result.current.streamExha…
+     51| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > recognizes the Host NOT_SUPPORTED code with its standard message as terminal
+AssertionError: expected { reads: 6, lost: false } to deeply equal { reads: 1, lost: true }
+
+- Expected
++ Received
+
+  {
+-   "lost": true,
+-   "reads": 1,
++   "lost": false,
++   "reads": 6,
+  }
+
+ ❯ test-results/hub-round4.review.test.ts:74:89
+     72|   m.eventsHistory.mockRejectedValue('NOT_SUPPORTED: the operation or c…
+     73|   await tick(90_000);
+     74|   expect({ reads: m.eventsHistory.mock.calls.length, lost: result.curr…
+       |                                                                                         ^
+     75| });
+     76|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > uses the stable Host code instead of the message when recovering a failed read
+AssertionError: expected { cursors: [ 'c1' ], lost: true } to deeply equal { Object (cursors, lost) }
+
+- Expected
++ Received
+
+  {
+    "cursors": [
+      "c1",
+-     "c1",
+    ],
+-   "lost": false,
++   "lost": true,
+  }
+
+ ❯ test-results/hub-round4.review.test.ts:84:110
+     82|   m.eventsHistory.mockRejectedValueOnce('UNAVAILABLE: recovering after…
+     83|   await tick(36_000);
+     84|   expect({ cursors: m.eventsHistory.mock.calls.map(([, after]) => afte…
+       |                                                                                                              ^
+     85| });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > retries the failed history page before proceeding beyond a newer live cursor
+AssertionError: expected [ 'c1', 'c2', 'c3', 'c4', 'c5', …(2) ] to deeply equal [ 'c1', 'c2', 'c3', 'c4', 'c5', …(2) ]
+
+- Expected
++ Received
+
+@@ -3,7 +3,7 @@
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+-   "c6",
++   "c20",
+  ]
+
+ ❯ test-results/hub-round4.review.test.ts:114:64
+    112|   act(() => deliver(1, 2, { events: [{ ...event, id: 'newer-event', ty…
+    113|   await tick(4_000);
+    114|   expect(m.eventsHistory.mock.calls.map(([, after]) => after)).toEqual…
+       |                                                                ^
+    115| });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  12:50:25
+   Duration  526ms (transform 128ms, setup 41ms, import 163ms, tests 36ms, environment 197ms)
+
+
+EXIT=1

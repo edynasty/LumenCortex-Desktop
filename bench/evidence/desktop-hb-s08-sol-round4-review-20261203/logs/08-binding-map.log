@@ -1,0 +1,50 @@
+193 bindings, 17 without a production caller: AcquireWriteLease, AttachProgramDebug, ControlProgramDebug, CreateSessionWithContext, DeleteMCPConfig, GetEditDiff, GetEditSnapshot, GetExecutionTimeline, GetFileRevision, GetMCPConfigs, GetRunSnapshot, GetWorkerTree, QueryRuntimeEvents, RecentMessages, ReleaseWriteLease, SaveExecutionNotebook, SaveMCPConfig
+not reached by the bridge: -
+[
+  193
+]
+[
+  193
+]
+{"binding":"DeleteSession","classification":"MIGRATED_HOST","domain":"session","coreCalls":[],"hostCalls":["(*hostclient.Client).Capability","(*hostclient.Client).DeleteSession","(*hostclient.Client).Session"],"reason":"DT-04 (CR-11 P2 minimal): session.delete through the Host. PRECONDITION_FAILED is the generic refusal 'refused' (no reason, no inspection; the dialog reads InspectSessionWorktree again), RUN_HELD -> runHeld, LEASE_CONFLICT -> busy; PERMISSION_DENIED, NOT_FOUND and failures (including a deletion Core left cleanup_pending, which Core finishes) stay errors. No Engine fallback. The rich dialog (dependents list, borrowed vs changed, fresh inspection in the refusal) waits for CR-11 refusal details (P2/P3)","embeddedOnly":false,"targetPhase":"HP-P1C (v1.0 session.delete)","retireSlice":"DT-04 (done)"}
+{"binding":"RemoveSessionWorktree","classification":"DEFERRED_P3","domain":"workspace","coreCalls":["(*runtime.Engine).RemoveSessionWorktree"],"reason":"task editing, subagent/hub control, Git, worktree, files/search, context, cognitive projection or checks detail: HP-P3 scope","embeddedOnly":true,"targetPhase":"HP-P3","retireSlice":"HP-P3 consumer slice"}
+diff --git a/docs/desktop-2.0/host-integration/frontend-call-map.json b/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.6irZ2F6FnI/docs/desktop-2.0/host-integration/frontend-call-map.json
+index 1e79bbdf..dd605137 100644
+--- a/docs/desktop-2.0/host-integration/frontend-call-map.json
++++ b/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.6irZ2F6FnI/docs/desktop-2.0/host-integration/frontend-call-map.json
+@@ -224,7 +224,7 @@
+       "method": "DeleteSession",
+       "domain": "session",
+       "target": "host",
+-      "coreTypes": 6,
++      "coreTypes": 5,
+       "callers": [
+         "components/worktree/WorktreeCleanupDialog.tsx"
+       ]
+@@ -496,6 +496,7 @@
+       "target": "host",
+       "coreTypes": 0,
+       "callers": [
++        "components/timeline/useAgentHub.ts",
+         "components/timeline/useTimelineEvents.ts"
+       ]
+     },
+@@ -728,7 +729,8 @@
+         "app/hooks/useAgentActions.ts",
+         "app/hooks/useRuntimeEvents.ts",
+         "app/hooks/useSessionMaintenanceActions.ts",
+-        "app/hooks/useWorkspaceController.ts"
++        "app/hooks/useWorkspaceController.ts",
++        "components/sessions/useGateApprovals.ts"
+       ]
+     },
+     {
+@@ -1131,7 +1133,7 @@
+       "method": "RemoveSessionWorktree",
+       "domain": "workspace",
+       "target": "host",
+-      "coreTypes": 5,
++      "coreTypes": 4,
+       "callers": [
+         "components/worktree/WorktreeCleanupDialog.tsx"
+       ]

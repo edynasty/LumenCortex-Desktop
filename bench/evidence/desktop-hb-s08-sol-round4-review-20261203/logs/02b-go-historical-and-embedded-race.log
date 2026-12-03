@@ -1,0 +1,77 @@
+Desktop 21904818ac0744692dc7589853943030f40f1e48 e7e058cd2568045eac726d9f9d961bf4df64efe8
+Core 9ccc20075de0f07d472e2d250348a4cb66df616c e593758203bd14fa50c567178dd4fd956f8f8f9b
+github.com/edynasty/LumenCortex v0.1.4 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/core-hb-s08-consumer-9ccc200
+542c7d601e69ad7589082313faeb33a446317b9bba9671ee8c5f0c8804804db3  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.bmofxpHv4S/creation.go
+8c3bdd41aeeb5c3ea4f73fcbb14398c997aa10a1ac062ee60ca7eb21d6020b96  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.bmofxpHv4S/ownership.go
+go test -overlay=… -race -v -count=1 -timeout=35s -run ^Test(SolR2_|ReviewWorktreeCreationFailure|R4|HostDelete|WorktreeCleanup|HostDirectAllowlist|HostBaselineWailsBindings|HostBaselineManifestsListTheSameBindings|HostBaselineEmitSites|R3A[1245]|HubStreamStopsAtARequiredUnknownEvent|HostEventsHistory|HostEventCursor|ReopenAppliesTheDebugSetting) . ./internal/backend
+=== RUN   TestR3A1_NewOwnerResourcesSurviveOldCleanupAndOldTerminalCloses
+--- PASS: TestR3A1_NewOwnerResourcesSurviveOldCleanupAndOldTerminalCloses (0.27s)
+=== RUN   TestR3A5_LateSubscribeAfterStopDoesNotRegisterOrDisturbNewOwner
+--- PASS: TestR3A5_LateSubscribeAfterStopDoesNotRegisterOrDisturbNewOwner (0.22s)
+=== RUN   TestHostDirectAllowlist
+--- PASS: TestHostDirectAllowlist (2.92s)
+=== RUN   TestHostBaselineWailsBindings
+--- PASS: TestHostBaselineWailsBindings (0.02s)
+=== RUN   TestHostBaselineEmitSites
+--- PASS: TestHostBaselineEmitSites (0.11s)
+=== RUN   TestHostBaselineManifestsListTheSameBindings
+--- PASS: TestHostBaselineManifestsListTheSameBindings (0.05s)
+=== RUN   TestR4AppBoundaryEnforcesDeleteRemoveBinding
+--- PASS: TestR4AppBoundaryEnforcesDeleteRemoveBinding (0.31s)
+=== RUN   TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession
+    z_sol_r4_creation_test.go:22: create returned id=""; list after error has 0 sessions; model requests=0; create error=worktree requires a git repository: fatal: not a git repository (or any of the parent directories): .git
+--- PASS: TestReviewWorktreeCreationFailureDoesNotLeaveAHiddenSession (0.17s)
+=== RUN   TestSolR2_NewOwnerResourcesSurviveOldCleanup
+    z_sol_r4_ownership_test.go:37: new generation B published; registered B Hub and PTY before old cleanup; stream kept=true resize=<nil> model requests=0
+--- PASS: TestSolR2_NewOwnerResourcesSurviveOldCleanup (0.25s)
+=== RUN   TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity
+    z_sol_r4_ownership_test.go:58: returned persisted ID; one authoritative row; worktreeError present; zero model requests
+--- PASS: TestSolR2_RealGitAttachFailureReturnsOneCreatedIdentity (0.26s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	6.553s
+=== RUN   TestReopenAppliesTheDebugSettingOnlyWithoutARun
+--- PASS: TestReopenAppliesTheDebugSettingOnlyWithoutARun (1.05s)
+=== RUN   TestHostDeleteRefusesWithoutGrantAndNeverFallsBack
+--- PASS: TestHostDeleteRefusesWithoutGrantAndNeverFallsBack (0.87s)
+=== RUN   TestHubStreamStopsAtARequiredUnknownEvent
+--- PASS: TestHubStreamStopsAtARequiredUnknownEvent (0.20s)
+=== RUN   TestHostEventCursorOfAnotherFilterIsAReset
+--- PASS: TestHostEventCursorOfAnotherFilterIsAReset (0.16s)
+=== RUN   TestHostEventsHistoryIsCoresHistory
+--- PASS: TestHostEventsHistoryIsCoresHistory (0.16s)
+=== RUN   TestHostEventsHistoryRefusesANewerEventSchema
+--- PASS: TestHostEventsHistoryRefusesANewerEventSchema (0.00s)
+=== RUN   TestHostDeleteStaleDiscardAndRedelete
+--- PASS: TestHostDeleteStaleDiscardAndRedelete (1.08s)
+=== RUN   TestHostEventsHistoryIsScopedToTheSession
+--- PASS: TestHostEventsHistoryIsScopedToTheSession (0.16s)
+=== RUN   TestR3A4_DebugRebuildDoesNotKillActiveHubHandoff
+--- PASS: TestR3A4_DebugRebuildDoesNotKillActiveHubHandoff (0.23s)
+=== RUN   TestR4DeleteRemoveRejectsStaleWorkspaceSameSessionID
+--- PASS: TestR4DeleteRemoveRejectsStaleWorkspaceSameSessionID (0.86s)
+=== RUN   TestR4DeleteRemoveRejectsABAGenerationMismatch
+--- PASS: TestR4DeleteRemoveRejectsABAGenerationMismatch (0.41s)
+=== RUN   TestR4DeleteRemoveRejectsCheckoutDriftAndOperationMismatch
+--- PASS: TestR4DeleteRemoveRejectsCheckoutDriftAndOperationMismatch (0.72s)
+=== RUN   TestWorktreeCleanupOutcomes
+=== RUN   TestWorktreeCleanupOutcomes/clean_worktree_is_removed
+=== RUN   TestWorktreeCleanupOutcomes/dirty_refuses,_keep_branch_refuses,_inspected_discard_removes
+=== RUN   TestWorktreeCleanupOutcomes/a_discard_of_changed_work_is_stale
+=== RUN   TestWorktreeCleanupOutcomes/unapplied_commits_refuse;_keep_branch_keeps_them
+=== RUN   TestWorktreeCleanupOutcomes/ignored_local_files_refuse_the_default
+=== RUN   TestWorktreeCleanupOutcomes/uncertain_ownership_is_retained_only
+=== RUN   TestWorktreeCleanupOutcomes/missing_directory_is_diagnosed_and_detachable
+=== RUN   TestWorktreeCleanupOutcomes/delete_session_is_a_different_operation
+--- PASS: TestWorktreeCleanupOutcomes (4.35s)
+    --- PASS: TestWorktreeCleanupOutcomes/clean_worktree_is_removed (0.44s)
+    --- PASS: TestWorktreeCleanupOutcomes/dirty_refuses,_keep_branch_refuses,_inspected_discard_removes (0.62s)
+    --- PASS: TestWorktreeCleanupOutcomes/a_discard_of_changed_work_is_stale (0.61s)
+    --- PASS: TestWorktreeCleanupOutcomes/unapplied_commits_refuse;_keep_branch_keeps_them (0.42s)
+    --- PASS: TestWorktreeCleanupOutcomes/ignored_local_files_refuse_the_default (0.50s)
+    --- PASS: TestWorktreeCleanupOutcomes/uncertain_ownership_is_retained_only (0.32s)
+    --- PASS: TestWorktreeCleanupOutcomes/missing_directory_is_diagnosed_and_detachable (0.38s)
+    --- PASS: TestWorktreeCleanupOutcomes/delete_session_is_a_different_operation (0.67s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	12.223s
+
+EXIT=0

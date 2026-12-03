@@ -1,0 +1,12 @@
+Desktop 21904818ac0744692dc7589853943030f40f1e48 e7e058cd2568045eac726d9f9d961bf4df64efe8
+Core 9ccc20075de0f07d472e2d250348a4cb66df616c e593758203bd14fa50c567178dd4fd956f8f8f9b
+21904818ac0744692dc7589853943030f40f1e48	refs/heads/feat/desktop-2.0-hb-s08-remediation-r4-neon
+21904818 docs(desktop): record HB-S08 Round 4 remediation (§4.23) and mark DT04-CR-18 P1 Core blocker
+65127e07 fix(desktop): bind DeleteSession and RemoveSessionWorktree end-to-end to workspace, generation, checkout, operation, and inspection token (R3-SOL-07)
+3ec50c39 fix(desktop): prevent premature tombstone eviction on stale live and capacity overflow (R3-SOL-06)
+f29fdd18 fix(desktop): preserve history cursor on transient errors and isolate steer dedup (R3-SOL-04, R3-SOL-05)
+640bb9fc fix(desktop): isolate per-domain thread slices and gate/draft/event ownership (R3-SOL-02, O1/O2)
+94a259f7 fix(hub): require proven event progress to reset reconnect budget, bound consecutive resyncs, and scope budget to workspace generation (R3-SOL-01)
+Implementer SHA-256: 513 pass, 0 fail
+Manifest file set matches
+00-baseline-sol-r3-probes-red.log 

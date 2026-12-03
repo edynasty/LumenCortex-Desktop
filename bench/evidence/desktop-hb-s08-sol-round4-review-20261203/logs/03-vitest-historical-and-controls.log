@@ -1,0 +1,18 @@
+Desktop 21904818ac0744692dc7589853943030f40f1e48; node v24.20.0; Vitest vitest/4.1.11 darwin-arm64 node-v24.20.0
+8b71ec6958e952237d565fb5cefe0de15e8a55c952042707073c72b8744feca1  test-results/frontend-state.review.test.ts
+c3fa3db39bfd434c6850a8fcff1097def6c2e130cbade30097c412984a467286  test-results/state-round2.review.test.ts
+512884c2fe1c372caf94b8ab1a39e10f5548c3eac713f4fa759e39e7115c9ea1  test-results/reconnect-reset.review.test.ts
+7bfdc2f4e0ec374b0dcabd99d1c7de9bda05ea274b690f7db3ebeea491b9a423  test-results/round3-boundaries.review.test.ts
+
+vi run --maxWorkers=4 <historical> and scoped Round 4 controls
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-sol-round4/frontend
+
+
+ Test Files  14 passed (14)
+      Tests  67 passed (67)
+   Start at  12:30:13
+   Duration  2.31s (transform 730ms, setup 508ms, import 1.78s, tests 2.12s, environment 3.07s)
+
+
+EXIT=0

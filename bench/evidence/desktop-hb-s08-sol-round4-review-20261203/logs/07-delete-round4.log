@@ -1,0 +1,9 @@
+go test -overlay=… -race -v -count=1 -run ^TestSolR4BoundDelete ./internal/backend
+=== RUN   TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch
+    z_sol_r4_delete_test.go:30: changed checkout: want stale before dispatch, got err=PERMISSION_DENIED: capability sessions.delete.v1 is not granted dispatch=1
+--- FAIL: TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch (0.50s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	1.484s
+FAIL
+
+EXIT=1
