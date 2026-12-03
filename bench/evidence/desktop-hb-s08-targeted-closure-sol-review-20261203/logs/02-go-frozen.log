@@ -1,0 +1,141 @@
+Desktop 5fdc0525262153ba3ccf74745d5287a61cfe3b41 6a4184556bcfd6e448f7c25203a62e76b0c64359
+Core 9ccc20075de0f07d472e2d250348a4cb66df616c e593758203bd14fa50c567178dd4fd956f8f8f9b
+1d705866d012fbfe1afb22ad2727a258fb8f6a5efda6ae197b58a71d27df1a86  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.2ClAA5vUr4/delete-round4.review.go.txt
+a03308851bce14706babc844964bf48e982241bbdfbf02cc827fdd55406f46af  /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.2ClAA5vUr4/opus-r5-delete-keepbranch-drift.review.go.txt
++ go test -race -count=1 -v -timeout=45s -run '^Test(R5Delete|R5RefusesOperation|R4DeleteRemove)' ./internal/backend
+=== RUN   TestR4DeleteRemoveRejectsStaleWorkspaceSameSessionID
+--- PASS: TestR4DeleteRemoveRejectsStaleWorkspaceSameSessionID (1.11s)
+=== RUN   TestR4DeleteRemoveRejectsABAGenerationMismatch
+--- PASS: TestR4DeleteRemoveRejectsABAGenerationMismatch (0.58s)
+=== RUN   TestR4DeleteRemoveRejectsCheckoutDriftAndOperationMismatch
+--- PASS: TestR4DeleteRemoveRejectsCheckoutDriftAndOperationMismatch (0.85s)
+=== RUN   TestR5DeleteRereadMatrixKeepBranch
+=== RUN   TestR5DeleteRereadMatrixKeepBranch/untracked_file
+=== RUN   TestR5DeleteRereadMatrixKeepBranch/tracked_file_modified
+=== RUN   TestR5DeleteRereadMatrixKeepBranch/HEAD_moved
+=== RUN   TestR5DeleteRereadMatrixKeepBranch/checkout_moved,_branch_unchanged
+--- PASS: TestR5DeleteRereadMatrixKeepBranch (2.98s)
+    --- PASS: TestR5DeleteRereadMatrixKeepBranch/untracked_file (0.76s)
+    --- PASS: TestR5DeleteRereadMatrixKeepBranch/tracked_file_modified (0.73s)
+    --- PASS: TestR5DeleteRereadMatrixKeepBranch/HEAD_moved (0.77s)
+    --- PASS: TestR5DeleteRereadMatrixKeepBranch/checkout_moved,_branch_unchanged (0.72s)
+=== RUN   TestR5DeleteRereadMatrixDefaultCleanup
+--- PASS: TestR5DeleteRereadMatrixDefaultCleanup (1.51s)
+=== RUN   TestR5DeleteRereadMatrixDiscard
+--- PASS: TestR5DeleteRereadMatrixDiscard (1.47s)
+=== RUN   TestR5DeleteRereadMatrixLocalToWorktree
+--- PASS: TestR5DeleteRereadMatrixLocalToWorktree (0.53s)
+=== RUN   TestR5DeleteRereadMatrixWorktreeToLocal
+--- PASS: TestR5DeleteRereadMatrixWorktreeToLocal (0.75s)
+=== RUN   TestR5DeleteRereadMatrixGrantRevokedAndEveryDeleteNeedsItsOwnRead
+--- PASS: TestR5DeleteRereadMatrixGrantRevokedAndEveryDeleteNeedsItsOwnRead (1.44s)
+=== RUN   TestR5DeleteRefusesIgnoredFileSeenByRereadBeforeDispatch
+--- PASS: TestR5DeleteRefusesIgnoredFileSeenByRereadBeforeDispatch (1.13s)
+=== RUN   TestR5DeleteKeepBranchAfterUnchangedRereadRemovesCheckoutAndKeepsBranch
+--- PASS: TestR5DeleteKeepBranchAfterUnchangedRereadRemovesCheckoutAndKeepsBranch (1.21s)
+=== RUN   TestR5DeleteRefusesConfirmationWithoutReread
+--- PASS: TestR5DeleteRefusesConfirmationWithoutReread (0.63s)
+=== RUN   TestR5DeleteRereadMustStartAfterTheConfirmationWasIssued
+--- PASS: TestR5DeleteRereadMustStartAfterTheConfirmationWasIssued (0.92s)
+=== RUN   TestR5DeleteRefusesChangedCheckoutBeforeDispatch
+--- PASS: TestR5DeleteRefusesChangedCheckoutBeforeDispatch (0.71s)
+=== RUN   TestR5DeleteRefusesDiscardForNonOwnerBeforeDispatch
+--- PASS: TestR5DeleteRefusesDiscardForNonOwnerBeforeDispatch (0.65s)
+=== RUN   TestR5DeleteRefusesDiscardDigestNotFromInspectionBeforeDispatch
+--- PASS: TestR5DeleteRefusesDiscardDigestNotFromInspectionBeforeDispatch (0.60s)
+=== RUN   TestR5DeleteRequiresInspectedHeadAndDigestForOwnerRemoval
+--- PASS: TestR5DeleteRequiresInspectedHeadAndDigestForOwnerRemoval (1.21s)
+=== RUN   TestR5DeleteRefusesWorktreeToLocalDriftBeforeDispatch
+--- PASS: TestR5DeleteRefusesWorktreeToLocalDriftBeforeDispatch (0.74s)
+=== RUN   TestR5RefusesOperationMismatchBeforeDispatch
+--- PASS: TestR5RefusesOperationMismatchBeforeDispatch (0.85s)
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_on_the_inspected_branch
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_re-bound_to_another_branch
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_unprovable
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_missing_from_the_inspection
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/local_target_stays_local
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/local_target_became_a_worktree
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/worktree_target_became_local
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_changed
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_unprovable_is_non-destructive
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/runtime_unprovable
+=== RUN   TestR5DeleteRuntimeDriftComparesHostBranch/unknown_runtime_kind
+--- PASS: TestR5DeleteRuntimeDriftComparesHostBranch (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_on_the_inspected_branch (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_re-bound_to_another_branch (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_unprovable (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/owner_branch_missing_from_the_inspection (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/local_target_stays_local (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/local_target_became_a_worktree (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/worktree_target_became_local (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_changed (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/borrower_branch_unprovable_is_non-destructive (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/runtime_unprovable (0.00s)
+    --- PASS: TestR5DeleteRuntimeDriftComparesHostBranch/unknown_runtime_kind (0.00s)
+=== RUN   TestR5DeleteRefusesHostBranchNotNamedByInspectionBeforeDispatch
+--- PASS: TestR5DeleteRefusesHostBranchNotNamedByInspectionBeforeDispatch (1.27s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	22.729s
++ matrix=0
++ go test -overlay=/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.2ClAA5vUr4/overlay.json -race -count=1 -v -timeout=35s -run '^TestOpus' ./internal/backend
+=== RUN   TestOpusR5DeleteKeepBranchIgnoredFileAfterInspection
+    sol_review_opus_test.go:65: observable before dispatch: statusDigest changed=true ignored=[.env] head same=true path same=true
+    sol_review_opus_test.go:70: delete outcome: err=<nil> refusal=&{Code:stale Message:delete/remove target no longer matches active workspace or inspected checkout: the confirmed inspection was not read again before the delete Inspection:<nil> Dependents:[]} result=<nil> dispatch=0
+    sol_review_opus_test.go:71: after delete: checkout exists=true .env exists=true branch kept=true
+--- PASS: TestOpusR5DeleteKeepBranchIgnoredFileAfterInspection (0.87s)
+=== RUN   TestOpusR5RemoveKeepBranchIgnoredFileAfterInspection
+    sol_review_opus_test.go:84: remove outcome: err=<nil> refusal=&{Code:stale Message:delete/remove target no longer matches active workspace or inspected checkout: checkout status changed after inspection Inspection:<nil> Dependents:[]} result=<nil> dispatch=0 .env exists=true
+--- PASS: TestOpusR5RemoveKeepBranchIgnoredFileAfterInspection (0.99s)
+=== RUN   TestOpusR5DeleteDefaultIgnoredFileAfterInspectionIsRefusedByCore
+    sol_review_opus_test.go:107: default delete outcome: err=<nil> refusal=&{Code:stale Message:delete/remove target no longer matches active workspace or inspected checkout: the confirmed inspection was not read again before the delete Inspection:<nil> Dependents:[]} result=<nil> dispatch=0 .env exists=true
+--- PASS: TestOpusR5DeleteDefaultIgnoredFileAfterInspectionIsRefusedByCore (0.59s)
+=== RUN   TestOpusR5DeleteKeepBranchUntrackedFileAfterInspectionIsRefusedByCore
+    sol_review_opus_test.go:122: untracked delete outcome: err=<nil> refusal=&{Code:stale Message:delete/remove target no longer matches active workspace or inspected checkout: the confirmed inspection was not read again before the delete Inspection:<nil> Dependents:[]} result=<nil> dispatch=0 draft exists=true
+--- PASS: TestOpusR5DeleteKeepBranchUntrackedFileAfterInspectionIsRefusedByCore (0.60s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop/internal/backend	4.619s
++ original=0
++ go test -overlay=/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.2ClAA5vUr4/overlay.json -race -count=1 -v -timeout=20s -run '^TestSolR4BoundDelete' ./internal/backend
+=== RUN   TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch
+    sol_review_r4_test.go:30: changed checkout: want stale before dispatch, got err=<nil> dispatch=0
+    sol_review_r4_test.go:37: current target reaches granted boundary exactly once: outcome={Result:<nil> Refusal:0xc0002461c0} err=<nil> dispatch=0
+--- FAIL: TestSolR4BoundDeleteRefusesChangedCheckoutBeforeDispatch (0.70s)
+FAIL
+FAIL	github.com/edynasty/LumenCortex-Desktop/internal/backend	1.111s
+FAIL
++ r4=1
++ go test -count=1 -v -timeout=30s -run '^Test(HostBaseline|HostDirectAllowlist|R4AppBoundary|R5AppRefuses)' .
+=== RUN   TestHostDirectAllowlist
+--- PASS: TestHostDirectAllowlist (2.08s)
+=== RUN   TestHostBaseline_WS01_OpenWorkspaceState
+--- PASS: TestHostBaseline_WS01_OpenWorkspaceState (0.16s)
+=== RUN   TestHostBaseline_SES01_SessionCreateListReadPatch
+--- PASS: TestHostBaseline_SES01_SessionCreateListReadPatch (0.18s)
+=== RUN   TestHostBaseline_SES02_RunEventsAndReply
+--- PASS: TestHostBaseline_SES02_RunEventsAndReply (0.19s)
+=== RUN   TestHostBaseline_SES03_CancelInterrupts
+--- PASS: TestHostBaseline_SES03_CancelInterrupts (0.17s)
+=== RUN   TestHostBaseline_SES04_ResumeInANewApp
+--- PASS: TestHostBaseline_SES04_ResumeInANewApp (0.26s)
+=== RUN   TestHostBaseline_LIFE01_ProjectSwitchStopsTheRun
+--- PASS: TestHostBaseline_LIFE01_ProjectSwitchStopsTheRun (0.25s)
+=== RUN   TestHostBaseline_LIFE02_ShutdownStopsTheRun
+--- PASS: TestHostBaseline_LIFE02_ShutdownStopsTheRun (0.29s)
+=== RUN   TestHostBaselineWailsBindings
+--- PASS: TestHostBaselineWailsBindings (0.01s)
+=== RUN   TestHostBaselineEmitSites
+--- PASS: TestHostBaselineEmitSites (0.01s)
+=== RUN   TestHostBaselineManifestsListTheSameBindings
+--- PASS: TestHostBaselineManifestsListTheSameBindings (0.00s)
+=== RUN   TestR4AppBoundaryEnforcesDeleteRemoveBinding
+--- PASS: TestR4AppBoundaryEnforcesDeleteRemoveBinding (0.24s)
+=== RUN   TestR5AppRefusesOwnerRemovalWithoutInspectedIdentity
+--- PASS: TestR5AppRefusesOwnerRemovalWithoutInspectedIdentity (0.97s)
+=== RUN   TestR5AppRefusesDiscardForLocalSession
+--- PASS: TestR5AppRefusesDiscardForLocalSession (0.30s)
+PASS
+ok  	github.com/edynasty/LumenCortex-Desktop	5.680s
++ host=0
++ set +x
+MATRIX_EXIT=0 OPUS_EXIT=0 R4_EXIT=1 HOST_EXIT=0

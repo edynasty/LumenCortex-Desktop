@@ -1,0 +1,45 @@
+Desktop 5fdc0525262153ba3ccf74745d5287a61cfe3b41 6a4184556bcfd6e448f7c25203a62e76b0c64359
+v24.20.0
+1767225601123 1767225601123
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-sol/frontend
+
+ × test-results/a01-row-time.review.test.tsx > late authoritative State does not get an older thread row overlaid: same millisecond 79ms
+   → expected { id: 's1', goal: 'g', …(3) } to deeply equal { id: 's1', goal: 'g', …(3) }
+ ✓ test-results/a01-row-time.review.test.tsx > late authoritative State does not get an older thread row overlaid: different millisecond (control) 74ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/a01-row-time.review.test.tsx > late authoritative State does not get an older thread row overlaid: same millisecond
+AssertionError: expected { id: 's1', goal: 'g', …(3) } to deeply equal { id: 's1', goal: 'g', …(3) }
+
+- Expected
++ Received
+
+  {
+    "createdAt": "2026-01-01T00:00:00Z",
+    "goal": "g",
+    "id": "s1",
+-   "status": "running",
+-   "updatedAt": "2026-01-01T00:00:01.1239Z",
++   "status": "interrupted",
++   "updatedAt": "2026-01-01T00:00:01.1231Z",
+  }
+
+ ❯ test-results/a01-row-time.review.test.tsx:47:49
+     45|   await act(async () => { incoming.resolve(restarted); expect(await re…
+     46|   expect(result.current.ctrl.state.activeRuns.map((r) => r.runId)).toE…
+     47|   expect(result.current.ctrl.state.sessions[0]).toEqual(later);
+       |                                                 ^
+     48| });
+     49|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  21:00:10
+   Duration  2.50s (transform 290ms, setup 253ms, import 330ms, tests 155ms, environment 1.51s)
+
+VITEST_EXIT=1

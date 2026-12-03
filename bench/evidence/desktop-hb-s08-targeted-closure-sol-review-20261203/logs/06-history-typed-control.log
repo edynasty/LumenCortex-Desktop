@@ -1,0 +1,26 @@
+Desktop 5fdc0525262153ba3ccf74745d5287a61cfe3b41 6a4184556bcfd6e448f7c25203a62e76b0c64359
++ cd frontend
++ ./node_modules/.bin/vitest run --reporter=verbose src/components/timeline/useAgentHub.r5.stream.test.ts src/components/timeline/useAgentHub.r3.test.ts
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-sol/frontend
+
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B1 — a discarded replay never renews the reconnect budget > consumes the budget to exhaustion while every restart resumes the applied cursor 47ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B1 — a discarded replay never renews the reconnect budget > renews the budget for an event the consumer newly applied 16ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B2/B3 — the stable Host code classifies a failed history read > retries a transient refusal from the same cursor and fails closed on a terminal one 7ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B4 — a failed page keeps its pinned cursor > retries the failed page before a newer live notice's cursor, then continues the chain 9ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B4 — a failed page keeps its pinned cursor > bounds automatic transient retries of the pinned page and resumes it on manual refresh 16ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B3 — stream token and remount safety > advances event progress only for a page completed without a newer notice 2ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B3 — stream token and remount safety > never stops the stream a newer mount owns 2ms
+ ✓ src/components/timeline/useAgentHub.r5.stream.test.ts > R5-B3 — stream token and remount safety > starts a remount fresh and ignores a previous mount's notices and cursor 2ms
+ ✓ src/components/timeline/useAgentHub.r3.test.ts > R3 Workpack B — Bounded Reconnect, Idempotency, Fail-Closed History, Pagination, and WorkerMessage ACK > stops automatic subscribe retries after budget exhaustion while preserving view, and allows explicit reconnect 58ms
+ ✓ src/components/timeline/useAgentHub.r3.test.ts > R3 Workpack B — Bounded Reconnect, Idempotency, Fail-Closed History, Pagination, and WorkerMessage ACK > resets retry budget after healthy open and on rootSessionId switch 25ms
+ ✓ src/components/timeline/useAgentHub.r3.test.ts > R3 Workpack B — Bounded Reconnect, Idempotency, Fail-Closed History, Pagination, and WorkerMessage ACK > deduplicates identical durable steer.applied across History -> Live, Live -> History, duplicate Live, and post-reset replay 13ms
+ ✓ src/components/timeline/useAgentHub.r3.test.ts > R3 Workpack B — Bounded Reconnect, Idempotency, Fail-Closed History, Pagination, and WorkerMessage ACK > fails closed without advancing cursor when eventsHistory rejects an unsupported event page 18ms
+ ✓ src/components/timeline/useAgentHub.r3.test.ts > R3 Workpack B — Bounded Reconnect, Idempotency, Fail-Closed History, Pagination, and WorkerMessage ACK > preserves cursor past the 5-page batch cap and continues reading remaining history pages 5ms
+ ✓ src/components/timeline/useAgentHub.r3.test.ts > R3 Workpack B — Bounded Reconnect, Idempotency, Fail-Closed History, Pagination, and WorkerMessage ACK > refreshes unacked WorkerMessage delivery state (queued -> delivered -> acked) without changing seq 3ms
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  21:01:11
+   Duration  1.33s (transform 510ms, setup 142ms, import 776ms, tests 226ms, environment 1.15s)
+

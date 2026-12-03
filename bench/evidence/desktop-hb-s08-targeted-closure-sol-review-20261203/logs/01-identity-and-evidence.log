@@ -1,0 +1,96 @@
+Review candidate 5fdc0525262153ba3ccf74745d5287a61cfe3b41 6a4184556bcfd6e448f7c25203a62e76b0c64359
+Author evidence 986645c53e3c25a2859a03aa50a68f1870cfae38 f77f2c3e5a9181ab5b18830baf880f1a66f56b18; parent 5fdc0525262153ba3ccf74745d5287a61cfe3b41
+Core 9ccc20075de0f07d472e2d250348a4cb66df616c e593758203bd14fa50c567178dd4fd956f8f8f9b
+ .../host-integration/DT04_IMPLEMENTATION_RECORD.md |  13 +
+ .../host-integration/direct-allowlist.json         |   2 +-
+ .../app/hooks/useWorkspaceController.a01.test.ts   |  69 ++++
+ frontend/src/app/hooks/useWorkspaceController.ts   |  66 +++-
+ .../app/hooks/useWorkspaceProjection.r5.test.ts    |   5 +-
+ .../hooks/workspaceCommit.a01.composition.test.tsx | 366 +++++++++++++++++++++
+ .../worktree/WorktreeCleanupDialog.sr04.test.tsx   |   3 +-
+ .../worktree/WorktreeCleanupDialog.test.tsx        |  60 +++-
+ .../components/worktree/WorktreeCleanupDialog.tsx  |  12 +
+ internal/backend/r4_delete_binding_test.go         |   7 +
+ internal/backend/r5_delete_reread_matrix_test.go   | 224 +++++++++++++
+ internal/backend/r5_delete_reread_test.go          | 134 ++++++++
+ .../backend/r5_worktree_target_binding_test.go     |  15 +-
+ internal/backend/worktree.go                       |  97 +++++-
+ r4_delete_binding_app_test.go                      |   3 +
+ r5_worktree_target_app_test.go                     |   3 +
+ 16 files changed, 1051 insertions(+), 28 deletions(-)
+986645c53e3c25a2859a03aa50a68f1870cfae38	refs/heads/feat/desktop-2.0-hb-s08-targeted-closure-opus
+CORE_CR19_SUPPLEMENTAL_EVIDENCE.md: OK
+FINDING_DISPOSITION.md: OK
+INDEPENDENT_REVIEW_HANDOFF.md: OK
+REMEDIATION_REPORT.md: OK
+VALIDATION_RESULTS.md: OK
+logs/01-baseline-975a1a51-repro.log: OK
+logs/02-go-after-fix.log: OK
+logs/03-frontend-after-fix.log: OK
+logs/04-core-cr19-residual-window.log: OK
+logs/05-pulseinbox-flake.log: OK
+logs/06-go-unified.log: OK
+logs/07-go-original-probes.log: OK
+logs/08-frontend-unified.log: OK
+logs/09-a01-matrix-red-green.log: OK
+logs/10-call-map.log: OK
+logs/11-candidate-identity.log: OK
+probes/opus-original/opus-r5-delete-keepbranch-drift.review.go.txt: OK
+probes/opus-original/opus-r5-workspace-commit.review.test.tsx: OK
+probes/opus-tc-cr19-residual-window.review.go.txt: OK
+probes/original/app-round2.go.txt: OK
+probes/original/creation.review.go.txt: OK
+probes/original/delete-round4.review.go.txt: OK
+probes/original/frontend-state.review.test.ts: OK
+probes/original/hub-round4.review.test.ts: OK
+probes/original/projection-round4.review.test.tsx: OK
+probes/original/reconnect-reset.review.test.ts: OK
+probes/original/round3-boundaries.review.test.ts: OK
+probes/original/state-round2.review.test.ts: OK
+28 SHA256SUMS
+--- logs/06-go-unified.log
+--- PASS: TestR5RefusesOperationMismatchBeforeDispatch (0.67s)
+--- PASS: TestR5DeleteRuntimeDriftComparesHostBranch (0.00s)
+--- PASS: TestR5DeleteRefusesHostBranchNotNamedByInspectionBeforeDispatch (0.70s)
+--- PASS: TestSR06_WorktreePreflightRejectsInvalidRepoOrRefBeforeWritingSession (0.78s)
+--- PASS: TestSR06_PostWriteAttachWorktreeFailureReturnsPersistedSessionAndProvisionError (0.41s)
+--- PASS: TestWorktreeCleanupOutcomes (5.77s)
+--- PASS: TestDesktopWorktreeRuntimeLifecycle (1.24s)
+PASS
+BACKEND_EXIT=0
+--- logs/07-go-original-probes.log
+R4_DELETE_EXIT=1
+--- PASS: TestOpusR5DeleteKeepBranchIgnoredFileAfterInspection (0.80s)
+--- PASS: TestOpusR5RemoveKeepBranchIgnoredFileAfterInspection (0.85s)
+--- PASS: TestOpusR5DeleteDefaultIgnoredFileAfterInspectionIsRefusedByCore (0.63s)
+--- PASS: TestOpusR5DeleteKeepBranchUntrackedFileAfterInspectionIsRefusedByCore (0.69s)
+PASS
+D01_EXIT=0
+--- FAIL: TestOpusTCResidualWindowAfterRereadIsCoreCR19 (1.57s)
+CR19_RESIDUAL_EXIT=1
+--- logs/08-frontend-unified.log
+TSC_EXIT=0
+      Tests  747 passed (747)
+SUITE_EXIT=0
+      Tests  3 passed (3)
+A01_EXIT=0
+      Tests  15 passed (15)
+HIST_TS_EXIT=0
+      Tests  1 failed | 10 passed (11)
+R4_TS_EXIT=1
+--- logs/09-a01-matrix-red-green.log
+      Tests  13 passed (13)
+GREEN_EXIT=0
+      Tests  3 failed | 10 passed (13)
+RED_EXIT=1
+--- logs/10-call-map.log
+193 bindings, 17 without a production caller: AcquireWriteLease, AttachProgramDebug, ControlProgramDebug, CreateSessionWithContext, DeleteMCPConfig, GetEditDiff, GetEditSnapshot, GetExecutionTimeline, GetFileRevision, GetMCPConfigs, GetRunSnapshot, GetWorkerTree, QueryRuntimeEvents, RecentMessages, ReleaseWriteLease, SaveExecutionNotebook, SaveMCPConfig
+GEN_EXIT=0
+CALLMAP_DIFF_EXIT=0
+bindings in call map: 193
+--- logs/11-candidate-identity.log
+5fdc0525262153ba3ccf74745d5287a61cfe3b41
+5fdc0525 docs(desktop): record the per-Delete re-read and the A01 composition matrix (§4.25)
+NON_EVIDENCE_PATHS=0
+193 bindings, 17 without a production caller: AcquireWriteLease, AttachProgramDebug, ControlProgramDebug, CreateSessionWithContext, DeleteMCPConfig, GetEditDiff, GetEditSnapshot, GetExecutionTimeline, GetFileRevision, GetMCPConfigs, GetRunSnapshot, GetWorkerTree, QueryRuntimeEvents, RecentMessages, ReleaseWriteLease, SaveExecutionNotebook, SaveMCPConfig
+not reached by the bridge: -

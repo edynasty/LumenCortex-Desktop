@@ -1,0 +1,67 @@
+package backend
+
+import (
+	"context"
+	"testing"
+	"time"
+
+	"github.com/edynasty/LumenCortex/hostapi"
+)
+
+// Same confirmation and same re-read; neither call is authorized to mutate the fixture.
+// Barrier holds the first request after the pre-dispatch gate but before Host authorization.
+func TestSolTCConcurrentDeleteSpendsRereadOnce(t *testing.T) {
+	r, root, session, target, inspection := keepBranchFixture(t)
+	ctx := context.Background()
+	if _, err := r.InspectSessionWorktree(ctx, session.ID); err != nil {
+		t.Fatal(err)
+	}
+	r.host.embedded.SetGrants([]string{hostapi.CapSessionsRead})
+	dispatched := newDispatchCounter(r)
+	count := r.deleteDispatchHook
+	entered, release := make(chan struct{}), make(chan struct{})
+	defer close(release)
+	r.deleteDispatchHook = func(op, workspace string, gen uint64, id string) {
+		count(op, workspace, gen, id)
+		select {
+		case <-entered:
+			return
+		default:
+			close(entered)
+			<-release
+		}
+	}
+	type reply struct { out DeleteSessionOutcome; err error }
+	call := func() <-chan reply {
+		result := make(chan reply, 1)
+		go func() { out, err := r.DeleteSessionBound(ctx, session.ID, keepBranchDelete(inspection)); result <- reply{out, err} }()
+		return result
+	}
+	first := call()
+	select {
+	case <-entered:
+	case <-time.After(5*time.Second):
+		t.Fatal("first Delete did not reach pre-Host barrier")
+	}
+	select {
+	case second := <-call():
+		wantStale(t, "concurrent duplicate", second.out.Refusal, second.out.Result != nil, second.err)
+	case <-time.After(5*time.Second):
+		t.Fatal("second Delete did not return before first left pre-Host barrier")
+	}
+	// Let the Host perform the actual authorization, not just the dispatch counter.
+	release <- struct{}{}
+	select {
+	case got := <-first:
+		if hostCode(got.err) != hostapi.CodePermissionDenied || got.out.Result != nil || got.out.Refusal != nil {
+			t.Fatalf("first Delete outcome=%+v err=%v", got.out, got.err)
+		}
+	case <-time.After(5*time.Second):
+		t.Fatal("first Delete did not complete")
+	}
+	if dispatched.Load() != 1 || !exists(target.Path) || !hasBranch(root, target.Branch) {
+		t.Fatalf("dispatches=%d checkout=%v branch=%v", dispatched.Load(), exists(target.Path), hasBranch(root, target.Branch))
+	}
+	if _, err := r.GetSession(ctx, session.ID); err != nil { t.Fatal(err) }
+	t.Log("concurrent duplicate: typed stale, zero additional dispatch; first dispatch: Host PERMISSION_DENIED; fixture retained")
+}

@@ -1,0 +1,291 @@
+5fdc0525262153ba3ccf74745d5287a61cfe3b41 6a4184556bcfd6e448f7c25203a62e76b0c64359
+v24.20.0
+0cfe6d041b66dcd2467050fda4517e21a5c28f7549c7f88ef60595403f506f90  frontend/package-lock.json
+794c651969f057a164f03ba06451dd02e06b8500552b03daf9bf873eb55852ac  frontend/src/app/hooks/workspaceCommit.a01.composition.test.tsx
+0f6e6bae06ebe961db887a970ee11b299320c2ff1548162e1ade6bdb6d35cc3e  frontend/test-results/hub-round4.review.test.ts
+12cc630b60986ed2183b54f6af3bb2768e42619a8505ff95343807b464261c9e  frontend/test-results/opus-r5-workspace-commit.review.test.tsx
+12afe28a18268727c1ca7c4bde4a81c3b5ac852b7daccbb11bfdc3221dc2653d  frontend/test-results/projection-round4.review.test.tsx
++ cd frontend
++ ./node_modules/.bin/vitest run --reporter=verbose src/app/hooks/workspaceCommit.a01.composition.test.tsx src/app/hooks/useWorkspaceController.a01.test.ts src/app/hooks/useWorkspaceProjection.r5.test.ts src/components/worktree/WorktreeCleanupDialog.test.tsx src/components/worktree/WorktreeCleanupDialog.sr04.test.tsx src/components/worktree/r4_delete_binding.test.tsx
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-sol/frontend
+
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > installs a snapshot that completes after a newer one-row patch, with the patch applied on top
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > installs a snapshot that completes after a newer one-row patch, with the patch applied on top 72ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > never replaces a session row with one Core reports as older, in either completion order
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > keeps at most 64 patches to apply again; an older snapshot is rejected rather than installed without one
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > never replaces a session row with one Core reports as older, in either completion order 57ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > keeps at most 64 patches to apply again; an older snapshot is rejected rather than installed without one 54ms
+ ✓ src/app/hooks/useWorkspaceProjection.r5.test.ts > rejects reverse-order refreshes and queued events from the old owner even when the session id is reused 64ms
+ ✓ src/app/hooks/useWorkspaceProjection.r5.test.ts > accepts only post-delete live and fetched projections when both old reads complete late 109ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.test.tsx > WorktreeCleanupDialog > shows what would be lost and offers no safe removal over uncommitted changes 72ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.sr04.test.tsx > SR-04: WorktreeCleanupDialog operation identity and post-close committed mutation cleanup > isolates state and re-inspects when switching from remove to delete on the same session 30ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.sr04.test.tsx > SR-04: WorktreeCleanupDialog operation identity and post-close committed mutation cleanup > still notifies parent owner when a committed deleteSession resolves after the dialog closed 58ms
+ ✓ src/components/worktree/r4_delete_binding.test.tsx > R4 Workpack F (R3-SOL-07) — End-to-end Delete/Remove owner binding > sends full immutable owner binding (workspace, workspaceGeneration, checkoutPath, operation, inspectionToken) on Delete and Remove 99ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.sr04.test.tsx > SR-04: WorktreeCleanupDialog operation identity and post-close committed mutation cleanup > ignores a late refusal after the dialog closed without calling onCompleted or re-inspecting 22ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.sr04.test.tsx > SR-04: WorktreeCleanupDialog operation identity and post-close committed mutation cleanup > suppresses post-close completion if the open workspace switched before deleteSession resolved 17ms
+ ✓ src/components/worktree/r4_delete_binding.test.tsx > R4 Workpack F (R3-SOL-07) — End-to-end Delete/Remove owner binding > refuses to submit Delete/Remove if inspection owner or checkoutPath drifted from the opened target 8ms
+ ✓ src/components/worktree/r4_delete_binding.test.tsx > R4 Workpack F (R3-SOL-07) — End-to-end Delete/Remove owner binding > WorkspaceOverlays forwards workspaceGeneration so A(gen 1) -> B(gen 2) -> A(gen 3) invalidates stale target with zero Host calls 10ms
+ ✓ src/components/worktree/r4_delete_binding.test.tsx > R4 Workpack F (R3-SOL-07) — End-to-end Delete/Remove owner binding > records a committed delete after A→B→A without closing or refreshing the new owner 18ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop shows Core's post-stop state when the thread read completes first, and Continue, Retry and Review are allowed again 86ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.test.tsx > WorktreeCleanupDialog > after a stale refusal, shows Core's fresh state and binds the next discard to it 44ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.test.tsx > WorktreeCleanupDialog > after the Host's generic refusal of a deletion, reads Core's state again and binds the next choice to it 38ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.test.tsx > WorktreeCleanupDialog > never lets a late inspection of the previous session fill another session's dialog 38ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.test.tsx > WorktreeCleanupDialog > reads Core's inspection again before a delete, and deletes nothing when that read fails 26ms
+ ✓ src/components/worktree/WorktreeCleanupDialog.test.tsx > WorktreeCleanupDialog > after a stale refusal of a delete, shows the newly read files and requires a new confirmation 34ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop shows Core's post-stop state when the State read completes first, and Continue, Retry and Review are allowed again 77ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop racing the lifecycle notices: every post-stop State read counts though the thread patch finished first 70ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > two reads of the open thread completing in reverse order never replace Core's newer row with the older one 83ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > an older State read completing after a newer one never brings back the run the newer one ended 74ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > State read succeeds and the thread read fails: the snapshot stands and the failure is shown 61ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > State read fails and the thread read succeeds: the row is patched, no run state is made up, and the next State read settles it 105ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > a confirmed deletion stays applied when a State read issued before it completes before the deletion's own read 105ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > a confirmed deletion stays applied when a State read issued before it completes after the deletion's own read 68ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > A -> B with the same session id: A's late State failure, thread patch and queued notice never touch B 120ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > an ordinary State read answered by another workspace never moves the window's owner; Open does 78ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > A -> B -> A: reads issued under A's first generation never write A's third 83ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > approval: the State read after approve-and-start shows the new run though the thread reads finished first 73ms
+
+ Test Files  6 passed (6)
+      Tests  32 passed (32)
+   Start at  20:56:36
+   Duration  2.35s (transform 1.11s, setup 444ms, import 2.28s, tests 1.96s, environment 3.01s)
+
++ scope=0
++ cd frontend
++ ./node_modules/.bin/vitest run --reporter=verbose test-results/opus-r5-workspace-commit.review.test.tsx
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-sol/frontend
+
+stdout | test-results/opus-r5-workspace-commit.review.test.tsx > Stop: post-stop State reads are not discarded because the thread's one-row patch finished first
+state calls=4; shown status=interrupted activeRuns=[] liveRevision=5
+
+ ✓ test-results/opus-r5-workspace-commit.review.test.tsx > Stop: post-stop State reads are not discarded because the thread's one-row patch finished first 89ms
+stdout | test-results/opus-r5-workspace-commit.review.test.tsx > Stop: reconcileAuthoritative's own State read survives its sibling refreshCurrent finishing first
+minimal: shown status=interrupted activeRuns=[]
+
+ ✓ test-results/opus-r5-workspace-commit.review.test.tsx > Stop: reconcileAuthoritative's own State read survives its sibling refreshCurrent finishing first 60ms
+ ✓ test-results/opus-r5-workspace-commit.review.test.tsx > control: State answering before the thread patch is committed 55ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  20:56:39
+   Duration  842ms (transform 169ms, setup 49ms, import 275ms, tests 205ms, environment 219ms)
+
++ opus=0
++ cd frontend
++ ./node_modules/.bin/vitest run --reporter=verbose test-results/hub-round4.review.test.ts test-results/projection-round4.review.test.tsx
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-sol/frontend
+
+ ✓ test-results/hub-round4.review.test.ts > does not renew the retry budget on a replay already discarded by the consumer 17ms
+ ✓ test-results/hub-round4.review.test.ts > replenishes retry budget after over 30 seconds of healthy idle stream 9ms
+ × test-results/hub-round4.review.test.ts > recognizes the Host NOT_SUPPORTED code with its standard message as terminal 10ms
+   → expected { reads: 6, lost: false } to deeply equal { reads: 1, lost: true }
+ ✓ test-results/hub-round4.review.test.ts > uses the stable Host code instead of the message when recovering a failed read 3ms
+ ✓ test-results/hub-round4.review.test.ts > preserves unidentified steer replay protection across a reset in the same owner 4ms
+ ✓ test-results/hub-round4.review.test.ts > retries the failed history page before proceeding beyond a newer live cursor 3ms
+ ✓ test-results/projection-round4.review.test.tsx > does not roll the current workspace back when a previously started runtime-event read returns late 68ms
+stderr | test-results/projection-round4.review.test.tsx > protects a future late live row when capacity trimmed an apparently inactive tombstone
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-targeted-closure-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/projection-round4.review.test.tsx > protects a future late live row when capacity trimmed an apparently inactive tombstone 58ms
+ ✓ test-results/projection-round4.review.test.tsx > protects a deleted row after an optimistic prune and a complete listing when a pre-delete live read is still in flight 53ms
+ ✓ test-results/projection-round4.review.test.tsx > keeps an invalidated live snapshot hidden while authoritative reload fails 109ms
+ ✓ test-results/projection-round4.review.test.tsx > preserves newer Review draft edits when an earlier send for the same thread completes 104ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test-results/hub-round4.review.test.ts > recognizes the Host NOT_SUPPORTED code with its standard message as terminal
+AssertionError: expected { reads: 6, lost: false } to deeply equal { reads: 1, lost: true }
+
+- Expected
++ Received
+
+  {
+-   "lost": true,
+-   "reads": 1,
++   "lost": false,
++   "reads": 6,
+  }
+
+ ❯ test-results/hub-round4.review.test.ts:93:89
+     91|   m.eventsHistory.mockRejectedValue('NOT_SUPPORTED: the operation or c…
+     92|   await tick(90_000);
+     93|   expect({ reads: m.eventsHistory.mock.calls.length, lost: result.curr…
+       |                                                                                         ^
+     94| });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 10 passed (11)
+   Start at  20:56:40
+   Duration  1.26s (transform 484ms, setup 94ms, import 656ms, tests 442ms, environment 442ms)
+
++ r4=1
++ git show -s '--format=%H %T' 975a1a51
+975a1a511c2420198286374a3168296fa3e19a2b 094a7f7ea516328849d321050b7c7be18fbb9c55
++ cd /var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.nb2lGnspeJ/frontend
++ ./node_modules/.bin/vitest run --reporter=verbose src/app/hooks/workspaceCommit.a01.composition.test.tsx
+
+ RUN  v4.1.11 /private/var/folders/cq/047kqj3x70bg9s6c6vpv4wxh0000gn/T/tmp.nb2lGnspeJ/frontend
+
+ × src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop shows Core's post-stop state when the thread read completes first, and Continue, Retry and Review are allowed again 87ms
+   → expected [ { sessionId: 's1', …(2) } ] to deeply equal []
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop shows Core's post-stop state when the State read completes first, and Continue, Retry and Review are allowed again 74ms
+ × src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop racing the lifecycle notices: every post-stop State read counts though the thread patch finished first 68ms
+   → expected [ { sessionId: 's1', …(2) } ] to deeply equal []
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > two reads of the open thread completing in reverse order never replace Core's newer row with the older one 76ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > an older State read completing after a newer one never brings back the run the newer one ended 76ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > State read succeeds and the thread read fails: the snapshot stands and the failure is shown 60ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > State read fails and the thread read succeeds: the row is patched, no run state is made up, and the next State read settles it 68ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > a confirmed deletion stays applied when a State read issued before it completes before the deletion's own read 68ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > a confirmed deletion stays applied when a State read issued before it completes after the deletion's own read 68ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > A -> B with the same session id: A's late State failure, thread patch and queued notice never touch B 82ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > an ordinary State read answered by another workspace never moves the window's owner; Open does 75ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > A -> B -> A: reads issued under A's first generation never write A's third 82ms
+ × src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > approval: the State read after approve-and-start shows the new run though the thread reads finished first 70ms
+   → expected { workspace: '/a', …(3) } to deeply equal { workspace: '/a', …(3) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop shows Core's post-stop state when the thread read completes first, and Continue, Retry and Review are allowed again
+AssertionError: expected [ { sessionId: 's1', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "runId": "r1",
++     "sessionEpoch": "1",
++     "sessionId": "s1",
++   },
++ ]
+
+ ❯ src/app/hooks/workspaceCommit.a01.composition.test.tsx:135:52
+    133|         await stop;
+    134|       });
+    135|       expect(result.current.ctrl.state.activeRuns).toEqual([]);
+       |                                                    ^
+    136|       expect(result.current.ctrl.state.sessions[0]?.status).toBe("inte…
+    137|       expect(result.current.running).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop racing the lifecycle notices: every post-stop State read counts though the thread patch finished first
+AssertionError: expected [ { sessionId: 's1', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "runId": "r1",
++     "sessionEpoch": "1",
++     "sessionId": "s1",
++   },
++ ]
+
+ ❯ src/app/hooks/workspaceCommit.a01.composition.test.tsx:167:50
+    165|     });
+    166|     expect(m.state).toHaveBeenCalledTimes(4);
+    167|     expect(result.current.ctrl.state.activeRuns).toEqual([]);
+       |                                                  ^
+    168|     expect(result.current.ctrl.state.sessions[0]?.status).toBe("interr…
+    169|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > approval: the State read after approve-and-start shows the new run though the thread reads finished first
+AssertionError: expected { workspace: '/a', …(3) } to deeply equal { workspace: '/a', …(3) }
+
+- Expected
++ Received
+
+@@ -1,13 +1,7 @@
+  {
+-   "activeRuns": [
+-     {
+-       "runId": "r2",
+-       "sessionEpoch": "1",
+-       "sessionId": "s1",
+-     },
+-   ],
++   "activeRuns": [],
+    "sessions": [
+      {
+        "createdAt": "2026-12-03T00:00:00Z",
+        "goal": "g",
+        "id": "s1",
+
+ ❯ src/app/hooks/workspaceCommit.a01.composition.test.tsx:362:39
+    360|       await approve;
+    361|     });
+    362|     expect(result.current.ctrl.state).toEqual(after);
+       |                                       ^
+    363|     expect(result.current.running).toBe(true);
+    364|     expect(result.current.error).toBe("");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+   Start at  20:56:42
+   Duration  1.58s (transform 159ms, setup 49ms, import 251ms, tests 956ms, environment 224ms)
+
++ base=1
++ set +x
+SCOPE_EXIT=0 OPUS_EXIT=0 R4_EXIT=1 BASELINE_EXIT=1
