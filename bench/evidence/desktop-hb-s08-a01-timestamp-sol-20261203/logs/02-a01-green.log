@@ -1,0 +1,405 @@
+Desktop baseline 5fdc0525262153ba3ccf74745d5287a61cfe3b41 6a4184556bcfd6e448f7c25203a62e76b0c64359
+v24.20.0
+ac68885134132326b32298a2e1005e45c0cd81e3ccaf223877c41e228cf76745  frontend/test-results/a01-row-time.review.test.tsx
+12cc630b60986ed2183b54f6af3bb2768e42619a8505ff95343807b464261c9e  frontend/test-results/opus-r5-workspace-commit.review.test.tsx
+0cfe6d041b66dcd2467050fda4517e21a5c28f7549c7f88ef60595403f506f90  frontend/package-lock.json
+7dcb489d33898016712dfb25eaccdd046bbf8429731bd9b7d12c1497f322967e  frontend/src/app/hooks/useWorkspaceController.ts
+4a52b922048f18f06985c6fac0b2d469259f9793efd2647a3309cb2fca2743a0  frontend/src/app/hooks/useWorkspaceController.a01.test.ts
++ ./node_modules/.bin/vitest run --reporter=verbose test-results/a01-row-time.review.test.tsx test-results/opus-r5-workspace-commit.review.test.tsx src/app/hooks/useWorkspaceController.a01.test.ts src/app/hooks/useWorkspaceController.test.ts src/app/hooks/useWorkspaceProjection.r5.test.ts src/app/hooks/workspaceCommit.a01.composition.test.tsx
+
+ RUN  v4.1.11 /Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend
+
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > installs a snapshot that completes after a newer one-row patch, with the patch applied on top
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > installs a snapshot that completes after a newer one-row patch, with the patch applied on top 97ms
+ ✓ test-results/a01-row-time.review.test.tsx > late authoritative State does not get an older thread row overlaid: same millisecond 92ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > never replaces a session row with one Core reports as older, in either completion order
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/a01-row-time.review.test.tsx > late authoritative State does not get an older thread row overlaid: different millisecond (control) 64ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > keeps at most 64 patches to apply again; an older snapshot is rejected rather than installed without one
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > never replaces a session row with one Core reports as older, in either completion order 57ms
+ ✓ src/app/hooks/useWorkspaceProjection.r5.test.ts > rejects reverse-order refreshes and queued events from the old owner even when the session id is reused 73ms
+ ✓ src/app/hooks/useWorkspaceController.test.ts > useWorkspaceController > marks recent projects whose directory is gone and removes one from the list only 168ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: inside one millisecond
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.test.ts > useWorkspaceController > tracks recent projects and reloads Core's configuration when the workspace changes 95ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > keeps at most 64 patches to apply again; an older snapshot is rejected rather than installed without one 71ms
+ ✓ src/app/hooks/useWorkspaceProjection.r5.test.ts > accepts only post-delete live and fetched projections when both old reads complete late 198ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: last nanosecond digit
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.test.ts > useWorkspaceController > is busy while a project opens and reports the open error 135ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: inside one millisecond 156ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: last nanosecond digit 56ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: whole second to first nanosecond
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: variable fraction width
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.test.ts > useWorkspaceController > trusts the workspace with the digest it last read 73ms
+ ✓ src/app/hooks/useWorkspaceController.test.ts > useWorkspaceController > refreshes the configuration and reports a conflict when the global file changed 54ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: whole second to first nanosecond 70ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: variable fraction width 59ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: second roll-over
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.test.ts > useWorkspaceController > reopens the project the user last worked in when the app starts without one 57ms
+ ✓ src/app/hooks/useWorkspaceController.test.ts > useWorkspaceController > stays on the welcome screen without an error when the last project cannot be opened 66ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: minute roll-over
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stdout | test-results/opus-r5-workspace-commit.review.test.tsx > Stop: post-stop State reads are not discarded because the thread's one-row patch finished first
+state calls=4; shown status=interrupted activeRuns=[] liveRevision=5
+
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: second roll-over 60ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: minute roll-over 57ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: date roll-over
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stdout | test-results/opus-r5-workspace-commit.review.test.tsx > Stop: reconcileAuthoritative's own State read survives its sibling refreshCurrent finishing first
+minimal: shown status=interrupted activeRuns=[]
+
+ ✓ src/app/hooks/useWorkspaceController.test.ts > useWorkspaceController > does not reopen anything when the backend already has a project 58ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: opposite offsets crossing UTC midnight
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ test-results/opus-r5-workspace-commit.review.test.tsx > Stop: post-stop State reads are not discarded because the thread's one-row patch finished first 100ms
+ ✓ test-results/opus-r5-workspace-commit.review.test.tsx > Stop: reconcileAuthoritative's own State read survives its sibling refreshCurrent finishing first 66ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: date roll-over 67ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: opposite offsets crossing UTC midnight 58ms
+ ✓ test-results/opus-r5-workspace-commit.review.test.tsx > control: State answering before the thread patch is committed 64ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: negative epoch
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.test.ts > useWorkspaceController > reloads Core's configuration when the window regains focus 112ms
+ ✓ src/app/hooks/useWorkspaceController.test.ts > useWorkspaceController > never lets an older configuration response replace a newer one 65ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop shows Core's post-stop state when the thread read completes first, and Continue, Retry and Review are allowed again 123ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > keeps the patch for equal instants: identical timestamps
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > compares newer and older rows in both directions: negative epoch 54ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > keeps the patch for equal instants: identical timestamps 58ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > keeps the patch for equal instants: trailing fractional zeros
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop shows Core's post-stop state when the State read completes first, and Continue, Retry and Review are allowed again 99ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > keeps the patch for equal instants: offset and fraction spelling
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > keeps the patch for equal instants: trailing fractional zeros 59ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > keeps the patch for equal instants: offset and fraction spelling 56ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > keeps the patch for equal instants: explicit zero offset
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > Stop racing the lifecycle notices: every post-stop State read counts though the thread patch finished first 107ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: missing
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > keeps the patch for equal instants: explicit zero offset 53ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: missing 57ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: empty
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: malformed
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > two reads of the open thread completing in reverse order never replace Core's newer row with the older one 209ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: empty 56ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: malformed 60ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: no offset
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: invalid calendar date
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > an older State read completing after a newer one never brings back the run the newer one ended 98ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > State read succeeds and the thread read fails: the snapshot stands and the failure is shown 68ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: no offset 56ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: invalid calendar date 53ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: 24:00 rolls into the next day in Date.parse
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: invalid offset minutes
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: 24:00 rolls into the next day in Date.parse 54ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: invalid offset minutes 59ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: invalid offset hours
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > State read fails and the thread read succeeds: the row is patched, no run state is made up, and the next State read settles it 77ms
+stderr | src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: fraction beyond Go DTO precision
+Warning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (/Users/tangxingpeng/IdeaProjects/me/LumenCortex/wt/desktop-2.0-hb-s08-a01-timestamp-sol/frontend/node_modules/@testing-library/react/dist/pure.js:337:5)
+
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: invalid offset hours 52ms
+ ✓ src/app/hooks/useWorkspaceController.a01.test.ts > preserves patch fallback for unordered timestamps: fraction beyond Go DTO precision 57ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > a confirmed deletion stays applied when a State read issued before it completes before the deletion's own read 99ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > a confirmed deletion stays applied when a State read issued before it completes after the deletion's own read 82ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > A -> B with the same session id: A's late State failure, thread patch and queued notice never touch B 97ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > an ordinary State read answered by another workspace never moves the window's owner; Open does 80ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > A -> B -> A: reads issued under A's first generation never write A's third 90ms
+ ✓ src/app/hooks/workspaceCommit.a01.composition.test.tsx > OPUS-R5-A01: one ordering rule for every WorkspaceState writer > approval: the State read after approve-and-start shows the new run though the thread reads finished first 85ms
+
+ Test Files  6 passed (6)
+      Tests  55 passed (55)
+   Start at  22:08:03
+   Duration  3.57s (transform 1.88s, setup 650ms, import 4.15s, tests 4.47s, environment 4.58s)
+
++ set +x
+VITEST_EXIT=0
