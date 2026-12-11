@@ -41,7 +41,16 @@ describe("picker filtering and grouping", () => {
     const groups = pickerGroups(filterPickerOptions(options, ""), ["other/chat", "gone/x", "demo/coder"], "Recent");
     expect(groups[0]).toEqual({ key: "recent", label: "Recent", options: [chat, base] });
     const filtered = pickerGroups(filterPickerOptions(options, "demo"), ["other/chat"], "Recent");
-    expect(filtered[0].key).toBe("group-Demo");
+    expect(filtered[0].key).toBe("group:0:Demo");
+  });
+
+  it("gives every run of a repeated provider label its own key", () => {
+    const keys = pickerGroups(options, [], "Recent").map((group) => group.key);
+    expect(keys).toEqual(["group:0:Demo", "group:0:Other", "group:1:Demo"]);
+    // A label that looks like a run suffix cannot collide with a real repeat.
+    const lookalike: PickerOption = { value: "x/y", label: "Y", group: "1:Demo" };
+    const tricky = pickerGroups([base, chat, noTools, lookalike], [], "Recent").map((group) => group.key);
+    expect(new Set(tricky).size).toBe(tricky.length);
   });
 });
 
@@ -90,6 +99,36 @@ describe("ModelPicker keyboard flow", () => {
     expect(disabled).toBeDisabled();
     await user.click(disabled);
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("renders repeated labels and a Recent copy without duplicate keys, ids or active rows", async () => {
+    const user = userEvent.setup();
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      render(<ModelPicker
+        ariaLabel={t.modelSelect} value="" options={options} placeholder={t.noModels}
+        searchLabel={t.modelSearch} emptyLabel={t.noModelMatches} recentLabel={t.recentModels}
+        recentRefs={["demo/coder"]} onChange={() => undefined}
+      />);
+      await user.click(screen.getByRole("button", { name: `${t.modelSelect}: ${t.noModels}` }));
+      const rows = screen.getAllByRole("option");
+      // Recent(Coder) + Demo(Coder) + Other(Chat) + Demo(Plain).
+      expect(rows).toHaveLength(4);
+      expect(new Set(rows.map((row) => row.id)).size).toBe(4);
+
+      // Walk to the provider copy of Coder: only that row is active, not its Recent twin.
+      const search = screen.getByRole("textbox", { name: t.modelSearch });
+      fireEvent.keyDown(search, { key: "ArrowDown" });
+      fireEvent.keyDown(search, { key: "ArrowDown" });
+      const active = rows.filter((row) => row.classList.contains("is-active"));
+      expect(active).toEqual([rows[1]]);
+      expect(search).toHaveAttribute("aria-activedescendant", rows[1].id);
+
+      const keyWarnings = consoleError.mock.calls.filter((call) => String(call[0]).includes("same key"));
+      expect(keyWarnings).toEqual([]);
+    } finally {
+      consoleError.mockRestore();
+    }
   });
 
   it("shows an empty state when nothing matches", async () => {

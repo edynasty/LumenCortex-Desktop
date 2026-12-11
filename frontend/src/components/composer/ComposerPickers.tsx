@@ -62,8 +62,14 @@ export function pickerGroups(
   const groups: PickerGroup[] = recent.length
     ? [{ key: "recent", label: recentLabel, options: recent }]
     : [];
+  // A provider label can head more than one run (catalog order is kept), so the key carries the
+  // label's run count; the digits end at the first ":", so no label can forge another run's key.
+  const runs = new Map<string, number>();
   for (const { group, options } of groupPickerOptions(filtered)) {
-    groups.push({ key: `group-${group ?? ""}`, label: group, options });
+    const label = group ?? "";
+    const repeat = runs.get(label) ?? 0;
+    runs.set(label, repeat + 1);
+    groups.push({ key: `group:${repeat}:${label}`, label: group, options });
   }
   return groups;
 }
@@ -128,6 +134,16 @@ export const ModelPicker = forwardRef<ModelPickerHandle, PickerProps & {
   const filtered = useMemo(() => filterPickerOptions(options, query), [options, query]);
   const groups = useMemo(() => pickerGroups(filtered, recentRefs, recentLabel), [filtered, recentRefs, recentLabel]);
   const entries = useMemo(() => pickerEntries(groups, listId), [groups, listId]);
+  // Index of each group's first row in `entries`. A Recent row and its provider row share one
+  // option object, so a row's index comes from its position, never from looking the option up.
+  const groupStarts = useMemo(() => {
+    let start = 0;
+    return groups.map((group) => {
+      const first = start;
+      start += group.options.length;
+      return first;
+    });
+  }, [groups]);
   // Keyboard navigation skips disabled rows; they stay visible with their reason.
   const enabledIndexes = useMemo(
     () => entries.map((entry, index) => (entry.option.disabled ? -1 : index)).filter((index) => index >= 0),
@@ -231,11 +247,11 @@ export const ModelPicker = forwardRef<ModelPickerHandle, PickerProps & {
         </div>
         <div className="model-list" role="listbox" aria-label={ariaLabel} id={listId}>
           {groups.length === 0 && <p className="popover-empty">{emptyLabel}</p>}
-          {groups.map((group) => (
+          {groups.map((group, groupIndex) => (
             <div key={group.key} className="model-group">
               {group.label && <div className="menu-label">{group.label}</div>}
-              {group.options.map((option) => {
-                const index = entries.findIndex((entry) => entry.option === option);
+              {group.options.map((option, optionIndex) => {
+                const index = groupStarts[groupIndex] + optionIndex;
                 const isActive = enabledIndexes[activeIndex] === index;
                 return (
                   <button
